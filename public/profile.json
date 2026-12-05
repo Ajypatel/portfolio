@@ -1,0 +1,45 @@
+{
+  "name": "Ajay Patel",
+  "role": "Flutter engineer",
+  "location": "India",
+  "summary": "Ships the Flutter client for Kamero, an AI face-search photo product for events, plus LookOff on macOS and a flutter_flavorizr fork for per-flavor Google Sign-In.",
+  "now": "Kamero mobile client: iOS and Android, Google Sign-In, APNs-gated push, Crashlytics, physical-iPhone profile builds.",
+  "work": [
+    {
+      "name": "Kamero",
+      "kind": "Product client",
+      "summary": "Flutter client for an AI photo-sharing product. Guests find event photos with a selfie. Work covers Google Sign-In across flavors, Firebase Cloud Messaging gated on a real APNs token, Crashlytics, and store builds checked on a physical iPhone.",
+      "url": "https://kamero.ai",
+      "platforms": ["iOS", "Android"]
+    },
+    {
+      "name": "flutter_flavorizr fork",
+      "kind": "Open source",
+      "summary": "Fork of flutter_flavorizr 2.6.0. Writes each iOS flavor's Google Sign-In URL scheme and GIDClientID at build time, aligns native splash assets with the cold-start storyboard, and keeps build settings across reruns without overwriting main.dart.",
+      "url": "https://github.com/Ajay-kamero/flutter_flavorizr",
+      "platforms": ["iOS", "Android", "Flutter"]
+    },
+    {
+      "name": "LookOff",
+      "kind": "Native app",
+      "summary": "macOS menu-bar break reminder. Short and long breaks, smart pause, posture and blink nudges, daily screen score. Swift 6. macOS 14+.",
+      "url": "https://github.com/Ajypatel/lookoff",
+      "platforms": ["macOS"]
+    }
+  ],
+  "stack": {
+    "mobile": ["Flutter", "Dart", "iOS", "Android", "Swift"],
+    "platform": ["APNs", "Firebase Cloud Messaging", "Crashlytics", "Google Sign-In", "UIScene", "flavors", "native splash"],
+    "practice": ["Git", "physical-device profile builds", "reviewed agent diffs"]
+  },
+  "ai": {
+    "product": "Client half of a face-search photo product. Sign-in, push, and crash visibility around the model.",
+    "engineering": "Agents may draft. A change is done after a profile build on a real iPhone and a log that matches."
+  },
+  "sameAs": [
+    "https://github.com/Ajypatel",
+    "https://github.com/Ajay-kamero"
+  ],
+  "machineReadable": ["/llms.txt", "/profile.json"],
+  "limits": "Not the founder of Kamero. No company-wide stats, job dates, city, or email are stated because they are not published here."
+}
