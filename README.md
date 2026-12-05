@@ -4,7 +4,8 @@ Personal site for Ajay Patel, a Flutter engineer in India. One page: selected wo
 
 ## Use it
 
-- **Work** — Kamero’s Flutter client, the `flutter_flavorizr` fork, LookOff.
+- **Experience** — current Flutter role at Kamero AI Solutions.
+- **Work** — Kamero photo client, Kamero Invites, branded photographer apps, LookOff.
 - **Practice** — AI in the product, AI in the engineering loop, and why the page is written for a person and a model.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) is the paste-ready profile. [`/profile.json`](public/profile.json) is the same facts as JSON. Person schema is in the page head.
 

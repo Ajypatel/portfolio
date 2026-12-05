@@ -6,7 +6,7 @@
     <title>Ajay Patel — Flutter engineer</title>
     <meta
       name="description"
-      content="Ajay Patel, Flutter engineer in India. Kamero AI photo client, LookOff for macOS, and multi-flavor mobile release tooling."
+      content="Ajay Patel, Flutter engineer at Kamero. Photo client, Invites, branded photographer apps, and LookOff."
     />
     <meta name="author" content="Ajay Patel" />
     <meta name="theme-color" content="#12110e" />
@@ -18,7 +18,7 @@
     <meta property="og:title" content="Ajay Patel — Flutter engineer" />
     <meta
       property="og:description"
-      content="Flutter on iOS and Android for an AI photo product, a macOS menu-bar app, and flavor-safe Google Sign-In."
+      content="Flutter engineer at Kamero. Photo sharing, animated invites, branded photographer apps, and LookOff."
     />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_IN" />
@@ -31,7 +31,12 @@
             "@id": "#ajay-patel",
             "name": "Ajay Patel",
             "jobTitle": "Flutter engineer",
-            "description": "Flutter engineer in India. Ships the mobile client for Kamero, an AI face-search photo product, plus LookOff on macOS and a flutter_flavorizr fork for per-flavor Google Sign-In.",
+            "worksFor": {
+              "@type": "Organization",
+              "name": "Kamero AI Solutions",
+              "url": "https://kamero.ai"
+            },
+            "description": "Flutter engineer at Kamero AI Solutions in India. Ships the Kamero photo client, Kamero Invites, branded photographer apps, and LookOff on macOS.",
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "IN"
@@ -73,17 +78,30 @@
                 "@type": "ListItem",
                 "position": 2,
                 "item": {
-                  "@type": "SoftwareSourceCode",
-                  "name": "flutter_flavorizr fork",
-                  "codeRepository": "https://github.com/Ajay-kamero/flutter_flavorizr",
-                  "programmingLanguage": "Dart",
-                  "description": "Per-flavor iOS Google Sign-In URL scheme, native splash alignment, and build settings that survive a rerun. Based on flutter_flavorizr 2.6.0.",
+                  "@type": "SoftwareApplication",
+                  "name": "Kamero Invites",
+                  "applicationCategory": "LifestyleApplication",
+                  "operatingSystem": "iOS, Android",
+                  "url": "https://invites.kamero.ai",
+                  "description": "Animated e-invite app. Live link, RSVP, and MP4 export. Flutter client ai.kamero.invites.",
                   "author": { "@id": "#ajay-patel" }
                 }
               },
               {
                 "@type": "ListItem",
                 "position": 3,
+                "item": {
+                  "@type": "SoftwareSourceCode",
+                  "name": "Branded photographer apps",
+                  "codeRepository": "https://github.com/Ajay-kamero/flutter_flavorizr",
+                  "programmingLanguage": "Dart",
+                  "description": "Per-studio Flutter store listings from one codebase. The public piece is a flutter_flavorizr fork: per-flavor Google Sign-In and native splash.",
+                  "author": { "@id": "#ajay-patel" }
+                }
+              },
+              {
+                "@type": "ListItem",
+                "position": 4,
                 "item": {
                   "@type": "SoftwareApplication",
                   "name": "LookOff",
@@ -107,6 +125,7 @@
         <a class="mark" href="#top" aria-label="Ajay Patel"><span class="mark-full">Ajay Patel</span><span class="mark-short" aria-hidden="true">AP</span></a>
         <nav aria-label="Sections">
           <ol>
+            <li><a href="#experience">Experience</a></li>
             <li><a href="#work">Work</a></li>
             <li><a href="#practice">Practice</a></li>
             <li><a href="#stack">Stack</a></li>
@@ -143,7 +162,7 @@
             </div>
             <div>
               <dt>Also</dt>
-              <dd>LookOff, flavor tooling</dd>
+              <dd>Invites, branded apps, LookOff</dd>
             </div>
             <div>
               <dt>Check</dt>
@@ -155,8 +174,38 @@
             </div>
           </dl>
 
+          <section id="experience" aria-labelledby="experience-title">
+            <p class="kicker">01 — Experience</p>
+            <h2 id="experience-title">Where the work happened</h2>
+            <ol class="work">
+              <li>
+                <article>
+                  <p class="index">Now</p>
+                  <div>
+                    <h3>Flutter engineer</h3>
+                    <p class="meta">Kamero AI Solutions · India</p>
+                    <p>
+                      I build the mobile apps for Kamero’s event products.
+                      The photo client, the invite app, and the branded
+                      photographer listings ship from this role.
+                    </p>
+                    <ul>
+                      <li>Kamero photo app on iOS and Android: face search for guests, Google Sign-In, push, Crashlytics.</li>
+                      <li>Kamero Invites: animated e-invites, a live link, RSVPs, and an MP4 export.</li>
+                      <li>Branded photographer apps from one Flutter codebase, each with its own name, icon, splash, and Sign-In client.</li>
+                    </ul>
+                    <p class="links">
+                      <a href="https://kamero.ai" target="_blank" rel="noopener noreferrer">kamero.ai<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://invites.kamero.ai" target="_blank" rel="noopener noreferrer">invites.kamero.ai<span class="sr-only"> (opens in a new tab)</span></a>
+                    </p>
+                  </div>
+                </article>
+              </li>
+            </ol>
+          </section>
+
           <section id="work" aria-labelledby="work-title">
-            <p class="kicker">01 — Selected work</p>
+            <p class="kicker">02 — Selected work</p>
             <h2 id="work-title">What I can point at</h2>
             <ol class="work">
               <li>
@@ -188,21 +237,21 @@
                 <article>
                   <p class="index">02</p>
                   <div>
-                    <h3>flutter_flavorizr fork</h3>
-                    <p class="meta">Open source · Dart · based on 2.6.0</p>
+                    <h3>Kamero Invites</h3>
+                    <p class="meta">Animated e-invites · Flutter · iOS and Android</p>
                     <p>
-                      Public tooling from the multi-brand Flutter work. Each
-                      flavor gets its own Google Sign-In setup at build time,
-                      and a rerun does not wipe the app entry or the iOS
-                      settings that already shipped.
+                      Guests open one link. The design plays, they RSVP, and
+                      the host can download an MP4 for WhatsApp Status. I
+                      work the Flutter app behind that share path.
                     </p>
                     <ul>
-                      <li>Build phase writes <code>REVERSED_CLIENT_ID</code> and <code>GIDClientID</code> from that flavor’s <code>GoogleService-Info.plist</code>.</li>
-                      <li>Native splash assets are copied onto the storyboard name cold start actually uses.</li>
-                      <li>Default run skips overwriting <code>main.dart</code>. Deployment target and build settings survive a rerun.</li>
+                      <li>Templates for weddings, birthdays, corporate events, and sports.</li>
+                      <li>A live link that updates when the host edits the time or venue.</li>
+                      <li>RSVP list and an MP4 export from the same design. Package <code>ai.kamero.invites</code>.</li>
                     </ul>
                     <p class="links">
-                      <a href="https://github.com/Ajay-kamero/flutter_flavorizr" target="_blank" rel="noopener noreferrer">Source on GitHub<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://invites.kamero.ai" target="_blank" rel="noopener noreferrer">Product<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://play.google.com/store/apps/details?id=ai.kamero.invites" target="_blank" rel="noopener noreferrer">Google Play<span class="sr-only"> (opens in a new tab)</span></a>
                     </p>
                   </div>
                 </article>
@@ -210,6 +259,30 @@
               <li>
                 <article>
                   <p class="index">03</p>
+                  <div>
+                    <h3>Branded photographer apps</h3>
+                    <p class="meta">White-label Flutter · one codebase, many store listings</p>
+                    <p>
+                      A studio gets its own listing: its name on the icon,
+                      its splash, and a Google Sign-In client that belongs
+                      only to that build. Velvet Stories is one public
+                      example of that pattern.
+                    </p>
+                    <ul>
+                      <li>Build phase writes <code>REVERSED_CLIENT_ID</code> and <code>GIDClientID</code> from that flavor’s <code>GoogleService-Info.plist</code>.</li>
+                      <li>Native splash assets are copied onto the storyboard name cold start actually uses.</li>
+                      <li>Default run skips overwriting <code>main.dart</code>. Deployment target and build settings survive a rerun.</li>
+                    </ul>
+                    <p class="links">
+                      <a href="https://github.com/Ajay-kamero/flutter_flavorizr" target="_blank" rel="noopener noreferrer">Flavor tooling<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://play.google.com/store/apps/details?id=ai.kamero.w87" target="_blank" rel="noopener noreferrer">Velvet Stories on Play<span class="sr-only"> (opens in a new tab)</span></a>
+                    </p>
+                  </div>
+                </article>
+              </li>
+              <li>
+                <article>
+                  <p class="index">04</p>
                   <div>
                     <h3>LookOff</h3>
                     <p class="meta">Native macOS · Swift 6 · menu bar</p>
@@ -233,7 +306,7 @@
           </section>
 
           <section id="practice" aria-labelledby="practice-title">
-            <p class="kicker">02 — Practice</p>
+            <p class="kicker">03 — Practice</p>
             <h2 id="practice-title">How the AI fits</h2>
             <div class="practice">
               <article>
@@ -266,7 +339,7 @@
           </section>
 
           <section id="stack" aria-labelledby="stack-title">
-            <p class="kicker">03 — Stack</p>
+            <p class="kicker">04 — Stack</p>
             <h2 id="stack-title">What I use on the job</h2>
             <div class="stack">
               <section aria-labelledby="stack-mobile">
@@ -302,7 +375,7 @@
           </section>
 
           <section id="contact" aria-labelledby="contact-title">
-            <p class="kicker">04 — Contact</p>
+            <p class="kicker">05 — Contact</p>
             <h2 id="contact-title">If the work fits, start here</h2>
             <p class="lede">
               Flutter, iOS, or a mobile team shipping an AI feature. Read the

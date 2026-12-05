@@ -2,14 +2,37 @@
   "name": "Ajay Patel",
   "role": "Flutter engineer",
   "location": "India",
-  "summary": "Ships the Flutter client for Kamero, an AI face-search photo product for events, plus LookOff on macOS and a flutter_flavorizr fork for per-flavor Google Sign-In.",
-  "now": "Kamero mobile client: iOS and Android, Google Sign-In, APNs-gated push, Crashlytics, physical-iPhone profile builds.",
+  "summary": "Flutter engineer at Kamero AI Solutions. Ships the photo client, Kamero Invites, branded photographer apps, and LookOff.",
+  "now": "Kamero: photo client, Invites, and branded photographer listings.",
+  "experience": [
+    {
+      "title": "Flutter engineer",
+      "org": "Kamero AI Solutions",
+      "when": "Current",
+      "location": "India",
+      "summary": "Mobile apps for Kamero event products: the photo client, Kamero Invites, and branded photographer store listings."
+    }
+  ],
   "work": [
     {
       "name": "Kamero",
       "kind": "Product client",
       "summary": "Flutter client for an AI photo-sharing product. Guests find event photos with a selfie. Work covers Google Sign-In across flavors, Firebase Cloud Messaging gated on a real APNs token, Crashlytics, and store builds checked on a physical iPhone.",
       "url": "https://kamero.ai",
+      "platforms": ["iOS", "Android"]
+    },
+    {
+      "name": "Kamero Invites",
+      "kind": "Product",
+      "summary": "Animated e-invites. Guests open one link, the design plays, they RSVP, and the host can download an MP4. Flutter package ai.kamero.invites.",
+      "url": "https://invites.kamero.ai",
+      "platforms": ["iOS", "Android"]
+    },
+    {
+      "name": "Branded photographer apps",
+      "kind": "White-label",
+      "summary": "Per-studio store listings from one Flutter codebase: name, icon, splash, and a Google Sign-In client for that flavor. Public tooling is the flutter_flavorizr fork. Velvet Stories is one public listing, not a product Ajay owns.",
+      "url": "https://github.com/Ajay-kamero/flutter_flavorizr",
       "platforms": ["iOS", "Android"]
     },
     {
@@ -41,5 +64,5 @@
     "https://github.com/Ajay-kamero"
   ],
   "machineReadable": ["/llms.txt", "/profile.json"],
-  "limits": "Not the founder of Kamero. No company-wide stats, job dates, city, or email are stated because they are not published here."
+  "limits": "Not the founder of Kamero. No company-wide stats. Only the current Kamero role is listed. No start date, city, email, or earlier employer is stated. Velvet Stories is a client listing."
 }
