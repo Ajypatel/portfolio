@@ -1,10 +1,12 @@
 :root {
   --bg: #ffffff;
   --raise: #f6f3ee;
-  --line: rgba(28, 23, 18, 0.14);
+  --line: rgba(28, 23, 18, 0.16);
   --text: #1c1712;
   --muted: #5c564c;
   --copper: #8d4c1a;
+  --sage: #3a5c4e;
+  --grid: rgba(28, 23, 18, 0.055);
   --ink: #fffaf5;
   --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Outfit", system-ui, sans-serif;
@@ -32,7 +34,8 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(72rem 28rem at 0% -8%, rgba(141, 76, 26, 0.08), transparent 58%),
+    radial-gradient(46rem 22rem at 108% 26rem, rgba(58, 92, 78, 0.075), transparent 64%),
+    radial-gradient(72rem 28rem at 0% -8%, rgba(141, 76, 26, 0.11), transparent 58%),
     var(--bg);
   color: var(--text);
   font-family: var(--sans);
@@ -65,6 +68,10 @@ body {
 
 .skip:focus {
   top: 1rem;
+}
+
+.plate {
+  display: none;
 }
 
 .sr-only {
@@ -154,6 +161,18 @@ nav a[aria-current="true"] {
   text-transform: uppercase;
 }
 
+main > section > .kicker::before {
+  content: "";
+  display: inline-block;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin-right: 0.5rem;
+  background:
+    linear-gradient(currentColor, currentColor) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(currentColor, currentColor) 0 50% / 100% 1px no-repeat;
+  vertical-align: middle;
+}
+
 h1 {
   margin: 0;
   font-family: var(--serif);
@@ -165,6 +184,7 @@ h1 {
 }
 
 .role {
+  position: relative;
   max-width: 16ch;
   margin: 1.1rem 0 0;
   font-family: var(--serif);
@@ -223,12 +243,28 @@ h1 {
 }
 
 .facts {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem 1.25rem;
   margin: 2.25rem 0 0;
   padding: 1.25rem 0 0;
   border-top: 1px solid var(--line);
+}
+
+.facts::before,
+footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 9px;
+  height: 9px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  background:
+    linear-gradient(var(--copper), var(--copper)) 50% 0 / 1px 100% no-repeat,
+    linear-gradient(var(--copper), var(--copper)) 0 50% / 100% 1px no-repeat;
 }
 
 .facts div {
@@ -279,10 +315,22 @@ main section > h2 {
 }
 
 .work article {
+  position: relative;
   display: grid;
   gap: 0.35rem 1.5rem;
   padding: 1.7rem 0 1.85rem;
   border-top: 1px solid var(--line);
+}
+
+.work article::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 1.65rem;
+  height: 1px;
+  background: var(--copper);
+  pointer-events: none;
 }
 
 .work h3 {
@@ -402,15 +450,31 @@ code {
   text-transform: uppercase;
 }
 
+.stack h3 {
+  color: var(--sage);
+}
+
 .stack {
   display: grid;
   gap: 1.35rem;
 }
 
 .stack section {
+  position: relative;
   margin: 0;
   padding-top: 1rem;
   border-top: 1px solid var(--line);
+}
+
+.stack section::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -1px;
+  width: 1.15rem;
+  height: 1px;
+  background: var(--sage);
+  pointer-events: none;
 }
 
 .contact-list {
@@ -419,6 +483,7 @@ code {
 }
 
 footer {
+  position: relative;
   margin-top: 4rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
@@ -472,6 +537,34 @@ footer p {
   nav a[aria-current="true"] {
     border-bottom-color: var(--copper);
   }
+
+  header {
+    border-bottom: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.96);
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: 0.78rem;
+    right: 0.9rem;
+    width: 0.72rem;
+    height: 0.72rem;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--sage), var(--sage)) 100% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--sage), var(--sage)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0 0.3rem / 0.42rem 1px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0.18rem 0.12rem / 1px 0.42rem no-repeat;
+  }
+}
+
+@media (max-width: 360px) {
+  nav a {
+    padding-inline: 0;
+    font-size: 0.52rem;
+    letter-spacing: 0;
+  }
 }
 
 @media (min-width: 720px) {
@@ -520,6 +613,119 @@ footer p {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1rem;
   }
+
+  .plate {
+    display: block;
+    position: fixed;
+    z-index: 4;
+    inset: 0.45rem;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--sage), var(--sage)) left top / 1px 0.55rem no-repeat,
+      linear-gradient(var(--sage), var(--sage)) left top / 0.55rem 1px no-repeat,
+      linear-gradient(var(--sage), var(--sage)) right top / 1px 0.55rem no-repeat,
+      linear-gradient(var(--sage), var(--sage)) right top / 0.55rem 1px no-repeat,
+      linear-gradient(var(--sage), var(--sage)) left bottom / 1px 0.55rem no-repeat,
+      linear-gradient(var(--sage), var(--sage)) left bottom / 0.55rem 1px no-repeat,
+      linear-gradient(var(--sage), var(--sage)) right bottom / 1px 0.55rem no-repeat,
+      linear-gradient(var(--sage), var(--sage)) right bottom / 0.55rem 1px no-repeat;
+  }
+
+  header::before {
+    content: "";
+    position: absolute;
+    top: calc(100% + 1.6rem);
+    left: 0;
+    width: 9.4rem;
+    height: 11rem;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--sage), var(--sage)),
+      linear-gradient(var(--sage), var(--sage)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(to right, rgba(28, 23, 18, 0.09) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 23, 18, 0.09) 1px, transparent 1px);
+    background-size:
+      1px 11px, 11px 1px,
+      1px 11px, 11px 1px,
+      1px 11px, 11px 1px,
+      2.35rem 2.35rem, 2.35rem 2.35rem;
+    background-position:
+      5px 0, 0 5px,
+      5px 4.3rem, 0 calc(4.3rem + 5px),
+      5px 8.6rem, 0 calc(8.6rem + 5px),
+      0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, no-repeat, repeat, repeat;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0%, #000 88%, transparent 100%);
+  }
+
+  header::after {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: calc(100% + 1.75rem - 5px);
+    width: 11px;
+    height: min(30rem, calc(100vh - 5rem));
+    pointer-events: none;
+    background:
+      linear-gradient(rgba(58, 92, 78, 0.55), rgba(58, 92, 78, 0)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 50% 0 / 1px 11px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0 5px / 11px 1px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 50% 42% / 1px 11px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0 calc(42% + 5px) / 11px 1px no-repeat;
+  }
+
+  .role {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 16ch minmax(2.6rem, 1fr);
+    column-gap: 1.25rem;
+    align-items: start;
+  }
+
+  .role::after {
+    content: "";
+    justify-self: end;
+    margin-top: 1.35rem;
+    width: 2.35rem;
+    height: 2.35rem;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--sage), var(--sage)) 100% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--sage), var(--sage)) 0 0 / 100% 1px no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0.42rem 0.42rem / 1px 0.7rem no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0.15rem 0.72rem / 0.7rem 1px no-repeat;
+  }
+}
+
+@media (min-width: 1100px) {
+  main > .lede {
+    position: relative;
+  }
+
+  main > .lede::after {
+    content: "";
+    position: absolute;
+    top: 0.2rem;
+    left: calc(100% + 1.2rem);
+    width: 7.25rem;
+    height: calc(100% - 0.35rem);
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(to right, rgba(28, 23, 18, 0.12) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(28, 23, 18, 0.12) 1px, transparent 1px);
+    background-size: 1px 9px, 9px 1px, 1.8rem 1.8rem, 1.8rem 1.8rem;
+    background-position: 1.8rem calc(1.8rem - 4px), calc(1.8rem - 4px) 1.8rem, 0 0, 0 0;
+    background-repeat: no-repeat, no-repeat, repeat, repeat;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent);
+  }
 }
 
 @media (pointer: coarse) {
@@ -537,5 +743,22 @@ footer p {
   .links a,
   .contact-list a {
     transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .work article {
+    transition: background-color 160ms ease;
+  }
+
+  .work article:hover {
+    background-color: rgba(141, 76, 26, 0.035);
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --line: rgba(28, 23, 18, 0.42);
+    --grid: rgba(28, 23, 18, 0.16);
   }
 }
