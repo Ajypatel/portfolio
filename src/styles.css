@@ -1,15 +1,15 @@
 :root {
-  --bg: #12110e;
-  --raise: #1c1a16;
-  --line: rgba(244, 239, 230, 0.14);
-  --text: #f4efe6;
-  --muted: #d4cdc0;
-  --copper: #e39a62;
-  --ink: #1a140f;
+  --bg: #ffffff;
+  --raise: #f6f3ee;
+  --line: rgba(28, 23, 18, 0.14);
+  --text: #1c1712;
+  --muted: #5c564c;
+  --copper: #8d4c1a;
+  --ink: #fffaf5;
   --serif: "Fraunces", "Iowan Old Style", Palatino, Georgia, serif;
   --sans: "Outfit", system-ui, sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Menlo, monospace;
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 *,
@@ -32,7 +32,7 @@ body {
   margin: 0;
   min-height: 100vh;
   background:
-    radial-gradient(72rem 28rem at 0% -8%, rgba(227, 154, 98, 0.16), transparent 58%),
+    radial-gradient(72rem 28rem at 0% -8%, rgba(141, 76, 26, 0.08), transparent 58%),
     var(--bg);
   color: var(--text);
   font-family: var(--sans);
@@ -95,7 +95,7 @@ header {
   gap: 1rem;
   margin-inline: -1rem;
   padding: 0.85rem 1rem;
-  background: rgba(18, 17, 14, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
 }
 
