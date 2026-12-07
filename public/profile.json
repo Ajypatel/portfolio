@@ -1,68 +1,93 @@
 {
-  "name": "Ajay Patel",
-  "role": "Flutter engineer",
-  "location": "India",
-  "summary": "Flutter engineer at Kamero AI Solutions. Ships the photo client, Kamero Invites, branded photographer apps, and LookOff.",
-  "now": "Kamero: photo client, Invites, and branded photographer listings.",
+  "name": "Ajay Piparva",
+  "alternateName": "Ajay Patel",
+  "role": "Flutter and cross-platform application developer",
+  "location": "Rajkot, Gujarat, India",
+  "email": "apiparva@gmail.com",
+  "telephone": "+91 6352890145",
+  "linkedin": "https://www.linkedin.com/in/ajay-piparva",
+  "summary": "4+ years shipping Android, iOS, Windows, and macOS apps. 70+ white-label apps from one codebase, Rust FFI, AI face recognition, and Supabase platforms.",
+  "languages": ["English", "Gujarati", "Hindi"],
   "experience": [
     {
-      "title": "Flutter engineer",
-      "org": "Kamero AI Solutions",
-      "when": "Current",
-      "location": "India",
-      "summary": "Mobile apps for Kamero event products: the photo client, Kamero Invites, and branded photographer store listings."
+      "title": "Application / Flutter Developer",
+      "org": "Kamero",
+      "location": "Ahmedabad",
+      "start": "2024-09",
+      "end": null,
+      "summary": "White-label Flutter for 70+ photographer apps and 50,000+ users. Desktop admin with Rust FFI, SQLite upload queue, and EdDSA OTA. Face-match APIs at 99.4%. CI/CD for store releases."
+    },
+    {
+      "title": "Senior Flutter Developer",
+      "org": "Clevero Technology",
+      "location": "Rajkot",
+      "start": "2024-05",
+      "end": "2024-09",
+      "summary": "Currency and copy-trading Flutter apps including SevenStarFx. REST, live dashboards, modular architecture."
+    },
+    {
+      "title": "Flutter / Mobile Application Developer",
+      "org": "1lint",
+      "location": "Rajkot",
+      "start": "2022-06",
+      "end": "2024-05",
+      "summary": "Lifesten Health, BookForSport, Paisha, Colleague, and Shyama. Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
     }
   ],
   "work": [
     {
       "name": "Kamero",
-      "kind": "Product client",
-      "summary": "Flutter client for an AI photo-sharing product. Guests find event photos with a selfie. Work covers Google Sign-In across flavors, Firebase Cloud Messaging gated on a real APNs token, Crashlytics, and store builds checked on a physical iPhone.",
-      "url": "https://kamero.ai",
-      "platforms": ["iOS", "Android"]
+      "summary": "AI event photo sharing. White-label Flutter, face recognition, CI/CD.",
+      "url": "https://kamero.ai"
     },
     {
-      "name": "Kamero Invites",
-      "kind": "Product",
-      "summary": "Animated e-invites. Guests open one link, the design plays, they RSVP, and the host can download an MP4. Flutter package ai.kamero.invites.",
-      "url": "https://invites.kamero.ai",
-      "platforms": ["iOS", "Android"]
+      "name": "Kamero Admin",
+      "summary": "Windows and macOS admin. Rust FFI, SQLite queue, Riverpod, EdDSA OTA.",
+      "url": "https://kamero.ai"
     },
     {
-      "name": "Branded photographer apps",
-      "kind": "White-label",
-      "summary": "Per-studio store listings from one Flutter codebase: name, icon, splash, and a Google Sign-In client for that flavor. Public tooling is the flutter_flavorizr fork. Velvet Stories is one public listing, not a product Ajay owns.",
-      "url": "https://github.com/Ajay-kamero/flutter_flavorizr",
-      "platforms": ["iOS", "Android"]
+      "name": "Lifesten Health",
+      "summary": "Flutter mobile and web admin, Supabase, face scanning and wellness tracking.",
+      "url": "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth"
     },
     {
-      "name": "flutter_flavorizr fork",
-      "kind": "Open source",
-      "summary": "Fork of flutter_flavorizr 2.6.0. Writes each iOS flavor's Google Sign-In URL scheme and GIDClientID at build time, aligns native splash assets with the cold-start storyboard, and keeps build settings across reruns without overwriting main.dart.",
-      "url": "https://github.com/Ajay-kamero/flutter_flavorizr",
-      "platforms": ["iOS", "Android", "Flutter"]
+      "name": "BookForSport",
+      "summary": "Sports venue booking. Consumer app, owner app, Supabase, RBAC.",
+      "url": "https://apps.apple.com/in/app/bookforsport/id6479744382"
     },
     {
-      "name": "LookOff",
-      "kind": "Native app",
-      "summary": "macOS menu-bar break reminder. Short and long breaks, smart pause, posture and blink nudges, daily screen score. Swift 6. macOS 14+.",
-      "url": "https://github.com/Ajypatel/lookoff",
-      "platforms": ["macOS"]
+      "name": "SevenStarFx",
+      "summary": "Currency and copy trading. Flutter, REST, custom animation."
+    },
+    {
+      "name": "Paisha (now Moti)",
+      "summary": "Rides and deliveries. Flutter, Java, Swift.",
+      "url": "https://play.google.com/store/apps/details?id=com.paisha.app"
+    },
+    {
+      "name": "Colleague",
+      "summary": "SaaS ride-hailing. Flutter, WebSockets, AR navigation."
+    },
+    {
+      "name": "Shyama",
+      "summary": "E-commerce Android UI in Kotlin and Jetpack Compose."
     }
   ],
-  "stack": {
-    "mobile": ["Flutter", "Dart", "iOS", "Android", "Swift"],
-    "platform": ["APNs", "Firebase Cloud Messaging", "Crashlytics", "Google Sign-In", "UIScene", "flavors", "native splash"],
-    "practice": ["Git", "physical-device profile builds", "reviewed agent diffs"]
+  "skills": {
+    "platforms": ["Flutter", "Android", "iOS", "Windows", "macOS", "Web", "Jetpack Compose", "Material Design"],
+    "languages": ["Dart", "Kotlin", "TypeScript", "Swift", "Rust", "Java"],
+    "state": ["Riverpod", "BLoC", "Provider", "GetX"],
+    "backend": ["Supabase", "Firebase", "SQLite", "REST", "WebSockets"],
+    "architecture": ["White-label", "CI/CD", "Rust FFI", "EdDSA OTA", "RBAC", "Git"]
   },
-  "ai": {
-    "product": "Client half of a face-search photo product. Sign-in, push, and crash visibility around the model.",
-    "engineering": "Agents may draft. A change is done after a profile build on a real iPhone and a log that matches."
-  },
+  "education": [
+    "Android Development Course (Kotlin specialization), Tops Technologies, Rajkot, May 2022",
+    "Android Developer Certificate, National Skill Development Corporation, issued by Tops Technologies",
+    "Certified Android Developer, Tops Technologies"
+  ],
   "sameAs": [
+    "https://www.linkedin.com/in/ajay-piparva",
     "https://github.com/Ajypatel",
     "https://github.com/Ajay-kamero"
-  ],
-  "machineReadable": ["/llms.txt", "/profile.json"],
-  "limits": "Not the founder of Kamero. No company-wide stats. Only the current Kamero role is listed. No start date, city, email, or earlier employer is stated. Velvet Stories is a client listing."
+  ]
 }

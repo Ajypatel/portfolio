@@ -456,7 +456,7 @@ footer p {
 
   nav ol {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0;
   }
 
@@ -465,8 +465,8 @@ footer p {
     padding-inline: 0.05rem;
     border-left: 0;
     border-bottom: 2px solid transparent;
-    font-size: 0.58rem;
-    letter-spacing: 0.01em;
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
   }
 
   nav a[aria-current="true"] {

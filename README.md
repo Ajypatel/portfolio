@@ -1,13 +1,12 @@
-# Ajay Patel
+# Ajay Piparva
 
-Personal site for Ajay Patel, a Flutter engineer in India. One page: selected work, how AI fits the job, the stack, and a machine-readable brief.
+Personal site for Ajay Piparva, a Flutter and cross-platform developer in Rajkot. One page taken from his résumé: three jobs, eight projects, skills, certificates, and contact.
 
 ## Use it
 
-- **Experience** — current Flutter role at Kamero AI Solutions.
-- **Work** — Kamero photo client, Kamero Invites, branded photographer apps, LookOff.
-- **Practice** — AI in the product, AI in the engineering loop, and why the page is written for a person and a model.
-- **Machine brief** — [`/llms.txt`](public/llms.txt) is the paste-ready profile. [`/profile.json`](public/profile.json) is the same facts as JSON. Person schema is in the page head.
+- **Experience** — Kamero (September 2024 – present), Clevero Technology, 1lint.
+- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, SevenStarFx, Paisha (now Moti), Colleague, Shyama.
+- **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json) repeat the same facts.
 
 ## Run locally
 
