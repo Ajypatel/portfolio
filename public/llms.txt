@@ -1,6 +1,6 @@
 # Ajay Piparva
 
-> Flutter and cross-platform application developer in Rajkot, Gujarat, India. 4+ years. Currently Application / Flutter Developer at Kamero, Ahmedabad (September 2024 – present).
+> Self-taught Flutter and cross-platform developer in Rajkot, Gujarat, India. 4+ years on product apps. Currently Application / Flutter Developer at Kamero, Ahmedabad (September 2024 – present).
 
 ## Contact
 
@@ -14,7 +14,11 @@
 
 ## Summary
 
-Ships scalable mobile (Android, iOS) and desktop (Windows, macOS) apps. 70+ white-label apps from a single codebase, Rust FFI, AI facial recognition APIs, and full-stack Supabase platforms. The résumé cites 50,000+ users on the Kamero white-label platform and 99.4% face-match accuracy.
+Self-motivated and self-taught. The listed course is Android Development at Tops Technologies, Rajkot (May 2022). Flutter, Supabase, desktop, and Rust FFI were learned on live products, not on sample apps.
+
+The career is product-based: apps that stay in the store and get used. Kamero is one product worn by 70+ photographer brands. At 1lint he owned Lifesten Health and BookForSport end to end, and built both the user app and the partner app for Colleague. When a product needed the next layer, he learned it and shipped it.
+
+Also ships scalable mobile (Android, iOS) and desktop (Windows, macOS) apps. Rust FFI, AI facial recognition APIs, and full-stack Supabase platforms. The résumé cites 50,000+ users on the Kamero white-label platform and 99.4% face-match accuracy.
 
 ## Experience
 

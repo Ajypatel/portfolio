@@ -1,9 +1,10 @@
 # Ajay Piparva
 
-Personal site for Ajay Piparva, a Flutter and cross-platform developer in Rajkot. One page taken from his résumé: three jobs, eight projects, skills, certificates, and contact.
+Personal site for Ajay Piparva, a self-taught Flutter developer in Rajkot. One page taken from his résumé: how he learned the job on product apps, three jobs, the listed projects, skills, certificates, and contact.
 
 ## Use it
 
+- **About** — self-taught after the Tops Android course, and the work has been product apps.
 - **Experience** — Kamero (September 2024 – present), Clevero Technology, 1lint.
 - **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, SevenStarFx, Paisha (now Moti), Colleague.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json) repeat the same facts.
