@@ -46,7 +46,7 @@ June 2022 – May 2024
 ## Key projects
 
 - Kamero — AI event photo sharing. Flutter, Android, iOS, face recognition, CI/CD. https://kamero.ai https://apps.apple.com/in/app/kamero/id1124101530 https://play.google.com/store/apps/details?id=com.happyfall.kamero
-- Kamero Admin — Windows and macOS event management. Flutter desktop, Rust FFI, SQLite, Riverpod, EdDSA. https://kamero.ai
+- Kamero Admin — Windows and macOS event management. Flutter desktop, Rust FFI, SQLite, Riverpod, EdDSA. https://docs.google.com/document/d/1im3Gx93qqdU3K8KpOaV3puoUnGRvi9oKPNauqjRONlo/edit?tab=t.0#heading=h.1jgtmo7yl69k
 - Lifesten Health — Flutter mobile and web admin, Supabase, face scanning. https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
 - BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://apps.apple.com/in/app/bookforsport/id6479744382
 - SevenStarFx — currency and copy trading. Flutter, REST, custom animation. Clevero.
