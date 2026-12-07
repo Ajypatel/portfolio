@@ -5,7 +5,7 @@ Personal site for Ajay Piparva, a Flutter and cross-platform developer in Rajkot
 ## Use it
 
 - **Experience** — Kamero (September 2024 – present), Clevero Technology, 1lint.
-- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, SevenStarFx, Paisha (now Moti), Colleague, Shyama.
+- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, SevenStarFx, Paisha (now Moti), Colleague.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json) repeat the same facts.
 
 ## Run locally

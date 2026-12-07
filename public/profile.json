@@ -31,7 +31,7 @@
       "location": "Rajkot",
       "start": "2022-06",
       "end": "2024-05",
-      "summary": "Lifesten Health, BookForSport, Paisha, Colleague, and Shyama. Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
+      "summary": "Lifesten Health, BookForSport, Paisha, and Colleague (user app and partner app). Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
     }
   ],
   "work": [
@@ -66,11 +66,7 @@
     },
     {
       "name": "Colleague",
-      "summary": "SaaS ride-hailing. Flutter, WebSockets, AR navigation."
-    },
-    {
-      "name": "Shyama",
-      "summary": "E-commerce Android UI in Kotlin and Jetpack Compose."
+      "summary": "Uber-style taxi SaaS. Built both the user app and the partner app: working booking and live navigation, WebSockets, AR navigation."
     }
   ],
   "skills": {

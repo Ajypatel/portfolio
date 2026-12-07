@@ -35,7 +35,7 @@ May 2024 – September 2024
 ### Flutter / Mobile Application Developer — 1lint, Rajkot
 June 2022 – May 2024
 
-- Production apps: Lifesten Health, BookForSport, Paisha, Colleague, Shyama. Health, sports booking, ride-hailing, e-commerce.
+- Production apps: Lifesten Health, BookForSport, Paisha, Colleague. Health, sports booking, ride-hailing. Colleague is a taxi SaaS with a user app and a partner app.
 - Full-stack Flutter and Supabase: schema, auth, realtime sync, role-based web admin.
 - Also Flutter, Kotlin (Jetpack Compose), Java, and Swift. WebSocket tracking and location navigation.
 
@@ -47,8 +47,7 @@ June 2022 – May 2024
 - BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://apps.apple.com/in/app/bookforsport/id6479744382
 - SevenStarFx — currency and copy trading. Flutter, REST, custom animation. Clevero.
 - Paisha, now Moti — rides and deliveries. Flutter, Java, Swift. https://play.google.com/store/apps/details?id=com.paisha.app
-- Colleague — SaaS ride-hailing. Flutter, WebSockets, AR navigation.
-- Shyama — e-commerce. Kotlin, Jetpack Compose, Material Design.
+- Colleague — taxi SaaS, Uber-style. User app and partner app, both developed by Ajay. Working booking system and live navigation. Flutter, WebSockets, AR navigation.
 
 ## Skills
 
