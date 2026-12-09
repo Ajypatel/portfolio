@@ -13,23 +13,21 @@ const sections = links
   .filter(Boolean);
 
 const nav = document.querySelector("nav");
-const list = nav?.querySelector("ol");
+const indexNum = nav?.querySelector(".nav-index span");
 
 function markLink(id) {
   let current = null;
-  for (const link of links) {
+  links.forEach((link, index) => {
     const on = id && link.getAttribute("href") === `#${id}`;
     if (on) {
       link.setAttribute("aria-current", "true");
       current = link;
+      if (indexNum) indexNum.textContent = String(index + 1).padStart(2, "0");
     } else {
       link.removeAttribute("aria-current");
     }
-  }
-  if (current && list) {
-    list.style.setProperty("--spy-y", `${current.offsetTop}px`);
-    list.style.setProperty("--spy-h", `${current.offsetHeight}px`);
-  }
+  });
+  return current;
 }
 
 function sectionInView() {
@@ -89,7 +87,46 @@ if (sections.length > 0 && nav) {
     const max = document.documentElement.scrollHeight - window.innerHeight;
     const progress = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
     nav.style.setProperty("--read", `${progress}`);
+    links.forEach((link, index) => {
+      link.parentElement.classList.toggle("is-passed", progress >= (index + 0.5) / links.length);
+    });
   };
+
+  for (const link of links) {
+    const node = link.parentElement.querySelector(".node");
+    link.addEventListener("click", () => {
+      if (!node || motion) return;
+      node.classList.remove("is-snap");
+      void node.offsetWidth;
+      node.classList.add("is-snap");
+      node.addEventListener("animationend", () => node.classList.remove("is-snap"), { once: true });
+    });
+  }
+
+  const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (fine && !motion) {
+    nav.addEventListener("mousemove", (event) => {
+      const link = event.target.closest("a");
+      for (const other of links) {
+        if (other !== link) {
+          other.style.removeProperty("--mx");
+          other.style.removeProperty("--my");
+        }
+      }
+      if (!link || !nav.contains(link)) return;
+      const rect = link.getBoundingClientRect();
+      const x = Math.max(-3, Math.min(3, (event.clientX - (rect.left + rect.width / 2)) * 0.08));
+      const y = Math.max(-2, Math.min(2, (event.clientY - (rect.top + rect.height / 2)) * 0.08));
+      link.style.setProperty("--mx", `${x.toFixed(2)}px`);
+      link.style.setProperty("--my", `${y.toFixed(2)}px`);
+    });
+    nav.addEventListener("mouseleave", () => {
+      for (const link of links) {
+        link.style.removeProperty("--mx");
+        link.style.removeProperty("--my");
+      }
+    });
+  }
 
   const observer = new IntersectionObserver(apply, {
     rootMargin: "-18% 0px -45% 0px",

@@ -139,6 +139,13 @@ nav ol {
   list-style: none;
 }
 
+.nav-index,
+.rail,
+.node,
+.nav-note {
+  display: none;
+}
+
 nav a {
   display: inline-flex;
   align-items: center;
@@ -729,7 +736,7 @@ footer p {
 @media (min-width: 900px) {
   .shell {
     display: grid;
-    grid-template-columns: 12.25rem minmax(0, 1fr);
+    grid-template-columns: 13.75rem minmax(0, 1fr);
     column-gap: 3.5rem;
     align-items: start;
     padding-top: 1.5rem;
@@ -751,29 +758,83 @@ footer p {
   }
 
   nav {
+    --rail-x: 1.45rem;
     position: relative;
-    margin-top: 1.35rem;
-    padding-left: 0.85rem;
+    margin-top: 2.15rem;
+    padding: 0.2rem 0 0.2rem var(--rail-x);
   }
 
-  nav::before,
-  nav::after {
+  .nav-index {
+    display: block;
+    position: absolute;
+    top: -1.55rem;
+    left: var(--rail-x);
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+  }
+
+  .nav-index span {
+    color: var(--text);
+  }
+
+  .nav-index::after {
     content: "";
+    display: block;
+    width: 1.7rem;
+    height: 1px;
+    margin-top: 0.28rem;
+    background: var(--copper);
+  }
+
+  .rail {
+    display: block;
     position: absolute;
     left: 0;
     top: 0;
-    width: 1px;
+    bottom: 0;
+    width: 11px;
     pointer-events: none;
   }
 
-  nav::before {
-    bottom: 0;
+  .rail::before {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    bottom: 7px;
+    width: 1px;
     background: var(--line);
   }
 
-  nav::after {
-    height: calc(var(--read, 0) * 100%);
+  .rail-fill {
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    width: 1px;
+    height: calc((100% - 14px) * var(--read, 0));
     background: var(--copper);
+  }
+
+  .cap {
+    position: absolute;
+    left: 1px;
+    width: 9px;
+    height: 9px;
+    background:
+      linear-gradient(var(--copper), var(--copper)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--copper), var(--copper)) 0 50% / 100% 1px no-repeat;
+  }
+
+  .cap:first-of-type {
+    top: -4px;
+  }
+
+  .cap:last-of-type {
+    bottom: -4px;
   }
 
   nav ol {
@@ -786,34 +847,111 @@ footer p {
     gap: 0;
   }
 
-  nav ol::after {
+  nav li {
+    position: relative;
+  }
+
+  nav li:not(:last-child)::after {
     content: "";
     position: absolute;
-    left: -0.85rem;
-    top: 0;
-    width: 2px;
-    height: var(--spy-h, 2.75rem);
-    background: var(--copper);
-    transform: translateY(var(--spy-y, 0px));
+    left: calc(var(--rail-x) * -1 + 2px);
+    bottom: 0;
+    width: 7px;
+    height: 1px;
+    background: rgba(28, 23, 18, 0.28);
     pointer-events: none;
   }
 
-  nav a {
+  nav li.is-passed:not(:last-child)::after {
+    background: var(--copper);
+  }
+
+  .node {
+    --node: var(--muted);
+    display: block;
+    position: absolute;
+    z-index: 1;
+    left: calc(var(--rail-x) * -1 + 1px);
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    transform: translateY(-50%);
+    pointer-events: none;
+    background:
+      linear-gradient(var(--node), var(--node)) 50% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--node), var(--node)) 0 50% / 100% 1px no-repeat;
+  }
+
+  .node::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 9px;
+    height: 9px;
+    margin: -5px 0 0 -5px;
+    border: 1px solid var(--copper);
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  nav li:hover .node,
+  nav li:focus-within .node,
+  nav li:has(a[aria-current="true"]) .node,
+  nav li.is-passed .node {
+    --node: var(--copper);
+  }
+
+  nav li.is-passed .node {
+    opacity: 0.72;
+  }
+
+  nav li:hover .node,
+  nav li:focus-within .node,
+  nav li:has(a[aria-current="true"]) .node {
+    opacity: 1;
+  }
+
+  nav li:has(a[aria-current="true"]) .node::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 3px;
+    width: 3px;
+    height: 3px;
+    background: var(--copper);
+  }
+
+  header nav a {
     counter-increment: section;
     position: relative;
     display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0.35rem 0.15rem 0.35rem 0.35rem;
+    align-items: flex-start;
+    width: 9.6rem;
+    max-width: 100%;
+    min-height: 3.2rem;
+    padding: 0.5rem 0.45rem 0.72rem 0.4rem;
     border-left: 0;
-    background-image: linear-gradient(var(--copper), var(--copper));
+    background-image:
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper)),
+      linear-gradient(var(--copper), var(--copper));
     background-repeat: no-repeat;
-    background-position: 0 100%;
-    background-size: 0 1px;
+    background-position:
+      left 0.18rem,
+      left 0.18rem,
+      left calc(100% - 0.18rem),
+      right 0.18rem,
+      right 0.18rem,
+      right calc(100% - 0.18rem);
+    background-size: 0 0, 0 0, 0 0, 0 0, 0 0;
   }
 
-  nav a::before {
+  header nav a::before {
     content: counter(section, decimal-leading-zero);
     flex: 0 0 auto;
     margin-right: 0.55rem;
@@ -821,21 +959,53 @@ footer p {
     font-weight: 500;
   }
 
-  nav a:hover,
-  nav a:focus-visible {
+  header nav a:hover,
+  header nav a:focus-visible {
     color: var(--text);
-    background-size: 100% 1px;
+    background-size:
+      1px 2.84rem, 0.42rem 1px, 0.42rem 1px,
+      1px 2.84rem, 0.42rem 1px, 0.42rem 1px;
   }
 
-  nav a:focus-visible {
+  header nav a:focus-visible {
     outline: 2px solid var(--copper);
     outline-offset: 3px;
   }
 
-  nav a[aria-current="true"] {
+  header nav a[aria-current="true"] {
     border-left-color: transparent;
     color: var(--text);
     font-weight: 500;
+    background-size:
+      1px 2.84rem, 0.42rem 1px, 0.42rem 1px,
+      0 0, 0 0, 0 0;
+  }
+
+  header nav a[aria-current="true"]:hover,
+  header nav a[aria-current="true"]:focus-visible {
+    background-size:
+      1px 2.84rem, 0.42rem 1px, 0.42rem 1px,
+      1px 2.84rem, 0.42rem 1px, 0.42rem 1px;
+  }
+
+  .nav-note {
+    display: block;
+    position: absolute;
+    left: 2.35rem;
+    bottom: 0.32rem;
+    color: var(--copper);
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  nav li:hover .nav-note,
+  nav li:focus-within .nav-note {
+    opacity: 1;
   }
 
   .practice {
@@ -930,20 +1100,63 @@ footer p {
   }
 
   @media (min-width: 900px) {
-    nav a,
-    nav ol::after,
-    nav::after {
-      transition: color 220ms ease, background-size 220ms ease, translate 220ms ease, scale 200ms ease, transform 240ms ease, height 200ms linear;
+    header nav a,
+    header nav a:hover,
+    header nav a:focus-visible {
+      transition: color 220ms ease, background-size 260ms cubic-bezier(0.2, 0.7, 0.2, 1), translate 240ms cubic-bezier(0.2, 0.7, 0.2, 1), scale 200ms ease;
+      translate: calc(0.18rem * var(--hot, 0) + var(--mx, 0px)) var(--my, 0px);
     }
 
-    nav a:hover,
-    nav a:focus-visible {
-      translate: 0.28rem 0;
+    nav li:hover a,
+    nav li:focus-within a {
+      --hot: 1;
     }
 
-    nav a:active {
+    header nav a:active {
       scale: 0.98;
     }
+
+    .node {
+      transition: transform 240ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 200ms ease;
+    }
+
+    nav li:hover .node,
+    nav li:focus-within .node {
+      transform: translateY(-50%) rotate(45deg) scale(1.18);
+    }
+
+    .nav-note {
+      translate: 0 0.12rem;
+      transition: opacity 220ms ease, translate 220ms ease;
+    }
+
+    nav li:hover .nav-note,
+    nav li:focus-within .nav-note {
+      translate: 0 0;
+    }
+
+    .rail-fill {
+      transition: height 220ms linear;
+    }
+
+    .node.is-snap {
+      animation: node-pop 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
+
+    .node.is-snap::before {
+      animation: cross-snap 280ms ease;
+    }
+  }
+
+  @keyframes node-pop {
+    0% { transform: translateY(-50%) scale(1); }
+    40% { transform: translateY(-50%) scale(1.45) rotate(45deg); }
+    100% { transform: translateY(-50%) scale(1) rotate(0deg); }
+  }
+
+  @keyframes cross-snap {
+    0% { opacity: 0.85; transform: scale(0.35); }
+    100% { opacity: 0; transform: scale(2.2); }
   }
 
   .links a:hover,
