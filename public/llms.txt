@@ -47,7 +47,7 @@ June 2022 – May 2024
 ## Selected projects
 
 - Kamero — AI event photo sharing. Flutter, Android, iOS, face recognition, CI/CD. 100K+ downloads and 4.6 on Google Play. https://kamero.ai https://apps.apple.com/in/app/kamero/id1124101530 https://play.google.com/store/apps/details?id=com.happyfall.kamero
-- Kamero Admin — Windows and macOS event management. Flutter desktop, Rust FFI, SQLite, Riverpod, EdDSA. No public store listing or website.
+- Kamero Admin — Flutter desktop app for Windows and macOS. One-shot folder upload (subfolders become albums), background queue, bulk download into album folders. SQLite upload queue, Rust FFI image processing and watermarks, EdDSA-verified updates. No store listing. https://kamero.ai/desktop-app https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg
 - Lifesten Health — Flutter mobile and web admin, Supabase, face scanning. https://apps.apple.com/in/app/lifesten-health/id6447431354 https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
 - BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://play.google.com/store/apps/details?id=com.bookforsport https://play.google.com/store/apps/details?id=com.bookforsport.partner https://apps.apple.com/in/app/bookforsport/id6479744382 https://apps.apple.com/in/app/bookforsport-partner/id6479747795
 - Moti (formerly Paisha) — rides and deliveries. Flutter, Java, Swift. 100K+ downloads on Google Play. https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322 https://play.google.com/store/apps/details?id=com.paisha.app

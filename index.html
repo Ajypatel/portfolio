@@ -230,11 +230,17 @@
                   <p class="index">02</p>
                   <div>
                     <h3>Kamero Admin</h3>
-                    <p class="meta">Desktop event management · Flutter · Rust FFI · SQLite · Riverpod · EdDSA</p>
+                    <p class="meta">Windows and macOS · Flutter desktop · Rust FFI · SQLite · EdDSA</p>
                     <ul>
-                      <li>Windows and macOS admin suite. Rust FFI modules do native image processing and dynamic watermarking.</li>
-                      <li>SQLite-backed concurrent upload queue for event media, plus OTA updates checked with EdDSA signatures.</li>
+                      <li>Flutter desktop app for Windows and macOS. A photographer picks one folder and each subfolder becomes an album; the upload keeps running in the background.</li>
+                      <li>The queue lives in SQLite on the machine, so it can pause, resume, and continue after the app is closed. Rust FFI does the native image processing and watermarks.</li>
+                      <li>Update checks are signed with EdDSA. The same app covers events, albums, QR sharing, Kam-Sync accounts, and a bulk download of an event into album folders.</li>
                     </ul>
+                    <p class="links">
+                      <a href="https://kamero.ai/desktop-app" target="_blank" rel="noopener noreferrer">Website<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe" target="_blank" rel="noopener noreferrer">Windows<span class="sr-only"> (opens in a new tab)</span></a>
+                      <a href="https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg" target="_blank" rel="noopener noreferrer">macOS<span class="sr-only"> (opens in a new tab)</span></a>
+                    </p>
                   </div>
                 </article>
               </li>

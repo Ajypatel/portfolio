@@ -31,7 +31,7 @@ Delete both apex A records (`3.33.130.190` and `15.197.148.33`). Change the `www
 - **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, Moti, LookOff, SevenStarFx, Colleague, Shyama.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json).
 
-SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin and LookOff have no store screenshots.
+SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin links to the official desktop page and the public Windows and macOS downloads. That page has no screenshot of the desktop app, so the card has no image. LookOff has no store screenshots.
 
 ## Run locally
 
