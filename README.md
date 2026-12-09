@@ -2,7 +2,27 @@
 
 Portfolio for Ajay Piparva, a Flutter developer in Rajkot. One page: availability, experience, selected projects, skills, certificates, and contact.
 
-Live site: [https://ajay.apps.grok.bot/](https://ajay.apps.grok.bot/)
+Public URL, once DNS is pointed: [https://ajypatel.com/](https://ajypatel.com/). The Grok Build copy stays at [https://ajay.apps.grok.bot/](https://ajay.apps.grok.bot/) until then. That host cannot attach a custom domain, and it sends `x-robots-tag: noindex`.
+
+## Deploy on Vercel
+
+The site is a static Vite build. `npm run build` writes `dist/`. `vercel.json` sends `www` to the apex and sets a few response headers. Vercel compresses responses and redirects HTTP to HTTPS.
+
+1. Import this repo in Vercel. Framework preset Vite. Build command `npm run build`. Output `dist`.
+2. In the project, open Settings → Domains and add `ajypatel.com` and `www.ajypatel.com`. Set `www` to redirect to the apex if the dashboard offers that. The repo redirect covers the same case.
+3. At GoDaddy, replace the parking records with the records in the section below. If the Vercel domain card shows a different A address or a project-specific CNAME, use those values instead.
+4. Leave the nameservers on `ns49.domaincontrol.com` and `ns50.domaincontrol.com`.
+
+### GoDaddy DNS
+
+Delete both apex A records (`3.33.130.190` and `15.197.148.33`). Change the `www` CNAME so it no longer points at `ajypatel.com`. There are no MX or TXT records to keep.
+
+| Type | Host | Value | TTL |
+|---|---|---|---|
+| A | `@` | `76.76.21.21` | 600 |
+| CNAME | `www` | `cname.vercel-dns.com` | 600 |
+
+`76.76.21.21` and `cname.vercel-dns.com` are the records Vercel still accepts. Newer projects are sometimes given another A address, such as `216.198.79.1`, and a CNAME that belongs only to that project. Copy those from the domain card when they differ.
 
 ## Use it
 
