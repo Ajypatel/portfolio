@@ -1,21 +1,25 @@
 {
   "name": "Ajay Piparva",
   "alternateName": "Ajay Patel",
-  "role": "Flutter and cross-platform application developer",
+  "url": "https://ajay.apps.grok.bot/",
+  "role": "Senior Front Developer – Flutter",
   "location": "Rajkot, Gujarat, India",
   "email": "apiparva@gmail.com",
   "telephone": "+91 6352890145",
   "linkedin": "https://www.linkedin.com/in/ajay-piparva",
-  "summary": "Self-motivated, self-taught Flutter developer. 4+ years on product apps for Android, iOS, Windows, and macOS. Tops Technologies Android course in May 2022, then Flutter, Supabase, desktop, and Rust FFI learned on live products.",
-  "about": "Product-based work the whole way. Kamero is one product worn by 70+ photographer brands. Owned Lifesten Health and BookForSport end to end at 1lint, and built both the user app and the partner app for Colleague. Learns the next layer when the product needs it.",
+  "github": "https://github.com/Ajypatel",
+  "resume": "https://ajay.apps.grok.bot/ajay-piparva-resume.pdf",
+  "availability": "Remote roles first. Open to relocating anywhere in India. Available from January 2027.",
+  "summary": "Flutter developer, 4+ years, on Android, iOS, and desktop. Self-taught on live products after a Tops Technologies Android course in May 2022.",
+  "about": "One Flutter codebase at Kamero runs 70+ photographer brands and 50,000+ users, plus a Windows and macOS admin app with Rust FFI. At 1lint, Lifesten Health and BookForSport went from the database to the stores. Colleague was rider and driver booking with live tracking. Career before Kamero: 1lint, then Clevero.",
   "languages": ["English", "Gujarati", "Hindi"],
   "experience": [
     {
-      "title": "Application / Flutter Developer",
-      "org": "Kamero",
+      "title": "Senior Front Developer – Flutter",
+      "org": "Kamero AI Solutions",
       "location": "Ahmedabad",
       "start": "2024-09",
-      "end": null,
+      "end": "2027-01",
       "summary": "White-label Flutter for 70+ photographer apps and 50,000+ users. Desktop admin with Rust FFI, SQLite upload queue, and EdDSA OTA. Face-match APIs at 99.4%. CI/CD for store releases."
     },
     {
@@ -32,42 +36,60 @@
       "location": "Rajkot",
       "start": "2022-06",
       "end": "2024-05",
-      "summary": "Lifesten Health, BookForSport, Paisha, and Colleague (user app and partner app). Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
+      "summary": "Lifesten Health, BookForSport, Paisha, Colleague, and Shyama. Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
     }
   ],
   "work": [
     {
       "name": "Kamero",
-      "summary": "AI event photo sharing. White-label Flutter, face recognition, CI/CD.",
-      "url": "https://kamero.ai"
+      "summary": "AI event photo sharing. White-label Flutter, face recognition, CI/CD. 100K+ downloads and 4.6 on Google Play.",
+      "url": "https://kamero.ai",
+      "playStore": "https://play.google.com/store/apps/details?id=com.happyfall.kamero",
+      "appStore": "https://apps.apple.com/in/app/kamero/id1124101530"
     },
     {
       "name": "Kamero Admin",
-      "summary": "Windows and macOS admin. Rust FFI, SQLite queue, Riverpod, EdDSA OTA.",
-      "url": "https://docs.google.com/document/d/1im3Gx93qqdU3K8KpOaV3puoUnGRvi9oKPNauqjRONlo/edit?tab=t.0#heading=h.1jgtmo7yl69k"
+      "summary": "Windows and macOS admin. Rust FFI, SQLite queue, Riverpod, EdDSA OTA. No public listing."
     },
     {
       "name": "Lifesten Health",
       "summary": "Flutter mobile and web admin, Supabase, face scanning and wellness tracking.",
-      "url": "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth"
+      "playStore": "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth",
+      "appStore": "https://apps.apple.com/in/app/lifesten-health/id6447431354"
     },
     {
       "name": "BookForSport",
       "summary": "Sports venue booking. Consumer app, owner app, Supabase, RBAC.",
-      "url": "https://apps.apple.com/in/app/bookforsport/id6479744382"
+      "playStore": "https://play.google.com/store/apps/details?id=com.bookforsport",
+      "playStorePartner": "https://play.google.com/store/apps/details?id=com.bookforsport.partner",
+      "appStore": "https://apps.apple.com/in/app/bookforsport/id6479744382",
+      "appStorePartner": "https://apps.apple.com/in/app/bookforsport-partner/id6479747795"
+    },
+    {
+      "name": "Moti",
+      "summary": "Formerly Paisha. Rides and deliveries. Flutter, Java, Swift. 100K+ downloads on Google Play.",
+      "playStore": "https://play.google.com/store/apps/details?id=com.paisha.app",
+      "appStore": "https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322"
+    },
+    {
+      "name": "LookOff",
+      "summary": "macOS menu-bar break reminder. Swift 6. Source on GitHub, no store listing.",
+      "url": "https://github.com/Ajypatel/lookoff"
     },
     {
       "name": "SevenStarFx",
-      "summary": "Currency and copy trading. Flutter, REST, custom animation."
-    },
-    {
-      "name": "Paisha (now Moti)",
-      "summary": "Rides and deliveries. Flutter, Java, Swift.",
-      "url": "https://play.google.com/store/apps/details?id=com.paisha.app"
+      "summary": "Currency and copy trading. Flutter, REST, custom animation.",
+      "released": false
     },
     {
       "name": "Colleague",
-      "summary": "Uber-style taxi SaaS. Built both the user app and the partner app: working booking and live navigation, WebSockets, AR navigation."
+      "summary": "Rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation.",
+      "released": false
+    },
+    {
+      "name": "Shyama",
+      "summary": "E-commerce Android UI in Kotlin and Jetpack Compose.",
+      "released": false
     }
   ],
   "skills": {
@@ -84,7 +106,6 @@
   ],
   "sameAs": [
     "https://www.linkedin.com/in/ajay-piparva",
-    "https://github.com/Ajypatel",
-    "https://github.com/Ajay-kamero"
+    "https://github.com/Ajypatel"
   ]
 }

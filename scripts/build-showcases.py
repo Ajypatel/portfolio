@@ -1,0 +1,201 @@
+#!/usr/bin/env python3
+"""Build portfolio showcase WebPs and the Open Graph image.
+
+Reads official screenshots from public/projects/<slug>/source and writes
+public/projects/<slug>/hero.webp. Also writes public/og.png.
+
+Lifesten sources are raw App Store UI, so they sit inside a phone bezel.
+Kamero, BookForSport, and Moti store screenshots already include a device
+and caption. Those are placed as cards, not inside a second phone, so the
+store artwork stays intact.
+
+Requires Pillow and Google Chrome (or Chromium).
+"""
+
+from __future__ import annotations
+
+import shutil
+import subprocess
+import tempfile
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "public"
+WIDTH = 1400
+HEIGHT = 780
+
+# mode "phone": raw UI inside a bezel. mode "card": official store image as-is.
+PROJECTS = {
+    "lifesten": "phone",
+    "kamero": "card",
+    "bookforsport": "card",
+    "moti": "card",
+}
+
+
+def chrome() -> str:
+    direct = Path("/opt/google/chrome/chrome")
+    if direct.is_file():
+        return str(direct)
+    for name in ("google-chrome", "google-chrome-stable", "chromium", "chromium-browser"):
+        path = shutil.which(name)
+        if path:
+            return path
+    raise SystemExit("Google Chrome or Chromium is required to render showcases.")
+
+
+def sources(slug: str) -> list[Path]:
+    folder = PUBLIC / "projects" / slug / "source"
+    files = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
+    if len(files) < 2:
+        raise SystemExit(f"{folder} needs at least two screenshots")
+    return files[:3]
+
+
+def stage_html(slug: str, mode: str, files: list[Path]) -> str:
+    shots = []
+    for index, path in enumerate(files):
+        role = "mid" if index == 1 else "side"
+        src = path.resolve().as_uri()
+        if mode == "phone":
+            shots.append(f'<div class="phone {role}"><img src="{src}" alt=""></div>')
+        else:
+            shots.append(f'<img class="card {role}" src="{src}" alt="">')
+    # Put the middle screenshot in the center.
+    if len(shots) == 3:
+        shots = [shots[0], shots[1], shots[2]]
+    phone_css = """
+      .phone { background:#1c1712; border-radius:38px; padding:11px; box-shadow:0 28px 50px rgba(28,23,18,.18); }
+      .phone img { display:block; height:560px; width:auto; border-radius:28px; }
+      .phone.mid img { height:640px; }
+      .phone.side { transform: translateY(36px); }
+    """
+    card_css = """
+      .card { display:block; height:620px; width:auto; border-radius:18px; box-shadow:0 28px 50px rgba(28,23,18,.16); }
+      .card.mid { height:680px; }
+      .card.side { transform: translateY(28px); }
+    """
+    extra = phone_css if mode == "phone" else card_css
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {{ margin:0; overflow:hidden; }}
+  body {{
+    width:{WIDTH}px; height:{HEIGHT}px; box-sizing:border-box;
+    display:flex; align-items:flex-end; justify-content:center; gap:28px;
+    padding:36px 40px 28px;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(141,76,26,.18), transparent 46%),
+      radial-gradient(ellipse at 100% 100%, rgba(58,92,78,.16), transparent 48%),
+      #f7f4ef;
+  }}
+  {extra}
+</style>
+</head>
+<body>
+  {''.join(shots)}
+</body>
+</html>
+"""
+
+
+def shoot(html: str, dest: Path, width: int, height: int) -> None:
+    with tempfile.TemporaryDirectory() as tmp:
+        page = Path(tmp) / "stage.html"
+        page.write_text(html, encoding="utf-8")
+        png = Path(tmp) / "shot.png"
+        profile = Path(tmp) / "profile"
+        subprocess.run(
+            [
+                chrome(),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-sandbox",
+                "--disable-dev-shm-usage",
+                "--hide-scrollbars",
+                "--no-first-run",
+                "--force-device-scale-factor=1",
+                f"--user-data-dir={profile}",
+                f"--window-size={width},{height}",
+                "--virtual-time-budget=8000",
+                f"--screenshot={png}",
+                page.as_uri(),
+            ],
+            check=True,
+            timeout=45,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        image = Image.open(png).convert("RGB")
+        # Chrome at 2x can add a pixel of window chrome. Fit to the stage.
+        image = image.resize((width, height), Image.Resampling.LANCZOS)
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.suffix == ".webp":
+            image.save(dest, "WEBP", quality=82, method=6)
+        else:
+            image.save(dest, "PNG", optimize=True)
+
+
+def og_html() -> str:
+    return """<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin:0; overflow:hidden; }
+  body {
+    width:1200px; height:630px; box-sizing:border-box;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:72px 80px;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(141,76,26,.20), transparent 42%),
+      radial-gradient(ellipse at 100% 80%, rgba(58,92,78,.16), transparent 46%),
+      #fff;
+    color:#1c1712;
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  body::before {
+    content:"";
+    position:absolute; inset:22px;
+    pointer-events:none;
+    background:
+      linear-gradient(#3a5c4e,#3a5c4e) left top / 1px 28px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left top / 28px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right top / 1px 28px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right top / 28px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 1px 28px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 28px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 1px 28px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 28px 1px no-repeat;
+  }
+  p { margin:0; letter-spacing:.16em; text-transform:uppercase; font-family:ui-monospace, Menlo, monospace; font-size:18px; color:#8d4c1a; }
+  h1 { margin:.35em 0 0; font-size:84px; font-weight:600; letter-spacing:-.04em; line-height:.95; }
+  h2 { margin:.45em 0 0; font-size:36px; font-weight:500; letter-spacing:-.03em; }
+</style>
+</head>
+<body>
+  <p>Ajay Piparva · Rajkot</p>
+  <h1>Ajay Piparva</h1>
+  <h2>Flutter developer</h2>
+</body>
+</html>
+"""
+
+
+def main() -> None:
+    for slug, mode in PROJECTS.items():
+        files = sources(slug)
+        dest = PUBLIC / "projects" / slug / "hero.webp"
+        shoot(stage_html(slug, mode, files), dest, WIDTH, HEIGHT)
+        print(dest.relative_to(ROOT), dest.stat().st_size)
+    og = PUBLIC / "og.png"
+    shoot(og_html(), og, 1200, 630)
+    print(og.relative_to(ROOT), og.stat().st_size)
+
+
+if __name__ == "__main__":
+    main()

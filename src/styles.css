@@ -124,10 +124,6 @@ nav ol {
   list-style: none;
 }
 
-.mark-short {
-  display: none;
-}
-
 nav a {
   display: inline-flex;
   align-items: center;
@@ -175,24 +171,33 @@ main > section > .kicker::before {
 
 h1 {
   margin: 0;
+  max-width: 18em;
   font-family: var(--serif);
-  font-size: clamp(3.5rem, 12vw, 7.25rem);
+  font-size: clamp(1.85rem, 4.4vw, 3.35rem);
   font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 0.88;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
   text-wrap: balance;
+}
+
+.name {
+  margin: 0 0 0.45rem;
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.4vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
 }
 
 .role {
   position: relative;
-  max-width: 16ch;
-  margin: 1.1rem 0 0;
+  max-width: 40rem;
+  margin: 1rem 0 0;
   font-family: var(--serif);
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  text-wrap: balance;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+  text-wrap: pretty;
 }
 
 .lede {
@@ -396,6 +401,27 @@ code {
   font-size: 0.86em;
 }
 
+.shot {
+  margin: 1rem 0 0.2rem;
+}
+
+.shot img {
+  display: block;
+  width: min(100%, 42rem);
+  height: auto;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(28, 23, 18, 0.12);
+}
+
+.note {
+  margin: 0.55rem 0 0;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .links {
   display: flex;
   flex-wrap: wrap;
@@ -504,71 +530,54 @@ footer p {
 
 @media (max-width: 899px) {
   main section {
-    scroll-margin-top: 7.5rem;
+    scroll-margin-top: 5.25rem;
   }
 
-  .mark-full {
-    display: none;
-  }
-
-  .mark-short {
-    display: inline;
+  .mark {
+    flex: 0 0 auto;
+    font-size: 1.05rem;
   }
 
   header {
-    flex-wrap: wrap;
-    row-gap: 0.15rem;
-  }
-
-  nav {
-    flex: 1 0 100%;
-  }
-
-  nav ol {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0;
-  }
-
-  nav a {
-    justify-content: center;
-    padding-inline: 0.05rem;
-    border-left: 0;
-    border-bottom: 2px solid transparent;
-    font-size: 0.58rem;
-    letter-spacing: 0.01em;
-  }
-
-  nav a[aria-current="true"] {
-    border-bottom-color: var(--copper);
-  }
-
-  header {
+    flex-wrap: nowrap;
+    gap: 0.65rem;
     border-bottom: 1px solid var(--line);
     background: rgba(255, 255, 255, 0.96);
   }
 
   header::before {
-    content: "";
-    position: absolute;
-    top: 0.78rem;
-    right: 0.9rem;
-    width: 0.72rem;
-    height: 0.72rem;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--sage), var(--sage)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--sage), var(--sage)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--copper), var(--copper)) 0 0.3rem / 0.42rem 1px no-repeat,
-      linear-gradient(var(--copper), var(--copper)) 0.18rem 0.12rem / 1px 0.42rem no-repeat;
+    content: none;
   }
-}
 
-@media (max-width: 360px) {
+  nav {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  nav ol {
+    display: flex;
+    flex-wrap: nowrap;
+    width: max-content;
+    gap: 0;
+  }
+
   nav a {
-    padding-inline: 0;
-    font-size: 0.52rem;
-    letter-spacing: 0;
+    white-space: nowrap;
+    padding-inline: 0.45rem;
+    border-left: 0;
+    border-bottom: 2px solid transparent;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+  }
+
+  nav a[aria-current="true"] {
+    border-bottom-color: var(--copper);
   }
 }
 
@@ -605,6 +614,11 @@ footer p {
     padding: 0.2rem 0 0;
     background: transparent;
     backdrop-filter: none;
+  }
+
+  .mark {
+    font-size: 1.15rem;
+    line-height: 1.15;
   }
 
   nav ol {
@@ -685,25 +699,7 @@ footer p {
   }
 
   .role {
-    max-width: none;
-    display: grid;
-    grid-template-columns: 16ch minmax(2.6rem, 1fr);
-    column-gap: 1.25rem;
-    align-items: start;
-  }
-
-  .role::after {
-    content: "";
-    justify-self: end;
-    margin-top: 1.35rem;
-    width: 2.35rem;
-    height: 2.35rem;
-    pointer-events: none;
-    background:
-      linear-gradient(var(--sage), var(--sage)) 100% 0 / 1px 100% no-repeat,
-      linear-gradient(var(--sage), var(--sage)) 0 0 / 100% 1px no-repeat,
-      linear-gradient(var(--copper), var(--copper)) 0.42rem 0.42rem / 1px 0.7rem no-repeat,
-      linear-gradient(var(--copper), var(--copper)) 0.15rem 0.72rem / 0.7rem 1px no-repeat;
+    max-width: 40rem;
   }
 }
 
@@ -785,6 +781,7 @@ footer p {
     }
   }
 
+  .name,
   .role,
   main > .lede,
   .actions,

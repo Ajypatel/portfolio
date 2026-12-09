@@ -15,3 +15,5 @@ Allow: /
 
 User-agent: Applebot-Extended
 Allow: /
+
+Sitemap: https://ajay.apps.grok.bot/sitemap.xml

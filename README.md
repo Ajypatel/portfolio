@@ -1,13 +1,17 @@
 # Ajay Piparva
 
-Personal site for Ajay Piparva, a self-taught Flutter developer in Rajkot. One page taken from his résumé: how he learned the job on product apps, three jobs, the listed projects, skills, certificates, and contact.
+Portfolio for Ajay Piparva, a Flutter developer in Rajkot. One page: availability, experience, selected projects, skills, certificates, and contact.
+
+Live site: [https://ajay.apps.grok.bot/](https://ajay.apps.grok.bot/)
 
 ## Use it
 
-- **About** — self-taught after the Tops Android course, and the work has been product apps.
-- **Experience** — Kamero (September 2024 – present), Clevero Technology, 1lint.
-- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, SevenStarFx, Paisha (now Moti), Colleague.
-- **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json) repeat the same facts.
+- **Hero** — open to remote roles first, relocation anywhere in India, available from January 2027. Résumé download, email, projects.
+- **Experience** — Kamero AI Solutions (September 2024 – January 2027), then Clevero Technology, then 1lint. Before Kamero the order is 1lint, then Clevero.
+- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, Moti, LookOff, SevenStarFx, Colleague, Shyama.
+- **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json).
+
+SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin and LookOff have no store screenshots.
 
 ## Run locally
 
@@ -23,6 +27,15 @@ npm run build
 npm run preview
 ```
 
-## Notes
+## Screenshots
 
-Copy stays inside public work: GitHub (`Ajypatel`, `Ajay-kamero`) and the Kamero product. Company-wide stats, a private email, and job dates are left off on purpose.
+Official store screenshots live in `public/projects/<slug>/source/`. `scripts/build-showcases.py` composites them into `hero.webp` and writes `public/og.png`.
+
+Lifesten sources are raw App Store UI inside a phone frame. Kamero, BookForSport, and Moti sources are the stores’ own marketing screenshots, which already include a device, so the script does not put a second frame around them.
+
+```bash
+pip install pillow
+python3 scripts/build-showcases.py
+```
+
+Needs Google Chrome or Chromium.
