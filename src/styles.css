@@ -322,9 +322,14 @@ main section > h2 {
 .work article {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.35rem 1.5rem;
   padding: 1.7rem 0 1.85rem;
   border-top: 1px solid var(--line);
+}
+
+.work article > div {
+  min-width: 0;
 }
 
 .work article::after {
@@ -411,6 +416,99 @@ code {
   height: auto;
   border-radius: 14px;
   box-shadow: 0 18px 40px rgba(28, 23, 18, 0.12);
+}
+
+.reel {
+  position: relative;
+  min-width: 0;
+  margin: 0.75rem 0 0;
+}
+
+.reel-track {
+  min-width: 0;
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 2.4rem;
+  scroll-behavior: smooth;
+  padding: 0.2rem 2.4rem 0.65rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--copper) transparent;
+}
+
+.reel-track img {
+  height: 220px;
+  width: auto;
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  border-radius: 12px;
+  background: var(--raise);
+}
+
+.reel-btn {
+  position: absolute;
+  top: 96px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text);
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.reel-btn.prev {
+  left: 0;
+}
+
+.reel-btn.next {
+  right: 0;
+}
+
+.reel-btn:hover {
+  color: var(--copper);
+  border-color: var(--copper);
+}
+
+@media (max-width: 899px) {
+  .reel {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.5rem;
+  }
+
+  .reel-track {
+    order: -1;
+    flex: 1 0 100%;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+
+  .reel-track img {
+    height: 188px;
+  }
+
+  .reel-btn {
+    position: static;
+  }
+
+  .reel-btn.next {
+    margin-left: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reel-track {
+    scroll-behavior: auto;
+  }
 }
 
 .note {
@@ -587,7 +685,7 @@ footer p {
   }
 
   .work article {
-    grid-template-columns: 4.25rem 1fr;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
     padding-inline: 0.2rem;
   }
 
@@ -600,7 +698,7 @@ footer p {
 @media (min-width: 900px) {
   .shell {
     display: grid;
-    grid-template-columns: 10.5rem 1fr;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
     column-gap: 3.5rem;
     align-items: start;
     padding-top: 1.5rem;

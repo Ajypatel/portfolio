@@ -33,6 +33,31 @@ function markCurrent() {
   }
 }
 
+const motion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+for (const reel of document.querySelectorAll(".reel")) {
+  const track = reel.querySelector(".reel-track");
+  const step = () => {
+    const image = track.querySelector("img");
+    if (!image) return 200;
+    return image.getBoundingClientRect().width + 10;
+  };
+  const move = (direction) => {
+    track.scrollBy({ left: direction * step(), behavior: motion ? "auto" : "smooth" });
+  };
+  reel.querySelector(".prev").addEventListener("click", () => move(-1));
+  reel.querySelector(".next").addEventListener("click", () => move(1));
+  track.addEventListener("keydown", (event) => {
+    if (event.key === "ArrowRight") {
+      event.preventDefault();
+      move(1);
+    } else if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      move(-1);
+    }
+  });
+}
+
 if (sections.length > 0) {
   let frame = 0;
   markCurrent();

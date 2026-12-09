@@ -2,7 +2,8 @@
 """Build portfolio showcase WebPs and the Open Graph image.
 
 Reads official screenshots from public/projects/<slug>/source and writes
-public/projects/<slug>/hero.webp. Also writes public/og.png.
+public/projects/<slug>/hero.webp. Screens in screens/app and screens/partner
+become the scrollable gallery WebPs in gallery/. Also writes public/og.png.
 
 Lifesten sources are raw App Store UI, so they sit inside a phone bezel.
 Kamero, BookForSport, and Moti store screenshots already include a device
@@ -14,6 +15,7 @@ Requires Pillow and Google Chrome (or Chromium).
 
 from __future__ import annotations
 
+import io
 import shutil
 import subprocess
 import tempfile
@@ -186,12 +188,57 @@ def og_html() -> str:
 """
 
 
+def screen_files(folder: Path) -> list[Path]:
+    if not folder.is_dir():
+        return []
+    return sorted(p for p in folder.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
+
+
+def save_gallery_webp(src: Path, dest: Path, limit: int = 100_000) -> tuple[int, tuple[int, int]]:
+    """Write a metadata-free WebP of the full screenshot, under limit bytes."""
+    image = Image.open(src).convert("RGB")
+    width, height = image.size
+    # Gallery frames render about 220px tall. 560px on the long edge stays sharp at 2x.
+    scale = min(1.0, 560 / max(width, height))
+    if scale < 1:
+        image = image.resize((round(width * scale), round(height * scale)), Image.Resampling.LANCZOS)
+    payload = b""
+    for quality in (80, 72, 64, 56, 48, 40):
+        buffer = io.BytesIO()
+        image.save(buffer, "WEBP", quality=quality, method=6)
+        payload = buffer.getvalue()
+        if len(payload) <= limit:
+            break
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(payload)
+    return len(payload), image.size
+
+
+def export_gallery(slug: str) -> None:
+    """Turn screens/app and screens/partner into lazy-load WebPs."""
+    base = PUBLIC / "projects" / slug
+    gallery = base / "gallery"
+    gallery.mkdir(parents=True, exist_ok=True)
+    for old in gallery.glob("*.webp"):
+        old.unlink()
+    groups = [("app", "")]
+    if (base / "screens" / "partner").is_dir():
+        groups.append(("partner", "p"))
+    for folder_name, prefix in groups:
+        files = screen_files(base / "screens" / folder_name)
+        for index, src in enumerate(files, 1):
+            dest = gallery / f"{prefix}{index:02d}.webp"
+            size, dimensions = save_gallery_webp(src, dest)
+            print(dest.relative_to(ROOT), size, dimensions)
+
+
 def main() -> None:
     for slug, mode in PROJECTS.items():
         files = sources(slug)
         dest = PUBLIC / "projects" / slug / "hero.webp"
         shoot(stage_html(slug, mode, files), dest, WIDTH, HEIGHT)
         print(dest.relative_to(ROOT), dest.stat().st_size)
+        export_gallery(slug)
     og = PUBLIC / "og.png"
     shoot(og_html(), og, 1200, 630)
     print(og.relative_to(ROOT), og.stat().st_size)

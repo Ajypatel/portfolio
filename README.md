@@ -49,7 +49,7 @@ npm run preview
 
 ## Screenshots
 
-Official store screenshots live in `public/projects/<slug>/source/`. `scripts/build-showcases.py` composites them into `hero.webp` and writes `public/og.png`.
+Official store screenshots for the hero live in `public/projects/<slug>/source/`. Extra listing shots live in `screens/app` and, for BookForSport, `screens/partner`. `scripts/build-showcases.py` composites the hero into `hero.webp`, writes a metadata-free WebP gallery in `gallery/`, and writes `public/og.png`.
 
 Lifesten sources are raw App Store UI inside a phone frame. Kamero, BookForSport, and Moti sources are the stores’ own marketing screenshots, which already include a device, so the script does not put a second frame around them.
 
