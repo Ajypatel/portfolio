@@ -8,7 +8,7 @@
 - Phone: +91 6352890145
 - LinkedIn: https://www.linkedin.com/in/ajay-piparva
 - GitHub: https://github.com/Ajypatel
-- Résumé: https://ajypatel.com/ajay-piparva-resume.pdf
+- Resume: https://ajypatel.com/ajay-piparva-resume.pdf
 - Location: Rajkot, Gujarat, India
 - Languages: English, Gujarati, Hindi
 - Availability: remote roles first; open to relocating anywhere in India; available from January 2027
@@ -19,7 +19,7 @@ Self-taught, and the learning happened on software that shipped. Android started
 
 Kamero is one Flutter codebase behind 70+ photographer brands and 50,000+ users, plus a Windows and macOS admin app with Rust FFI. At 1lint he took Lifesten Health and BookForSport from the database to the stores, and built rider and driver booking with live tracking for Colleague. Career order before Kamero: 1lint, then Clevero Technology.
 
-The résumé cites 50,000+ users on the Kamero white-label platform and 99.4% face-match accuracy. Kamero on Google Play: 100K+ downloads and a 4.6 rating. Moti (formerly Paisha) on Google Play: 100K+ downloads.
+The Resume cites 50,000+ users on the Kamero white-label platform and 99.4% face-match accuracy. Kamero on Google Play: 100K+ downloads and a 4.6 rating. Moti (formerly Paisha) on Google Play: 100K+ downloads.
 
 ## Experience
 
@@ -72,4 +72,4 @@ June 2022 – May 2024
 
 ## Limits
 
-Figures 70+ apps, 50,000+ users, and 99.4% match accuracy are stated on Ajay Piparva’s résumé. Kamero’s 100K+ downloads and 4.6 rating, and Moti’s 100K+ downloads, are the public store figures he confirmed. SevenStarFx, Colleague, and Shyama have no public listings. Store links are the listings checked for those product names.
+Figures 70+ apps, 50,000+ users, and 99.4% match accuracy are stated on Ajay Piparva’s Resume. Kamero’s 100K+ downloads and 4.6 rating, and Moti’s 100K+ downloads, are the public store figures he confirmed. SevenStarFx, Colleague, and Shyama have no public listings. Store links are the listings checked for those product names.

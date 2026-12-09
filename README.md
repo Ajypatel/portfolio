@@ -26,7 +26,7 @@ Delete both apex A records (`3.33.130.190` and `15.197.148.33`). Change the `www
 
 ## Use it
 
-- **Hero** — open to remote roles first, relocation anywhere in India, available from January 2027. Résumé download, email, projects.
+- **Hero** — open to remote roles first, relocation anywhere in India, available from January 2027. Resume download, email, projects.
 - **Experience** — Kamero AI Solutions (September 2024 – January 2027), then Clevero Technology, then 1lint. Before Kamero the order is 1lint, then Clevero.
 - **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, Moti, LookOff, SevenStarFx, Colleague, Shyama.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json).
