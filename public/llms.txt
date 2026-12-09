@@ -41,7 +41,7 @@ May 2024 – September 2024
 June 2022 – May 2024
 
 - Production apps: Lifesten Health, BookForSport, Paisha, Colleague, Shyama. Health, sports booking, ride-hailing, and e-commerce.
-- Full-stack Flutter and Supabase: schema, auth, realtime sync, role-based web admin.
+- Full-stack Flutter and Supabase: schema, auth, real-time sync, role-based web admin.
 - Also Flutter, Kotlin (Jetpack Compose), Java, and Swift. WebSocket tracking and location navigation.
 
 ## Selected projects
@@ -52,7 +52,7 @@ June 2022 – May 2024
 - BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://play.google.com/store/apps/details?id=com.bookforsport https://play.google.com/store/apps/details?id=com.bookforsport.partner https://apps.apple.com/in/app/bookforsport/id6479744382 https://apps.apple.com/in/app/bookforsport-partner/id6479747795
 - Moti (formerly Paisha) — rides and deliveries. Flutter, Java, Swift. 100K+ downloads on Google Play. https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322 https://play.google.com/store/apps/details?id=com.paisha.app
 - LookOff — macOS menu-bar break reminder. Swift 6. Source only, no store listing. https://github.com/Ajypatel/lookoff
-- SevenStarFx — currency and copy trading. Flutter, REST, custom animation. Clevero. Not publicly released. No store listing or website.
+- SevenStarFx — currency and copy-trading. Flutter, REST, custom animation. Clevero. Not publicly released. No store listing or website.
 - Colleague — rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation. Not publicly released. No store listing or website.
 - Shyama — e-commerce Android UI in Kotlin and Jetpack Compose. Not publicly released. No store listing or website.
 

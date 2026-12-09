@@ -3,7 +3,9 @@
 
 Reads official screenshots from public/projects/<slug>/source and writes
 public/projects/<slug>/hero.webp. Screens in screens/app and screens/partner
-become the scrollable gallery WebPs in gallery/. Also writes public/og.png.
+become the scrollable gallery WebPs in gallery/. Kamero Admin has no
+published desktop screenshot, so the script writes a logo-and-text cover to
+public/projects/kamero-admin/hero.webp. Also writes public/og.png.
 
 Lifesten sources are raw App Store UI, so they sit inside a phone bezel.
 Kamero, BookForSport, and Moti store screenshots already include a device
@@ -232,7 +234,81 @@ def export_gallery(slug: str) -> None:
             print(dest.relative_to(ROOT), size, dimensions)
 
 
+def admin_cover_html() -> str:
+    """Branded cover. Kamero publishes no desktop-app screenshot, so this is the logo plus the card copy."""
+    logo = (PUBLIC / "projects" / "kamero-admin" / "source" / "kamero-logo.webp").resolve().as_uri()
+    return f"""<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {{ margin:0; overflow:hidden; }}
+  body {{
+    width:{WIDTH}px; height:{HEIGHT}px; box-sizing:border-box;
+    padding:72px 84px;
+    background:
+      radial-gradient(ellipse at 0% 0%, rgba(141,76,26,.16), transparent 42%),
+      radial-gradient(ellipse at 100% 100%, rgba(58,92,78,.12), transparent 46%),
+      #fff;
+    color:#1c1712;
+    font-family: Georgia, "Times New Roman", serif;
+  }}
+  body::before {{
+    content:"";
+    position:absolute; inset:22px;
+    pointer-events:none;
+    background:
+      linear-gradient(#3a5c4e,#3a5c4e) left top / 1px 22px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left top / 22px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right top / 1px 22px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right top / 22px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 1px 22px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 22px 1px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 1px 22px no-repeat,
+      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 22px 1px no-repeat;
+  }}
+  img {{ display:block; width:220px; height:auto; }}
+  p {{
+    margin:28px 0 0;
+    color:#8d4c1a;
+    font-family: ui-monospace, Menlo, monospace;
+    font-size:18px;
+    letter-spacing:.04em;
+  }}
+  h1 {{ margin:10px 0 0; font-size:72px; font-weight:600; letter-spacing:-.04em; line-height:1; }}
+  ul {{ margin:28px 0 0; padding:0; list-style:none; max-width:1080px; }}
+  li {{
+    margin:0;
+    padding:12px 0 0;
+    font-family: system-ui, sans-serif;
+    font-size:22px;
+    line-height:1.35;
+  }}
+  li::before {{ content:"— "; color:#8d4c1a; }}
+</style>
+</head>
+<body>
+  <img src="{logo}" alt="">
+  <p>Windows and macOS · Flutter desktop · Rust FFI · SQLite · EdDSA</p>
+  <h1>Kamero Admin</h1>
+  <ul>
+    <li>Flutter desktop app for Windows and macOS. A photographer picks one folder and each subfolder becomes an album; the upload keeps running in the background.</li>
+    <li>The queue lives in SQLite on the machine, so it can pause, resume, and continue after the app is closed. Rust FFI does the native image processing and watermarks.</li>
+    <li>Update checks are signed with EdDSA. The same app covers events, albums, QR sharing, Kam-Sync accounts, and a bulk download of an event into album folders.</li>
+  </ul>
+</body>
+</html>
+"""
+
+
+def export_admin_cover() -> None:
+    dest = PUBLIC / "projects" / "kamero-admin" / "hero.webp"
+    shoot(admin_cover_html(), dest, WIDTH, HEIGHT)
+    print(dest.relative_to(ROOT), dest.stat().st_size)
+
+
 def main() -> None:
+    export_admin_cover()
     for slug, mode in PROJECTS.items():
         files = sources(slug)
         dest = PUBLIC / "projects" / slug / "hero.webp"

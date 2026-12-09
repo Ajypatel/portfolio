@@ -31,7 +31,7 @@ Delete both apex A records (`3.33.130.190` and `15.197.148.33`). Change the `www
 - **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, Moti, LookOff, SevenStarFx, Colleague, Shyama.
 - **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json).
 
-SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin links to the official desktop page and the public Windows and macOS downloads. That page has no screenshot of the desktop app, so the card has no image. LookOff has no store screenshots.
+SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin links to the official desktop page and the public Windows and macOS downloads. That page has no screenshot of the desktop app, so the card uses a cover made from the real Kamero logo and the card text. LookOff has no store screenshots.
 
 ## Run locally
 
@@ -51,7 +51,7 @@ npm run preview
 
 Official store screenshots for the hero live in `public/projects/<slug>/source/`. Extra listing shots live in `screens/app` and, for BookForSport, `screens/partner`. `scripts/build-showcases.py` composites the hero into `hero.webp`, writes a metadata-free WebP gallery in `gallery/`, and writes `public/og.png`.
 
-Lifesten sources are raw App Store UI inside a phone frame. Kamero, BookForSport, and Moti sources are the stores’ own marketing screenshots, which already include a device, so the script does not put a second frame around them.
+Lifesten sources are raw App Store UI inside a phone frame. Kamero, BookForSport, and Moti sources are the stores’ own marketing screenshots, which already include a device, so the script does not put a second frame around them. Kamero Admin has no published desktop screenshot. The script writes `public/projects/kamero-admin/hero.webp` from the official logo in `source/kamero-logo.webp` and the card text.
 
 ```bash
 pip install pillow
