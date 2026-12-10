@@ -17,16 +17,16 @@
 
 Self-taught, and the learning happened on software that shipped. Android started with a Tops Technologies course in Rajkot (May 2022). Flutter, Supabase, desktop, and Rust FFI came on live apps after that.
 
-Kamero is one Flutter codebase behind 70+ photographer brands and 50,000+ users, plus a Windows and macOS admin app with Rust FFI. At 1lint he took Lifesten Health and BookForSport from the database to the stores, and built rider and driver booking with live tracking for Colleague. Career order before Kamero: 1lint, then Clevero Technology.
+Kamero is Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store, plus a Windows and macOS admin app with Rust FFI. At 1lint he took Lifesten Health and BookForSport from the database to the stores, and built rider and driver booking with live tracking for Colleague. Career order before Kamero: 1lint, then Clevero Technology.
 
-The Resume cites 50,000+ users on the Kamero white-label platform and 99.4% face-match accuracy. Kamero on Google Play: 100K+ downloads and a 4.6 rating. Moti (formerly Paisha) on Google Play: 100K+ downloads.
+The Resume cites 900K+ installs across Google Play and the App Store for the Kamero Flutter apps, and 99.4% face-match accuracy. Kamero on Google Play: 100K+ downloads and a 4.6 rating. Moti (formerly Paisha) on Google Play: 100K+ downloads.
 
 ## Experience
 
 ### Senior Front Developer – Flutter — Kamero AI Solutions, Ahmedabad
 September 2024 – January 2027
 
-- Single-codebase white-label Flutter architecture for 70+ photographer brand apps on Android and iOS, 50,000+ users.
+- Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.
 - Kamero Admin desktop app (Windows and macOS): Rust FFI native image processing, SQLite concurrent upload queue, EdDSA-verified OTA updates.
 - Facial recognition APIs with the AI/ML team, 99.4% matching accuracy for event photo discovery.
 - CI/CD for multi-app store releases.
@@ -72,4 +72,4 @@ June 2022 – May 2024
 
 ## Limits
 
-Figures 70+ apps, 50,000+ users, and 99.4% match accuracy are stated on Ajay Piparva’s Resume. Kamero’s 100K+ downloads and 4.6 rating, and Moti’s 100K+ downloads, are the public store figures he confirmed. SevenStarFx, Colleague, and Shyama have no public listings. Store links are the listings checked for those product names.
+Figures 70+ apps, 900K+ installs across Google Play and the App Store, and 99.4% match accuracy are stated on Ajay Piparva’s Resume. Kamero’s 100K+ downloads and 4.6 rating, and Moti’s 100K+ downloads, are the public store figures he confirmed. SevenStarFx, Colleague, and Shyama have no public listings. Store links are the listings checked for those product names.
