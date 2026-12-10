@@ -50,58 +50,142 @@ def chrome() -> str:
     raise SystemExit("Google Chrome or Chromium is required to render showcases.")
 
 
-def sources(slug: str) -> list[Path]:
-    folder = PUBLIC / "projects" / slug / "source"
-    files = sorted(p for p in folder.iterdir() if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"})
-    if len(files) < 2:
-        raise SystemExit(f"{folder} needs at least two screenshots")
-    return files[:3]
+FONTS = ROOT / "node_modules" / "@fontsource"
+SERIF = (FONTS / "fraunces" / "files" / "fraunces-latin-600-normal.woff2").resolve().as_uri()
+MONO = (FONTS / "ibm-plex-mono" / "files" / "ibm-plex-mono-latin-500-normal.woff2").resolve().as_uri()
+
+# Gallery files only. Each list is real store art, chosen so the cover shows
+# different parts of the product rather than three copies of one screen.
+COVERS = {
+    "kamero": {
+        "name": "Kamero",
+        "kicker": "AI event photo sharing",
+        "wash": "rgba(108, 58, 168, .18)",
+        "files": ["01.webp", "02.webp", "03.webp", "04.webp", "06.webp"],
+        "logo": PUBLIC / "projects" / "kamero-admin" / "source" / "kamero-logo.webp",
+    },
+    "lifesten": {
+        "name": "Lifesten Health",
+        "kicker": "Health and social wellness",
+        "wash": "rgba(36, 112, 186, .16)",
+        "files": ["01.webp", "03.webp", "05.webp", "06.webp", "07.webp"],
+        "logo": None,
+    },
+    "bookforsport": {
+        "name": "BookFor<br>Sport",
+        "kicker": "Sports venue booking",
+        "wash": "rgba(16, 122, 64, .16)",
+        "files": ["02.webp", "03.webp", "05.webp", "p01.webp", "p02.webp"],
+        "logo": None,
+    },
+    "moti": {
+        "name": "Moti",
+        "kicker": "Rides and deliveries",
+        "wash": "rgba(204, 54, 36, .16)",
+        "files": ["02.webp", "03.webp", "04.webp", "05.webp", "08.webp"],
+        "logo": None,
+    },
+}
 
 
-def stage_html(slug: str, mode: str, files: list[Path]) -> str:
+def cover_html(slug: str) -> str:
+    spec = COVERS[slug]
     shots = []
-    for index, path in enumerate(files):
-        role = "mid" if index == 1 else "side"
-        src = path.resolve().as_uri()
-        if mode == "phone":
-            shots.append(f'<div class="phone {role}"><img src="{src}" alt=""></div>')
-        else:
-            shots.append(f'<img class="card {role}" src="{src}" alt="">')
-    # Put the middle screenshot in the center.
-    if len(shots) == 3:
-        shots = [shots[0], shots[1], shots[2]]
-    phone_css = """
-      .phone { background:#1c1712; border-radius:38px; padding:11px; box-shadow:0 28px 50px rgba(28,23,18,.18); }
-      .phone img { display:block; height:560px; width:auto; border-radius:28px; }
-      .phone.mid img { height:640px; }
-      .phone.side { transform: translateY(36px); }
-    """
-    card_css = """
-      .card { display:block; height:620px; width:auto; border-radius:18px; box-shadow:0 28px 50px rgba(28,23,18,.16); }
-      .card.mid { height:680px; }
-      .card.side { transform: translateY(28px); }
-    """
-    extra = phone_css if mode == "phone" else card_css
+    for name in spec["files"]:
+        path = PUBLIC / "projects" / slug / "gallery" / name
+        if not path.is_file():
+            raise SystemExit(f"missing gallery shot {path}")
+        shots.append(f'<img src="{path.resolve().as_uri()}" alt="">')
+    logo = ""
+    if spec["logo"]:
+        logo = f'<img class="logo" src="{spec["logo"].resolve().as_uri()}" alt="">'
     return f"""<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <style>
+  @font-face {{
+    font-family: Fraunces;
+    src: url("{SERIF}") format("woff2");
+    font-weight: 600;
+  }}
+  @font-face {{
+    font-family: "IBM Plex Mono";
+    src: url("{MONO}") format("woff2");
+    font-weight: 500;
+  }}
   html, body {{ margin:0; overflow:hidden; }}
   body {{
     width:{WIDTH}px; height:{HEIGHT}px; box-sizing:border-box;
-    display:flex; align-items:flex-end; justify-content:center; gap:28px;
-    padding:36px 40px 28px;
+    position:relative;
     background:
-      radial-gradient(ellipse at 0% 0%, rgba(141,76,26,.18), transparent 46%),
-      radial-gradient(ellipse at 100% 100%, rgba(58,92,78,.16), transparent 48%),
-      #f7f4ef;
+      radial-gradient(ellipse at 0% 0%, {spec["wash"]}, transparent 46%),
+      radial-gradient(ellipse at 100% 110%, rgba(141,76,26,.10), transparent 42%),
+      #f6f3ee;
+    color:#1c1712;
   }}
-  {extra}
+  .marks {{
+    position:absolute; inset:16px; pointer-events:none; z-index:6;
+    background:
+      linear-gradient(#8d4c1a,#8d4c1a) left top / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left top / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right top / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right top / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left bottom / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left bottom / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right bottom / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right bottom / 14px 1px no-repeat;
+  }}
+  .identity {{
+    position:absolute; z-index:8; left:40px; top:0; bottom:0; width:280px;
+    display:flex; flex-direction:column; justify-content:flex-end;
+    padding:0 0 52px;
+  }}
+  .logo {{ width:78px; height:auto; margin:0 0 18px; }}
+  .kicker {{
+    margin:0;
+    color:#8d4c1a;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:15px;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+  }}
+  h1 {{
+    margin:8px 0 0;
+    font-family:Fraunces, Georgia, serif;
+    font-size:46px;
+    max-width:260px;
+    font-weight:600;
+    letter-spacing:-.04em;
+    line-height:.95;
+  }}
+  .rule {{
+    width:42px; height:1px; margin-top:16px; background:#8d4c1a;
+  }}
+  .fan {{ position:absolute; left:310px; top:0; width:1060px; height:{HEIGHT}px; }}
+  .fan img {{
+    position:absolute; bottom:26px; height:500px; width:auto;
+    border-radius:16px;
+    box-shadow:0 24px 40px rgba(28,23,18,.18);
+    transform-origin:50% 100%;
+  }}
+  .fan img:nth-child(1) {{ left:18px; height:450px; transform:rotate(-5deg); z-index:1; }}
+  .fan img:nth-child(2) {{ left:175px; height:500px; transform:rotate(-2.5deg); z-index:2; }}
+  .fan img:nth-child(3) {{ left:330px; height:580px; bottom:42px; z-index:4; }}
+  .fan img:nth-child(4) {{ left:500px; height:500px; transform:rotate(2.5deg); z-index:3; }}
+  .fan img:nth-child(5) {{ left:650px; height:450px; transform:rotate(5deg); z-index:2; }}
 </style>
 </head>
 <body>
-  {''.join(shots)}
+  <div class="marks"></div>
+  <div class="identity">
+    {logo}
+    <p class="kicker">{spec["kicker"]}</p>
+    <h1>{spec["name"]}</h1>
+    <div class="rule"></div>
+  </div>
+  <div class="fan">{''.join(shots)}</div>
 </body>
 </html>
 """
@@ -139,9 +223,22 @@ def shoot(html: str, dest: Path, width: int, height: int) -> None:
         image = image.resize((width, height), Image.Resampling.LANCZOS)
         dest.parent.mkdir(parents=True, exist_ok=True)
         if dest.suffix == ".webp":
-            image.save(dest, "WEBP", quality=82, method=6)
+            save_under(image, dest, 200_000)
         else:
             image.save(dest, "PNG", optimize=True)
+
+
+def save_under(image: Image.Image, dest: Path, limit: int) -> int:
+    payload = b""
+    for quality in (82, 74, 66, 58, 50, 42):
+        buffer = io.BytesIO()
+        image.save(buffer, "WEBP", quality=quality, method=6)
+        payload = buffer.getvalue()
+        if len(payload) <= limit:
+            break
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(payload)
+    return len(payload)
 
 
 def og_html() -> str:
@@ -235,67 +332,93 @@ def export_gallery(slug: str) -> None:
 
 
 def admin_cover_html() -> str:
-    """Branded cover. Kamero publishes no desktop-app screenshot, so this is the logo plus the card copy."""
+    """Logo cover. Kamero publishes no desktop-app screenshot, so there is no UI."""
     logo = (PUBLIC / "projects" / "kamero-admin" / "source" / "kamero-logo.webp").resolve().as_uri()
     return f"""<!DOCTYPE html>
 <html>
 <head>
 <meta charset="utf-8">
 <style>
+  @font-face {{
+    font-family: Fraunces;
+    src: url("{SERIF}") format("woff2");
+    font-weight: 600;
+  }}
+  @font-face {{
+    font-family: "IBM Plex Mono";
+    src: url("{MONO}") format("woff2");
+    font-weight: 500;
+  }}
   html, body {{ margin:0; overflow:hidden; }}
   body {{
     width:{WIDTH}px; height:{HEIGHT}px; box-sizing:border-box;
-    padding:72px 84px;
+    position:relative;
+    display:flex; align-items:center;
+    padding:0 0 0 140px;
     background:
-      radial-gradient(ellipse at 0% 0%, rgba(141,76,26,.16), transparent 42%),
-      radial-gradient(ellipse at 100% 100%, rgba(58,92,78,.12), transparent 46%),
-      #fff;
+      radial-gradient(ellipse at 0% 0%, rgba(108,58,168,.16), transparent 42%),
+      radial-gradient(ellipse at 100% 100%, rgba(141,76,26,.12), transparent 46%),
+      #f6f3ee;
     color:#1c1712;
-    font-family: Georgia, "Times New Roman", serif;
   }}
-  body::before {{
-    content:"";
-    position:absolute; inset:22px;
-    pointer-events:none;
+  .marks {{
+    position:absolute; inset:16px; pointer-events:none;
     background:
-      linear-gradient(#3a5c4e,#3a5c4e) left top / 1px 22px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) left top / 22px 1px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) right top / 1px 22px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) right top / 22px 1px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 1px 22px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) left bottom / 22px 1px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 1px 22px no-repeat,
-      linear-gradient(#3a5c4e,#3a5c4e) right bottom / 22px 1px no-repeat;
+      linear-gradient(#8d4c1a,#8d4c1a) left top / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left top / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right top / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right top / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left bottom / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) left bottom / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right bottom / 1px 14px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) right bottom / 14px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) 84px 250px / 1px 280px no-repeat;
   }}
-  img {{ display:block; width:220px; height:auto; }}
+  .tick {{
+    position:absolute; left:78px; top:250px; width:13px; height:280px;
+    background:
+      linear-gradient(#8d4c1a,#8d4c1a) 0 0 / 7px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) 0 50% / 7px 1px no-repeat,
+      linear-gradient(#8d4c1a,#8d4c1a) 0 100% / 7px 1px no-repeat;
+  }}
+  img {{ width:168px; height:auto; margin:0 0 28px 36px; }}
   p {{
-    margin:28px 0 0;
+    margin:0 0 12px 36px;
     color:#8d4c1a;
-    font-family: ui-monospace, Menlo, monospace;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
     font-size:18px;
-    letter-spacing:.04em;
+    font-weight:500;
+    letter-spacing:.12em;
+    text-transform:uppercase;
   }}
-  h1 {{ margin:10px 0 0; font-size:72px; font-weight:600; letter-spacing:-.04em; line-height:1; }}
-  ul {{ margin:28px 0 0; padding:0; list-style:none; max-width:1080px; }}
-  li {{
-    margin:0;
-    padding:12px 0 0;
-    font-family: system-ui, sans-serif;
-    font-size:22px;
-    line-height:1.35;
+  h1 {{
+    margin:0 0 18px 36px;
+    font-family:Fraunces, Georgia, serif;
+    font-size:92px;
+    font-weight:600;
+    letter-spacing:-.045em;
+    line-height:.92;
   }}
-  li::before {{ content:"— "; color:#8d4c1a; }}
+  .meta {{
+    margin-left:36px;
+    max-width:920px;
+    font-family:"IBM Plex Mono", ui-monospace, monospace;
+    font-size:20px;
+    letter-spacing:.02em;
+    text-transform:none;
+    color:#1c1712;
+  }}
 </style>
 </head>
 <body>
-  <img src="{logo}" alt="">
-  <p>Windows and macOS · Flutter desktop · Rust FFI · SQLite · EdDSA</p>
-  <h1>Kamero Admin</h1>
-  <ul>
-    <li>Flutter desktop app for Windows and macOS. A photographer picks one folder and each subfolder becomes an album; the upload keeps running in the background.</li>
-    <li>The queue lives in SQLite on the machine, so it can pause, resume, and continue after the app is closed. Rust FFI does the native image processing and watermarks.</li>
-    <li>Update checks are signed with EdDSA. The same app covers events, albums, QR sharing, Kam-Sync accounts, and a bulk download of an event into album folders.</li>
-  </ul>
+  <div class="marks"></div>
+  <div class="tick"></div>
+  <div>
+    <img src="{logo}" alt="">
+    <p>Windows and macOS</p>
+    <h1>Kamero Admin</h1>
+    <p class="meta">Flutter desktop · Rust FFI · SQLite · EdDSA</p>
+  </div>
 </body>
 </html>
 """
@@ -307,14 +430,18 @@ def export_admin_cover() -> None:
     print(dest.relative_to(ROOT), dest.stat().st_size)
 
 
-def main() -> None:
+def export_covers() -> None:
     export_admin_cover()
-    for slug, mode in PROJECTS.items():
-        files = sources(slug)
+    for slug in COVERS:
         dest = PUBLIC / "projects" / slug / "hero.webp"
-        shoot(stage_html(slug, mode, files), dest, WIDTH, HEIGHT)
+        shoot(cover_html(slug), dest, WIDTH, HEIGHT)
         print(dest.relative_to(ROOT), dest.stat().st_size)
+
+
+def main() -> None:
+    for slug in PROJECTS:
         export_gallery(slug)
+    export_covers()
     og = PUBLIC / "og.png"
     shoot(og_html(), og, 1200, 630)
     print(og.relative_to(ROOT), og.stat().st_size)
