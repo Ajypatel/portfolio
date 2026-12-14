@@ -1,12 +1,13 @@
 import Link from "next/link";
-import { projects, type Project, type Shot } from "@/lib/content";
-import { ScreenStage, type StageKind } from "@/components/screen-stage";
+import { projects } from "@/lib/content";
+import { cardStage } from "@/lib/stage";
+import { ScreenStage } from "@/components/screen-stage";
 import { toneFor } from "@/lib/theme";
 
 const tileClass: Record<string, string> = {
-  kamero: "tile-kamero",
+  kamero: "tile-kamero tile-side",
   "kamero-invites": "tile-invites",
-  "kamero-admin": "tile-admin",
+  "kamero-admin": "tile-admin tile-side",
   lifesten: "tile-lifesten",
   bookforsport: "tile-book",
   moti: "tile-moti",
@@ -14,35 +15,6 @@ const tileClass: Record<string, string> = {
   colleague: "tile-colleague tile-text",
   shyama: "tile-shyama tile-text",
 };
-
-const stageKind: Record<string, StageKind> = {
-  kamero: "wide",
-  "kamero-admin": "banner",
-  "kamero-invites": "stack",
-  lifesten: "stack",
-  bookforsport: "stack",
-  moti: "stack",
-};
-
-function pick(shots: Shot[], indexes: number[]) {
-  return indexes.map((index) => shots[index]).filter((shot): shot is Shot => Boolean(shot));
-}
-
-function stageShots(project: Project): Shot[] {
-  if (project.slug === "kamero-admin" && project.cover) {
-    return [project.cover, ...pick(project.shots, [0, 2])];
-  }
-  if (project.slug === "kamero-invites") {
-    const app = project.shots.filter((shot) => shot.group === "App");
-    return pick(app, [0, 2, 5]);
-  }
-  if (project.slug === "bookforsport") {
-    const app = project.shots.filter((shot) => shot.group === "App");
-    const partner = project.shots.filter((shot) => shot.group === "Partner app");
-    return [app[0], partner[0], app[2]].filter((shot): shot is Shot => Boolean(shot));
-  }
-  return pick(project.shots, [0, 2, 4]);
-}
 
 export function WorkList() {
   return (
@@ -56,8 +28,8 @@ export function WorkList() {
       <ol className="wrap cards" role="list">
         {projects.map((project, index) => {
           const tone = toneFor(project.slug);
-          const kind = stageKind[project.slug];
-          const shots = kind ? stageShots(project) : [];
+          const stage = cardStage(project);
+          const numeral = String(index + 1).padStart(2, "0");
           return (
             <li key={project.slug} className={tileClass[project.slug] ?? "tile-book"}>
               <article>
@@ -71,15 +43,15 @@ export function WorkList() {
                     ["--card-bg" as string]: tone.bg,
                   }}
                 >
-                  {shots.length > 0 ? (
-                    <ScreenStage shots={shots} kind={kind} priority={index === 0} decorative />
+                  {stage ? (
+                    <ScreenStage shots={stage.shots} kind={stage.kind} priority={index === 0} decorative />
                   ) : (
-                    <p className="card-watermark" aria-hidden="true">
-                      {String(index + 1).padStart(2, "0")}
-                    </p>
+                    <div className="stage stage-type" aria-hidden="true">
+                      <span className="type-num">{numeral}</span>
+                    </div>
                   )}
                   <div className="card-copy">
-                    <p className="card-num">{String(index + 1).padStart(2, "0")}</p>
+                    <p className="card-num">{numeral}</p>
                     <h3>{project.name}</h3>
                     <p className="card-summary">{project.summary}</p>
                     <ul className="tags" role="list">

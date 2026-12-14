@@ -1,7 +1,6 @@
 import type { Shot as ShotData } from "@/lib/content";
+import type { StageKind } from "@/lib/stage";
 import { Shot } from "@/components/shot";
-
-export type StageKind = "wide" | "stack" | "banner";
 
 export function ScreenStage({
   shots,
@@ -14,20 +13,34 @@ export function ScreenStage({
   priority?: boolean;
   decorative?: boolean;
 }) {
+  const windowShot = kind === "desk" ? shots[0] : null;
+  const phones = kind === "desk" ? shots.slice(1) : shots;
   return (
     <div className={`stage stage-${kind}`} aria-hidden={decorative ? true : undefined}>
-      {shots.map((shot, index) => (
-        <Shot
-          key={shot.src}
-          shot={decorative ? { ...shot, alt: "" } : shot}
-          sizes={
-            kind === "banner" && index === 0
-              ? "(min-width: 1024px) 720px, 92vw"
-              : "(min-width: 1024px) 260px, 46vw"
-          }
-          priority={priority && index === 0}
-          className={`pane pane-${index + 1}`}
-        />
+      {windowShot ? (
+        <div className="window">
+          <div className="window-bar" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </div>
+          <Shot
+            shot={decorative ? { ...windowShot, alt: "" } : windowShot}
+            sizes="(min-width: 1024px) 420px, 70vw"
+            priority={priority}
+            className="window-shot"
+          />
+        </div>
+      ) : null}
+      {phones.map((shot, index) => (
+        <div className="device" key={shot.src}>
+          <Shot
+            shot={decorative ? { ...shot, alt: "" } : shot}
+            sizes="(min-width: 1024px) 180px, 34vw"
+            priority={priority && !windowShot && index === 0}
+            className="device-shot"
+          />
+        </div>
       ))}
     </div>
   );

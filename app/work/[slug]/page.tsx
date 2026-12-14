@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "@/components/external-link";
 import { Frame } from "@/components/frame";
-import { ScreenStage, type StageKind } from "@/components/screen-stage";
+import { ScreenStage } from "@/components/screen-stage";
+import { cardStage } from "@/lib/stage";
 import { Shot } from "@/components/shot";
 import { getProject, projectIndex, projects, site } from "@/lib/content";
 import { toneFor } from "@/lib/theme";
@@ -47,15 +48,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   const tone = toneFor(project.slug);
   const nextTone = toneFor(next.slug);
-  const heroKind: StageKind = project.slug === "kamero-admin" ? "banner" : "wide";
-  const primary = project.shots.filter((shot) => shot.group !== "Store" && shot.group !== "Partner app");
-  const partner = project.shots.filter((shot) => shot.group === "Partner app");
-  const heroShots =
-    project.slug === "kamero-admin" && project.cover
-      ? [project.cover, primary[0], primary[2]].filter((shot) => Boolean(shot))
-      : project.slug === "bookforsport"
-        ? [primary[0], partner[0], primary[2]].filter((shot) => Boolean(shot))
-        : [primary[0], primary[2], primary[4]].filter((shot) => Boolean(shot));
+  const hero = cardStage(project);
   const groups: { label: string; shots: typeof project.shots }[] = [];
   for (const shot of project.shots) {
     const label = shot.group ?? "";
@@ -96,9 +89,9 @@ export default async function ProjectPage({ params }: Props) {
               ))}
             </ul>
           </div>
-          {heroShots.length > 1 ? (
+          {hero ? (
             <div className="wrap case-hero-stage">
-              <ScreenStage shots={heroShots} kind={heroKind} priority />
+              <ScreenStage shots={hero.shots} kind={hero.kind} priority />
             </div>
           ) : null}
         </header>

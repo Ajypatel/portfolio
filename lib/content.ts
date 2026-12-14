@@ -242,16 +242,6 @@ const invitesStore = storeShots("/projects/kamero-invites", 780, 1387, [
 
 const invitesShots = [...invitesApp, ...invitesStore];
 
-const adminHeader: Shot = {
-  src: "/projects/kamero-admin/header.webp",
-  srcSet: "/projects/kamero-admin/header-sm.webp 800w, /projects/kamero-admin/header.webp 1600w",
-  avif: "/projects/kamero-admin/header.avif",
-  avifSet: "/projects/kamero-admin/header-sm.avif 800w, /projects/kamero-admin/header.avif 1600w",
-  width: 1600,
-  height: 686,
-  alt: "Kamero Studio App Store header: five phones showing events, albums, the studio profile, and photo grids.",
-};
-
 const motiShots = phoneShots(
   "/projects/moti",
   "screens/app",
@@ -301,15 +291,6 @@ export const projects: Project[] = [
         href: "https://play.google.com/store/apps/details?id=ai.kamero.invites",
       },
     ],
-    cover: {
-      src: "/projects/kamero-invites/feature.webp",
-      srcSet: "/projects/kamero-invites/feature-sm.webp 640w, /projects/kamero-invites/feature.webp 1024w",
-      avif: "/projects/kamero-invites/feature.avif",
-      avifSet: "/projects/kamero-invites/feature-sm.avif 640w, /projects/kamero-invites/feature.avif 1024w",
-      width: 1024,
-      height: 500,
-      alt: "Kamero Invites Google Play feature graphic.",
-    },
     shots: invitesShots,
   },
   {
@@ -344,8 +325,6 @@ export const projects: Project[] = [
         href: "https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg",
       },
     ],
-    cover: adminHeader,
-    coverCaption: "App Store header for Kamero Studio: Photographers.",
     shots: adminShots,
   },
   {
