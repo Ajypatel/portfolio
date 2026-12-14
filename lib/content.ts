@@ -4,6 +4,8 @@ export const site = {
   headline: "Flutter & cross-platform developer — built end to end.",
   pitch:
     "Android, iOS, Windows, and macOS apps from a single Flutter codebase.",
+  summary:
+    "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
   url: "https://ajypatel.com",
   email: "apiparva@gmail.com",
   phone: "+91 6352890145",

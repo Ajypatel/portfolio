@@ -3,15 +3,12 @@ import { ExternalLink } from "@/components/external-link";
 
 export function Contact() {
   return (
-    <section id="contact" className="section" aria-labelledby="contact-title">
-      <div className="wrap section-head">
-        <p className="section-index">04</p>
-        <h2 id="contact-title">Contact</h2>
-      </div>
+    <section id="contact" className="band band-lime" aria-labelledby="contact-title">
       <div className="wrap contact-block">
-        <p className="contact-mail">
+        <p className="section-index">04 — Contact</p>
+        <h2 id="contact-title">
           <a href={`mailto:${site.email}`}>{site.email}</a>
-        </p>
+        </h2>
         <ul className="contact-links" role="list">
           <li>
             <ExternalLink href={site.linkedin}>LinkedIn</ExternalLink>

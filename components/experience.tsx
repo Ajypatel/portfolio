@@ -1,35 +1,35 @@
-import { roles } from "@/lib/content";
-import { Reveal } from "@/components/reveal";
+import { roles, site } from "@/lib/content";
 
 export function Experience() {
   return (
-    <section id="experience" className="section" aria-labelledby="experience-title">
+    <section id="experience" className="band band-ink" aria-labelledby="experience-title">
       <div className="wrap section-head">
-        <p className="section-index">02</p>
-        <h2 id="experience-title">Experience</h2>
+        <p className="section-index">02 — Experience</p>
+        <h2 id="experience-title">
+          <em>Experience</em>
+        </h2>
+        <p className="lede">{site.summary}</p>
       </div>
-      <div className="wrap">
-        <ol className="timeline" role="list">
-          {roles.map((role, index) => (
-            <li key={role.org}>
-              <Reveal delay={index * 0.05}>
-                <article className="role">
-                  <p className="role-dates">{role.dates}</p>
-                  <h3>{role.title}</h3>
-                  <p className="role-org">
-                    {role.org} · {role.place}
-                  </p>
-                  <ul>
-                    {role.bullets.map((bullet) => (
-                      <li key={bullet}>{bullet}</li>
-                    ))}
-                  </ul>
-                </article>
-              </Reveal>
-            </li>
-          ))}
-        </ol>
-      </div>
+      <ol className="wrap timeline" role="list">
+        {roles.map((role) => (
+          <li key={role.org}>
+            <article className="role">
+              <p className="role-dates">{role.dates}</p>
+              <div>
+                <h3>{role.title}</h3>
+                <p className="role-org">
+                  {role.org} · {role.place}
+                </p>
+                <ul>
+                  {role.bullets.map((bullet) => (
+                    <li key={bullet}>{bullet}</li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ol>
     </section>
   );
 }

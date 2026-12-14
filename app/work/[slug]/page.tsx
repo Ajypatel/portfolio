@@ -5,6 +5,7 @@ import { ExternalLink } from "@/components/external-link";
 import { Frame } from "@/components/frame";
 import { Shot } from "@/components/shot";
 import { getProject, projectIndex, projects, site } from "@/lib/content";
+import { toneFor } from "@/lib/theme";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -43,6 +44,8 @@ export default async function ProjectPage({ params }: Props) {
   const index = projectIndex(slug);
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  const tone = toneFor(project.slug);
+  const nextTone = toneFor(next.slug);
   const groups: { label: string; shots: typeof project.shots }[] = [];
   for (const shot of project.shots) {
     const label = shot.group ?? "";
@@ -64,23 +67,25 @@ export default async function ProjectPage({ params }: Props) {
     <Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <article className="case">
-        <header className="wrap case-head">
-          <p className="section-index">
-            <Link href="/#work">Work</Link>
-            <span aria-hidden="true"> / </span>
-            {String(index + 1).padStart(2, "0")}
-            <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
-          </p>
-          <h1 id="content" tabIndex={-1}>
-            {project.name}
-          </h1>
-          <p className="case-summary">{project.summary}</p>
-          <p className="case-context">{project.context}</p>
-          <ul className="case-stack" role="list">
-            {project.stack.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+        <header className="case-hero" style={{ background: tone.bg, color: tone.fg }}>
+          <div className="wrap case-head">
+            <p className="section-index">
+              <Link href="/#work">Work</Link>
+              <span aria-hidden="true"> / </span>
+              {String(index + 1).padStart(2, "0")}
+              <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
+            </p>
+            <h1 id="content" tabIndex={-1}>
+              <em>{project.name}</em>
+            </h1>
+            <p className="case-summary">{project.summary}</p>
+            <p className="case-context">{project.context}</p>
+            <ul className="tags" role="list">
+              {project.stack.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
         </header>
 
         {project.cover ? (
@@ -136,13 +141,18 @@ export default async function ProjectPage({ params }: Props) {
           ) : null}
         </div>
 
-        <nav className="wrap case-pager" aria-label="Projects">
-          <Link href={`/work/${previous.slug}`}>
-            <span className="nav-num">Prev</span>
+        <nav className="case-pager" aria-label="Projects">
+          <Link href={`/work/${previous.slug}`} className="pager-link">
+            <span className="nav-num">Previous</span>
             {previous.name}
           </Link>
-          <Link href={`/work/${next.slug}`}>
-            <span className="nav-num">Next</span>
+          <Link
+            href={`/work/${next.slug}`}
+            className="pager-link pager-next"
+            style={{ background: nextTone.bg, color: nextTone.fg }}
+            data-magnetic
+          >
+            <span className="nav-num">Next project</span>
             {next.name}
           </Link>
         </nav>

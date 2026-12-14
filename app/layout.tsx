@@ -1,14 +1,23 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Mono, Instrument_Sans } from "next/font/google";
+import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
+import { Effects } from "@/components/effects";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const sans = Instrument_Sans({
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-instrument",
+  variable: "--font-display",
   display: "swap",
-  weight: ["400", "500", "600"],
+  weight: ["400", "500", "600", "700", "800"],
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-serif",
+  display: "swap",
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
 const mono = IBM_Plex_Mono({
@@ -98,15 +107,15 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#e7e5e0",
-  colorScheme: "light",
+  themeColor: "#0e0f0c",
+  colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM profile" />
         <link rel="alternate" type="application/json" href="/profile.json" title="Profile JSON" />
@@ -114,7 +123,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-        {children}
+        <Effects>{children}</Effects>
       </body>
     </html>
   );
