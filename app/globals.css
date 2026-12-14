@@ -755,6 +755,15 @@ em {
 
 .tile-book .stage { min-height: 13rem; }
 .tile-book .device { max-width: 46%; }
+/* Firefox resolves the percentage heights of the BookForSport phones to 0 in the
+   desktop bento (stage height comes from min-height), collapsing them. Size them
+   from the stage's own height with container units instead; same result elsewhere. */
+@media (min-width: 1024px) {
+  .tile-book .stage { container-type: size; }
+  .tile-book .device:nth-child(2) { height: 100cqh; }
+  .tile-book .device:nth-child(1),
+  .tile-book .device:nth-child(3) { height: 92cqh; }
+}
 .tile-kamero .device,
 .tile-invites .device,
 .tile-admin .device { max-width: 34%; height: 100%; }
