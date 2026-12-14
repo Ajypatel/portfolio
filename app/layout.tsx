@@ -1,28 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Bricolage_Grotesque, IBM_Plex_Mono, Instrument_Serif } from "next/font/google";
-import { Effects } from "@/components/effects";
+import { IBM_Plex_Mono, Outfit, Syne } from "next/font/google";
 import { site } from "@/lib/content";
 import "./globals.css";
 
-const sans = Bricolage_Grotesque({
+const display = Syne({
   subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
 });
 
-const serif = Instrument_Serif({
+const sans = Outfit({
   subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-sans",
   display: "swap",
-  weight: "400",
-  style: ["normal", "italic"],
+  weight: ["400", "500", "600"],
 });
 
 const mono = IBM_Plex_Mono({
   subsets: ["latin"],
-  variable: "--font-plex",
+  variable: "--font-mono",
   display: "swap",
   weight: ["400", "500"],
 });
@@ -107,7 +105,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0e0f0c",
+  themeColor: "#07040e",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -115,15 +113,16 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM profile" />
         <link rel="alternate" type="application/json" href="/profile.json" title="Profile JSON" />
         <link rel="author" href={site.linkedin} />
       </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }} />
-        <Effects>{children}</Effects>
+        {children}
       </body>
     </html>
   );

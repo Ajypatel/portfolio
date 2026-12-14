@@ -1,13 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ExternalLink } from "@/components/external-link";
-import { Frame } from "@/components/frame";
-import { ScreenStage } from "@/components/screen-stage";
-import { cardStage } from "@/lib/stage";
-import { Shot } from "@/components/shot";
+import { CasePanel } from "@/components/case-panel";
 import { getProject, projectIndex, projects, site } from "@/lib/content";
-import { toneFor } from "@/lib/theme";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -46,16 +41,6 @@ export default async function ProjectPage({ params }: Props) {
   const index = projectIndex(slug);
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const tone = toneFor(project.slug);
-  const nextTone = toneFor(next.slug);
-  const hero = cardStage(project);
-  const groups: { label: string; shots: typeof project.shots }[] = [];
-  for (const shot of project.shots) {
-    const label = shot.group ?? "";
-    const existing = groups.find((group) => group.label === label);
-    if (existing) existing.shots.push(shot);
-    else groups.push({ label, shots: [shot] });
-  }
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -67,102 +52,20 @@ export default async function ProjectPage({ params }: Props) {
   };
 
   return (
-    <Frame>
+    <main className="case-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="case">
-        <header className="case-hero" style={{ background: tone.bg, color: tone.fg }}>
-          <div className="wrap case-head">
-            <p className="section-index">
-              <Link href="/#work">Work</Link>
-              <span aria-hidden="true"> / </span>
-              {String(index + 1).padStart(2, "0")}
-              <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
-            </p>
-            <h1 id="content" tabIndex={-1}>
-              <em>{project.name}</em>
-            </h1>
-            <p className="case-summary">{project.summary}</p>
-            <p className="case-context">{project.context}</p>
-            <ul className="tags" role="list">
-              {project.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          {hero ? (
-            <div className="wrap case-hero-stage">
-              <ScreenStage shots={hero.shots} kind={hero.kind} priority />
-            </div>
-          ) : null}
-        </header>
-
-        {project.cover ? (
-          <figure className="wrap case-cover">
-            <Shot
-              shot={project.cover}
-              sizes="(min-width: 900px) 960px, 100vw"
-              priority
-              className="shot shot-wide"
-            />
-            {project.coverCaption ? <figcaption>{project.coverCaption}</figcaption> : null}
-          </figure>
-        ) : null}
-
-        {groups.map((group) => (
-          <div key={group.label || "screens"} className="wrap case-gallery">
-            {group.label ? <h2>{group.label}</h2> : <h2 className="sr-only">Screens</h2>}
-            <ul className="gallery" role="list">
-              {group.shots.map((shot, shotIndex) => (
-                <li key={shot.src}>
-                  <Shot
-                    shot={shot}
-                    sizes="(min-width: 900px) 240px, 46vw"
-                    priority={shotIndex === 0 && !project.cover}
-                    eager={shotIndex < 2}
-                    className="shot"
-                  />
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-
-        <div className="wrap case-body">
-          <h2>Scope</h2>
-          <ul className="scope">
-            {project.bullets.map((bullet) => (
-              <li key={bullet}>{bullet}</li>
-            ))}
-          </ul>
-          {project.links.length > 0 ? (
-            <>
-              <h2>Links</h2>
-              <ul className="contact-links" role="list">
-                {project.links.map((link) => (
-                  <li key={link.href}>
-                    <ExternalLink href={link.href}>{link.label}</ExternalLink>
-                  </li>
-                ))}
-              </ul>
-            </>
-          ) : null}
-        </div>
-
-        <nav className="wrap case-pager" aria-label="Projects">
-          <Link href={`/work/${previous.slug}`} className="pager-link">
-            <span className="nav-num">Previous</span>
-            {previous.name}
-          </Link>
-          <Link
-            href={`/work/${next.slug}`}
-            className="pager-link pager-next"
-            style={{ background: nextTone.bg, color: nextTone.fg }}
-          >
-            <span className="nav-num">Next project</span>
-            {next.name}
-          </Link>
-        </nav>
-      </article>
-    </Frame>
+      <p className="case-back">
+        <Link href="/">Home screen</Link>
+        <span aria-hidden="true"> / </span>
+        <Link href="/#work">All work</Link>
+      </p>
+      <div className="case-window">
+        <CasePanel project={project} titleId="content" />
+      </div>
+      <nav className="case-pager" aria-label="Projects">
+        <Link href={`/work/${previous.slug}`}>Previous · {previous.name}</Link>
+        <Link href={`/work/${next.slug}`}>Next · {next.name}</Link>
+      </nav>
+    </main>
   );
 }
