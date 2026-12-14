@@ -1,0 +1,152 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ExternalLink } from "@/components/external-link";
+import { Frame } from "@/components/frame";
+import { Shot } from "@/components/shot";
+import { getProject, projectIndex, projects, site } from "@/lib/content";
+
+type Props = {
+  params: Promise<{ slug: string }>;
+};
+
+export function generateStaticParams() {
+  return projects.map((project) => ({ slug: project.slug }));
+}
+
+export const dynamicParams = false;
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  const description = `${project.summary} ${project.stack.join(", ")}.`;
+  const image = project.shots[0]?.src ?? project.cover?.src ?? "/og.png";
+  return {
+    title: project.name,
+    description,
+    alternates: { canonical: `/work/${project.slug}` },
+    openGraph: {
+      title: `${project.name} — ${site.name}`,
+      description,
+      url: `/work/${project.slug}`,
+      images: [image],
+    },
+  };
+}
+
+export default async function ProjectPage({ params }: Props) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const index = projectIndex(slug);
+  const previous = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  const groups: { label: string; shots: typeof project.shots }[] = [];
+  for (const shot of project.shots) {
+    const label = shot.group ?? "";
+    const existing = groups.find((group) => group.label === label);
+    if (existing) existing.shots.push(shot);
+    else groups.push({ label, shots: [shot] });
+  }
+
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.name,
+    description: project.summary,
+    url: `${site.url}/work/${project.slug}`,
+    author: { "@type": "Person", name: site.name, url: site.url },
+  };
+
+  return (
+    <Frame>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <article className="case">
+        <header className="wrap case-head">
+          <p className="section-index">
+            <Link href="/#work">Work</Link>
+            <span aria-hidden="true"> / </span>
+            {String(index + 1).padStart(2, "0")}
+            <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
+          </p>
+          <h1 id="content" tabIndex={-1}>
+            {project.name}
+          </h1>
+          <p className="case-summary">{project.summary}</p>
+          <p className="case-context">{project.context}</p>
+          <ul className="case-stack" role="list">
+            {project.stack.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </header>
+
+        {project.cover ? (
+          <figure className="wrap case-cover">
+            <Shot
+              shot={project.cover}
+              sizes="(min-width: 900px) 960px, 100vw"
+              priority
+              className="shot shot-wide"
+            />
+            {project.coverCaption ? <figcaption>{project.coverCaption}</figcaption> : null}
+          </figure>
+        ) : null}
+
+        {groups.map((group) => (
+          <div key={group.label || "screens"} className="wrap case-gallery">
+            {group.label ? <h2>{group.label}</h2> : <h2 className="sr-only">Screens</h2>}
+            <ul className="gallery" role="list">
+              {group.shots.map((shot, shotIndex) => (
+                <li key={shot.src}>
+                  <Shot
+                    shot={shot}
+                    sizes="(min-width: 900px) 240px, 46vw"
+                    priority={shotIndex === 0 && !project.cover}
+                    eager={shotIndex < 2}
+                    className="shot"
+                  />
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+
+        <div className="wrap case-body">
+          <h2>Scope</h2>
+          <ul className="scope">
+            {project.bullets.map((bullet) => (
+              <li key={bullet}>{bullet}</li>
+            ))}
+          </ul>
+          {project.note ? <p className="project-note case-note">{project.note}</p> : null}
+          {project.links.length > 0 ? (
+            <>
+              <h2>Links</h2>
+              <ul className="contact-links" role="list">
+                {project.links.map((link) => (
+                  <li key={link.href}>
+                    <ExternalLink href={link.href}>{link.label}</ExternalLink>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : null}
+        </div>
+
+        <nav className="wrap case-pager" aria-label="Projects">
+          <Link href={`/work/${previous.slug}`}>
+            <span className="nav-num">Prev</span>
+            {previous.name}
+          </Link>
+          <Link href={`/work/${next.slug}`}>
+            <span className="nav-num">Next</span>
+            {next.name}
+          </Link>
+        </nav>
+      </article>
+    </Frame>
+  );
+}

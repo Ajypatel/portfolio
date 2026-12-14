@@ -1,61 +1,54 @@
 # Ajay Piparva
 
-Portfolio for Ajay Piparva, a Flutter developer in Rajkot. One page: availability, experience, selected projects, skills, certificates, and contact.
+Portfolio for Ajay Piparva, a Flutter and cross-platform developer in Rajkot. Next.js App Router, TypeScript, and Tailwind, exported as a static site.
 
-Public URL, once DNS is pointed: [https://ajypatel.com/](https://ajypatel.com/). The Grok Build copy stays at [https://ajay.apps.grok.bot/](https://ajay.apps.grok.bot/) until then. That host cannot attach a custom domain, and it sends `x-robots-tag: noindex`.
+This branch is a redesign for review. It does not change production at [ajypatel.com](https://ajypatel.com/) until it is merged and deployed on purpose.
 
-## Deploy on Vercel
-
-The site is a static Vite build. `npm run build` writes `dist/`. `vercel.json` sends `www` to the apex and sets a few response headers. Vercel compresses responses and redirects HTTP to HTTPS.
-
-1. Import this repo in Vercel. Framework preset Vite. Build command `npm run build`. Output `dist`.
-2. In the project, open Settings → Domains and add `ajypatel.com` and `www.ajypatel.com`. Set `www` to redirect to the apex if the dashboard offers that. The repo redirect covers the same case.
-3. At GoDaddy, replace the parking records with the records in the section below. If the Vercel domain card shows a different A address or a project-specific CNAME, use those values instead.
-4. Leave the nameservers on `ns49.domaincontrol.com` and `ns50.domaincontrol.com`.
-
-### GoDaddy DNS
-
-Delete both apex A records (`3.33.130.190` and `15.197.148.33`). Change the `www` CNAME so it no longer points at `ajypatel.com`. There are no MX or TXT records to keep.
-
-| Type | Host | Value | TTL |
-|---|---|---|---|
-| A | `@` | `76.76.21.21` | 600 |
-| CNAME | `www` | `cname.vercel-dns.com` | 600 |
-
-`76.76.21.21` and `cname.vercel-dns.com` are the records Vercel still accepts. Newer projects are sometimes given another A address, such as `216.198.79.1`, and a CNAME that belongs only to that project. Copy those from the domain card when they differ.
-
-## Use it
-
-- **Hero** — open to remote roles first, relocation anywhere in India, available from January 2027. Resume download, email, projects.
-- **Experience** — Kamero AI Solutions (September 2024 – January 2027), then Clevero Technology, then 1lint. Before Kamero the order is 1lint, then Clevero.
-- **Work** — Kamero, Kamero Admin, Lifesten Health, BookForSport, Moti, LookOff, SevenStarFx, Colleague, Shyama.
-- **Machine brief** — [`/llms.txt`](public/llms.txt) and [`/profile.json`](public/profile.json).
-
-SevenStarFx, Colleague, and Shyama are text only. They are not publicly released. Kamero Admin links to the official desktop page and the public Windows and macOS downloads. That page has no screenshot of the desktop app, so the card uses a cover made from the real Kamero logo and the card text. LookOff has no store screenshots.
-
-## Run locally
+## Build
 
 ```bash
 npm install
 npm run dev
 ```
 
-Dev server: [http://127.0.0.1:4731](http://127.0.0.1:4731)
+Dev server: [http://localhost:3000](http://localhost:3000)
 
 ```bash
 npm run build
 npm run preview
 ```
 
+`npm run build` writes the static site to `out/`. `npm run preview` serves that folder.
+
+## Deploy on Vercel
+
+Preview this branch. Do not promote it to production, and do not change the `ajypatel.com` domain, until the redesign is accepted.
+
+1. Import the repository if it is not already a Vercel project.
+2. Framework preset: Next.js. Build command: `npm run build`. Output directory: `out`. `vercel.json` sets the same values, plus the `www` to apex redirect and a few response headers.
+3. Open a preview deployment from this branch. Vercel’s Git integration does that for the pull request. A manual preview, without touching production, is `npx vercel` (not `npx vercel --prod`).
+
+`next.config.ts` sets `output: "export"`, so the build does not need a Node server at runtime.
+
+Production, only after review: deploy the accepted branch with `npx vercel --prod`. The existing apex domain stays on the records already in the Vercel project. Leave nameservers where they are.
+
+## Pages
+
+- `/` — name, title, pitch, stats, selected work, experience, skills, contact
+- `/work/[slug]` — one case study per project
+- `/ajay-piparva-resume.pdf` — resume download
+- `/llms.txt` and `/profile.json` — short machine-readable copies of the same facts
+- `/sitemap.xml` and `/robots.txt` — generated at build time
+
+Facts come from the resume. Store links and screenshots are the ones already in `public/projects/`. Kamero Admin has no published desktop screenshot; its cover is the official logo. SevenStarFx, Colleague, and Shyama have no public store listing.
+
 ## Screenshots
 
-Official store screenshots for the hero live in `public/projects/<slug>/source/`. Extra listing shots live in `screens/app` and, for BookForSport, `screens/partner`. `scripts/build-showcases.py` composites the hero into `hero.webp`, writes a metadata-free WebP gallery in `gallery/`, and writes `public/og.png`.
-
-Lifesten sources are raw App Store UI inside a phone frame. Kamero, BookForSport, and Moti sources are the stores’ own marketing screenshots, which already include a device, so the script does not put a second frame around them. Kamero Admin has no published desktop screenshot. The script writes `public/projects/kamero-admin/hero.webp` from the official logo in `source/kamero-logo.webp` and the card text.
+Official store screenshots live in `public/projects/<slug>/source/`. Listing shots live in `screens/app` and, for BookForSport, `screens/partner`. `scripts/build-showcases.py` rebuilds the WebP gallery, the hero composites, and can rewrite `public/og.png`. The site serves the gallery WebP files, with the larger JPEG screens in `srcset`.
 
 ```bash
 pip install pillow
 python3 scripts/build-showcases.py
 ```
 
-Needs Google Chrome or Chromium.
+Needs Google Chrome or Chromium. The checked-in `public/og.png` for this redesign is separate from that script’s cover; regenerate it only if you want the old composite card back.
