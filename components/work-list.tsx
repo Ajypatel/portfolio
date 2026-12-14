@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { projects } from "@/lib/content";
-import { Shot } from "@/components/shot";
+import { projects, type Project, type Shot } from "@/lib/content";
+import { ScreenStage, type StageKind } from "@/components/screen-stage";
 import { toneFor } from "@/lib/theme";
 
 const tileClass: Record<string, string> = {
@@ -15,6 +15,35 @@ const tileClass: Record<string, string> = {
   shyama: "tile-shyama tile-text",
 };
 
+const stageKind: Record<string, StageKind> = {
+  kamero: "wide",
+  "kamero-admin": "banner",
+  "kamero-invites": "stack",
+  lifesten: "stack",
+  bookforsport: "stack",
+  moti: "stack",
+};
+
+function pick(shots: Shot[], indexes: number[]) {
+  return indexes.map((index) => shots[index]).filter((shot): shot is Shot => Boolean(shot));
+}
+
+function stageShots(project: Project): Shot[] {
+  if (project.slug === "kamero-admin" && project.cover) {
+    return [project.cover, ...pick(project.shots, [0, 2])];
+  }
+  if (project.slug === "kamero-invites") {
+    const app = project.shots.filter((shot) => shot.group === "App");
+    return pick(app, [0, 2, 5]);
+  }
+  if (project.slug === "bookforsport") {
+    const app = project.shots.filter((shot) => shot.group === "App");
+    const partner = project.shots.filter((shot) => shot.group === "Partner app");
+    return [app[0], partner[0], app[2]].filter((shot): shot is Shot => Boolean(shot));
+  }
+  return pick(project.shots, [0, 2, 4]);
+}
+
 export function WorkList() {
   return (
     <section id="work" className="band band-paper" aria-labelledby="work-title">
@@ -27,7 +56,8 @@ export function WorkList() {
       <ol className="wrap cards" role="list">
         {projects.map((project, index) => {
           const tone = toneFor(project.slug);
-          const shot = project.shots.find((item) => item.group !== "Partner app") ?? project.shots[0];
+          const kind = stageKind[project.slug];
+          const shots = kind ? stageShots(project) : [];
           return (
             <li key={project.slug} className={tileClass[project.slug] ?? "tile-book"}>
               <article>
@@ -41,15 +71,8 @@ export function WorkList() {
                     ["--card-bg" as string]: tone.bg,
                   }}
                 >
-                  {shot ? (
-                    <div className="card-media" aria-hidden="true">
-                      <Shot
-                        shot={{ ...shot, alt: "" }}
-                        sizes="(min-width: 1024px) 42vw, (min-width: 768px) 46vw, 92vw"
-                        eager
-                        className="card-shot"
-                      />
-                    </div>
+                  {shots.length > 0 ? (
+                    <ScreenStage shots={shots} kind={kind} priority={index === 0} decorative />
                   ) : (
                     <p className="card-watermark" aria-hidden="true">
                       {String(index + 1).padStart(2, "0")}

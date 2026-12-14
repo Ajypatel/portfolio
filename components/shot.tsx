@@ -9,7 +9,7 @@ type ShotProps = {
 };
 
 export function Shot({ shot, sizes, priority = false, eager = false, className }: ShotProps) {
-  return (
+  const img = (
     <img
       src={shot.src}
       srcSet={shot.srcSet}
@@ -17,10 +17,19 @@ export function Shot({ shot, sizes, priority = false, eager = false, className }
       width={shot.width}
       height={shot.height}
       alt={shot.alt}
-      className={className}
+      className={shot.avif ? undefined : className}
       decoding="async"
       loading={priority || eager ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : undefined}
     />
+  );
+
+  if (!shot.avif) return img;
+
+  return (
+    <picture className={className}>
+      <source type="image/avif" srcSet={shot.avifSet ?? shot.avif} sizes={shot.avifSet ? sizes : undefined} />
+      {img}
+    </picture>
   );
 }

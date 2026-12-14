@@ -47,6 +47,8 @@ export const nav = [
 export type Shot = {
   src: string;
   srcSet?: string;
+  avif?: string;
+  avifSet?: string;
   width: number;
   height: number;
   alt: string;
@@ -97,9 +99,11 @@ function phoneShots(
   return pairs.map((pair, index) => {
     const n = index + 1;
     const label = group ? `${name} ${group.toLowerCase()} screenshot` : `${name} store screenshot`;
+    const gallery = `${base}/gallery/${pair.gallery}`;
     return {
-      src: `${base}/gallery/${pair.gallery}`,
-      srcSet: `${base}/gallery/${pair.gallery} ${pair.galleryWidth}w, ${base}/${screenDir}/${pair.screen} ${pair.screenWidth}w`,
+      src: gallery,
+      srcSet: `${gallery} ${pair.galleryWidth}w, ${base}/${screenDir}/${pair.screen} ${pair.screenWidth}w`,
+      avif: gallery.replace(/\.webp$/, ".avif"),
       width: pair.galleryWidth,
       height: 560,
       alt: `${label} ${n} of ${total}.`,
@@ -174,9 +178,30 @@ function storeShots(
   return items.map((item) => ({
     src: `${base}/gallery/${item.file}.webp`,
     srcSet: `${base}/gallery/${item.file}-sm.webp 420w, ${base}/gallery/${item.file}.webp ${width}w`,
+    avif: `${base}/gallery/${item.file}.avif`,
+    avifSet: `${base}/gallery/${item.file}-sm.avif 420w, ${base}/gallery/${item.file}.avif ${width}w`,
     width,
     height,
     alt: item.alt,
+  }));
+}
+
+function rawShots(
+  base: string,
+  width: number,
+  height: number,
+  items: { file: string; alt: string }[],
+  group?: string,
+): Shot[] {
+  return items.map((item) => ({
+    src: `${base}/${item.file}.webp`,
+    srcSet: `${base}/${item.file}-sm.webp 420w, ${base}/${item.file}.webp ${width}w`,
+    avif: `${base}/${item.file}.avif`,
+    avifSet: `${base}/${item.file}-sm.avif 420w, ${base}/${item.file}.avif ${width}w`,
+    width,
+    height,
+    alt: item.alt,
+    group,
   }));
 }
 
@@ -190,13 +215,42 @@ const adminShots = storeShots("/projects/kamero-admin", 780, 1696, [
   { file: "07", alt: "Kamero Studio store screenshot: studio menu, including the background upload queue." },
 ]);
 
-const invitesShots = storeShots("/projects/kamero-invites", 780, 1387, [
+const invitesApp = rawShots(
+  "/projects/kamero-invites/raw",
+  780,
+  1691,
+  [
+    { file: "01", alt: "Kamero Invites Discover screen, with search, categories, and a Free or Premium filter." },
+    { file: "02", alt: "Kamero Invites Discover screen filtered to Premium wedding designs." },
+    { file: "03", alt: "Kamero Invites live preview while editing names, date, and venue." },
+    { file: "04", alt: "Kamero Invites editor for the invitation text and photo frame." },
+    { file: "05", alt: "Kamero Invites editor with the text fields expanded." },
+    { file: "06", alt: "Kamero Invites export choices: video or still, square or 9:16 Story." },
+    { file: "07", alt: "Kamero Invites exported still image." },
+    { file: "08", alt: "Kamero Invites My Invites, with a saved draft." },
+  ],
+  "App",
+);
+
+const invitesStore = storeShots("/projects/kamero-invites", 780, 1387, [
   { file: "01", alt: "Kamero Invites store screenshot: Discover, with search, categories, and a Free or Premium filter." },
   { file: "02", alt: "Kamero Invites store screenshot: wedding designs filtered to Premium." },
   { file: "03", alt: "Kamero Invites store screenshot: live preview while editing names, date, and venue." },
   { file: "04", alt: "Kamero Invites store screenshot: export as video or still, square or 9:16 Story." },
   { file: "05", alt: "Kamero Invites store screenshot: My Invites, with a saved draft." },
-]);
+]).map((shot) => ({ ...shot, group: "Store" }));
+
+const invitesShots = [...invitesApp, ...invitesStore];
+
+const adminHeader: Shot = {
+  src: "/projects/kamero-admin/header.webp",
+  srcSet: "/projects/kamero-admin/header-sm.webp 800w, /projects/kamero-admin/header.webp 1600w",
+  avif: "/projects/kamero-admin/header.avif",
+  avifSet: "/projects/kamero-admin/header-sm.avif 800w, /projects/kamero-admin/header.avif 1600w",
+  width: 1600,
+  height: 686,
+  alt: "Kamero Studio App Store header: five phones showing events, albums, the studio profile, and photo grids.",
+};
 
 const motiShots = phoneShots(
   "/projects/moti",
@@ -247,6 +301,15 @@ export const projects: Project[] = [
         href: "https://play.google.com/store/apps/details?id=ai.kamero.invites",
       },
     ],
+    cover: {
+      src: "/projects/kamero-invites/feature.webp",
+      srcSet: "/projects/kamero-invites/feature-sm.webp 640w, /projects/kamero-invites/feature.webp 1024w",
+      avif: "/projects/kamero-invites/feature.avif",
+      avifSet: "/projects/kamero-invites/feature-sm.avif 640w, /projects/kamero-invites/feature.avif 1024w",
+      width: 1024,
+      height: 500,
+      alt: "Kamero Invites Google Play feature graphic.",
+    },
     shots: invitesShots,
   },
   {
@@ -281,6 +344,8 @@ export const projects: Project[] = [
         href: "https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg",
       },
     ],
+    cover: adminHeader,
+    coverCaption: "App Store header for Kamero Studio: Photographers.",
     shots: adminShots,
   },
   {
