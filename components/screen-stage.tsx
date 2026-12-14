@@ -36,8 +36,9 @@ export function ScreenStage({
         <div className="device" key={shot.src}>
           <Shot
             shot={decorative ? { ...shot, alt: "" } : shot}
-            sizes="(min-width: 1024px) 180px, 34vw"
+            sizes="(max-width: 639px) 42vw, (max-width: 1023px) 22vw, 180px"
             priority={priority && !windowShot && index === 0}
+            eager={index < 2}
             className="device-shot"
           />
         </div>

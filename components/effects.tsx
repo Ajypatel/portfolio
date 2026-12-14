@@ -10,6 +10,7 @@ export function Effects({ children }: { children: ReactNode }) {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
     let lenis: Lenis | undefined;
     let raf = 0;
     let x = 0;
@@ -19,7 +20,7 @@ export function Effects({ children }: { children: ReactNode }) {
     let scale = 1;
     let seen = false;
 
-    if (!reduce) {
+    if (!reduce && !coarse) {
       lenis = new Lenis({
         autoRaf: true,
         lerp: 0.1,

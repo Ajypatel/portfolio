@@ -44,6 +44,8 @@ body {
   font-size: 1.05rem;
   line-height: 1.5;
   text-rendering: optimizeLegibility;
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
 }
 
 body::before {
@@ -153,6 +155,7 @@ em {
   background: rgba(14, 15, 12, 0.9);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(14px);
+  padding-top: env(safe-area-inset-top);
 }
 
 .header-bar {
@@ -174,6 +177,9 @@ em {
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 700;
   letter-spacing: -0.04em;
   font-size: 1.05rem;
@@ -548,9 +554,9 @@ em {
 
 .cards {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   grid-auto-rows: auto;
-  gap: var(--gap);
+  gap: 1.15rem;
   align-items: stretch;
   list-style: none;
   margin-block: 0;
@@ -565,23 +571,51 @@ em {
 }
 
 .cards > li {
-  min-height: 18rem;
+  min-height: 0;
+  grid-column: auto;
+  grid-row: auto;
 }
 
 .cards article {
   flex: 1;
 }
 
-.cards > li.tile-kamero { grid-column: 1 / -1; grid-row: 1; min-height: 24rem; }
-.cards > li.tile-invites { grid-column: 1 / -1; grid-row: 2; min-height: 24rem; }
-.cards > li.tile-admin { grid-column: 1 / -1; grid-row: 3; min-height: 24rem; }
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0.7rem;
+  background: transparent;
+  color: var(--cream);
+}
 
-.cards > li.tile-lifesten { grid-column: 1; grid-row: 4; }
-.cards > li.tile-book { grid-column: 2; grid-row: 4; }
-.cards > li.tile-moti { grid-column: 1; grid-row: 5; }
-.cards > li.tile-seven { grid-column: 2; grid-row: 5; }
-.cards > li.tile-colleague { grid-column: 1; grid-row: 6; }
-.cards > li.tile-shyama { grid-column: 2; grid-row: 6; }
+.burger,
+.burger::before,
+.burger::after {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.burger { position: relative; }
+
+.burger::before,
+.burger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+
+.burger::before { top: -6px; }
+.burger::after { top: 6px; }
+
+.burger[data-open="true"] { background: transparent; }
+.burger[data-open="true"]::before { top: 0; rotate: 45deg; }
+.burger[data-open="true"]::after { top: 0; rotate: -45deg; }
 
 .card {
   position: relative;
@@ -820,14 +854,6 @@ em {
   letter-spacing: -0.04em;
 }
 
-@media (max-width: 767px) {
-  .cards > li.tile-kamero .stage,
-  .cards > li.tile-invites .stage,
-  .cards > li.tile-admin .stage {
-    flex: 0 0 15.5rem;
-    min-height: 15.5rem;
-  }
-}
 
 .timeline {
   position: relative;
@@ -1090,7 +1116,7 @@ em {
 }
 
 .site-footer {
-  padding: 1.2rem 0 1.6rem;
+  padding: 1.2rem 0 calc(1.6rem + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;
@@ -1249,20 +1275,155 @@ em {
   color: var(--lime);
 }
 
+@media (max-width: 1023px) {
+  .place { display: none; }
+
+  .cards {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem;
+  }
+
+  .stage-phones,
+  .stage-devices,
+  .stage-desk {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
+  .tile-text .stage {
+    aspect-ratio: auto;
+    flex: none;
+    height: auto;
+    min-height: 4.75rem;
+  }
+
+  .tile-book .stage,
+  .tile-kamero .stage,
+  .tile-invites .stage,
+  .tile-admin .stage { min-height: 0; }
+
+  .stage .device {
+    width: 46%;
+    max-width: 46%;
+    height: auto;
+    aspect-ratio: 9 / 19;
+  }
+
+  .stage-phones .device:nth-child(n + 3),
+  .stage-devices .device:nth-child(n + 3),
+  .stage-desk .window { display: none; }
+
+  .card-copy { padding: 1rem 1.1rem 1.15rem; }
+
+  .card h3,
+  .tile-kamero h3,
+  .tile-invites h3,
+  .tile-text h3 {
+    font-size: 1.65rem;
+    line-height: 1.05;
+  }
+
+  .card-summary {
+    display: block;
+    margin-top: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.45;
+  }
+}
+
 @media (max-width: 767px) {
   .header-bar {
-    grid-template-columns: 1fr;
-    gap: 0;
-    min-height: 0;
-    padding-block: 0.7rem 0.15rem;
+    grid-template-columns: 1fr auto;
+    gap: 0.5rem;
+    min-height: 3.5rem;
+    padding-block: 0.35rem;
   }
+
+  .nav-toggle { display: grid; place-items: center; justify-self: end; }
+
+  .header-bar nav {
+    display: none;
+    position: absolute;
+    z-index: 30;
+    top: 100%;
+    left: 0;
+    right: 0;
+    padding: 0.35rem var(--gutter) 0.85rem;
+    background: rgba(14, 15, 12, 0.98);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .header-bar nav[data-open="true"] { display: block; }
 
   .nav-list {
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
 
-  .place {
-    display: none;
+  .nav-list a {
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.05rem;
+  }
+
+  .gallery {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    gap: 0.75rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .gallery > li {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+    min-width: 0;
+  }
+
+  .gallery .shot,
+  .gallery img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .hero h1,
+  .case-hero h1 {
+    font-size: clamp(2.05rem, 11vw, 3.4rem);
+    text-wrap: balance;
+  }
+
+  .bento dd { font-size: clamp(1.7rem, 8vw, 2.4rem); }
+
+  .role-dates { white-space: normal; }
+}
+
+@media (max-width: 639px) {
+  :root { --gutter: 1.25rem; }
+
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+
+  .card h3,
+  .tile-kamero h3,
+  .tile-invites h3,
+  .tile-text h3 {
+    font-size: 1.9rem;
+  }
+
+  .card-copy { padding: 1.1rem 1.15rem 1.25rem; }
+
+  .tags { gap: 0.45rem; }
+
+  .tags li,
+  .tags li:nth-child(n + 5) {
+    display: inline-flex;
+    font-size: 0.8rem;
   }
 }
 
@@ -1279,26 +1440,6 @@ em {
   .skill-grid {
     grid-template-columns: 1fr 1fr;
   }
-
-  .cards {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-  }
-
-  .cards {
-    grid-auto-rows: minmax(7.4rem, auto);
-  }
-
-  .cards > li { min-height: min-content; }
-
-  .cards > li.tile-kamero { grid-column: 1 / span 6; grid-row: 1 / span 2; }
-  .cards > li.tile-invites { grid-column: 1 / span 3; grid-row: 3 / span 3; }
-  .cards > li.tile-admin { grid-column: 4 / span 3; grid-row: 3 / span 3; }
-  .cards > li.tile-lifesten { grid-column: 1 / span 3; grid-row: 6 / span 3; }
-  .cards > li.tile-book { grid-column: 4 / span 3; grid-row: 6 / span 2; }
-  .cards > li.tile-moti { grid-column: 4 / span 3; grid-row: 8 / span 3; }
-  .cards > li.tile-seven { grid-column: 1 / span 3; grid-row: 9 / span 2; }
-  .cards > li.tile-colleague { grid-column: 1 / span 6; grid-row: 11 / span 2; }
-  .cards > li.tile-shyama { grid-column: 1 / span 6; grid-row: 13 / span 2; }
 }
 
 @media (min-width: 1024px) {
@@ -1400,6 +1541,18 @@ em {
   }
 }
 
+@media (hover: none) {
+  .card:hover,
+  .card:focus-visible,
+  .role-card:hover,
+  .bento-cell:hover,
+  .bento-wide:hover,
+  .pager-link:hover,
+  .btn:hover {
+    translate: none;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .marquee-track {
     animation: ticker 38s linear infinite;
@@ -1417,25 +1570,27 @@ em {
   .float-2 { animation-delay: 0.1s; }
   .float-3 { animation-delay: 0.16s; }
 
-  .device,
-  .window {
-    transition: translate var(--dur) var(--ease);
-  }
+  @media (hover: hover) and (pointer: fine) {
+    .device,
+    .window {
+      transition: translate var(--dur) var(--ease);
+    }
 
-  .card:hover .stage-phones .device:first-child,
-  .card:focus-visible .stage-phones .device:first-child,
-  .card:hover .stage-devices .device:first-child,
-  .card:focus-visible .stage-devices .device:first-child { translate: -8px 0; }
-  .card:hover .device:last-child,
-  .card:focus-visible .device:last-child { translate: 8px 0; }
-  .card:hover .window,
-  .card:focus-visible .window { translate: 0 -6px; }
+    .card:hover .stage-phones .device:first-child,
+    .card:focus-visible .stage-phones .device:first-child,
+    .card:hover .stage-devices .device:first-child,
+    .card:focus-visible .stage-devices .device:first-child { translate: -8px 0; }
+    .card:hover .device:last-child,
+    .card:focus-visible .device:last-child { translate: 8px 0; }
+    .card:hover .window,
+    .card:focus-visible .window { translate: 0 -6px; }
 
-  .btn:hover,
-  .btn:focus-visible,
-  .pager-link:hover,
-  .pager-link:focus-visible {
-    translate: 0 -2px;
+    .btn:hover,
+    .btn:focus-visible,
+    .pager-link:hover,
+    .pager-link:focus-visible {
+      translate: 0 -2px;
+    }
   }
 
   .role-card {
