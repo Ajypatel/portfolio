@@ -23,7 +23,6 @@ export function WorkList() {
                 <Link
                   href={`/work/${project.slug}`}
                   className={featured ? "card card-feature" : "card"}
-                  data-parallax-card
                   style={{ background: tone.bg, color: tone.fg, ["--accent" as string]: tone.accent }}
                 >
                   <div className="card-copy">
@@ -38,7 +37,7 @@ export function WorkList() {
                     {project.note ? <p className="card-note">{project.note}</p> : null}
                   </div>
                   {preview.length > 0 ? (
-                    <div className="card-shots" data-parallax aria-hidden="true">
+                    <div className="card-shots" aria-hidden="true">
                       {preview.map((shot) => (
                         <Shot
                           key={shot.src}
@@ -49,7 +48,7 @@ export function WorkList() {
                       ))}
                     </div>
                   ) : project.cover ? (
-                    <div className="card-shots" data-parallax aria-hidden="true">
+                    <div className="card-shots" aria-hidden="true">
                       <Shot
                         shot={{ ...project.cover, alt: "" }}
                         sizes="(min-width: 900px) 460px, 100vw"

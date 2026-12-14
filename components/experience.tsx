@@ -11,21 +11,25 @@ export function Experience() {
         <p className="lede">{site.summary}</p>
       </div>
       <ol className="wrap timeline" role="list">
-        {roles.map((role) => (
+        {roles.map((role, index) => (
           <li key={role.org}>
-            <article className="role">
-              <p className="role-dates">{role.dates}</p>
-              <div>
-                <h3>{role.title}</h3>
-                <p className="role-org">
-                  {role.org} · {role.place}
-                </p>
-                <ul>
-                  {role.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
+            <article className="role-card">
+              <span className="role-node" aria-hidden="true" />
+              <div className="role-top">
+                <p className="role-kicker">{String(index + 1).padStart(2, "0")}</p>
+                <p className="role-dates">{role.dates}</p>
               </div>
+              <h3>{role.title}</h3>
+              <p className="role-org">
+                {role.org}
+                <span aria-hidden="true"> · </span>
+                {role.place}
+              </p>
+              <ul>
+                {role.bullets.map((bullet) => (
+                  <li key={bullet}>{bullet}</li>
+                ))}
+              </ul>
             </article>
           </li>
         ))}

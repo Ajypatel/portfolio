@@ -141,7 +141,7 @@ export default async function ProjectPage({ params }: Props) {
           ) : null}
         </div>
 
-        <nav className="case-pager" aria-label="Projects">
+        <nav className="wrap case-pager" aria-label="Projects">
           <Link href={`/work/${previous.slug}`} className="pager-link">
             <span className="nav-num">Previous</span>
             {previous.name}
@@ -150,7 +150,6 @@ export default async function ProjectPage({ params }: Props) {
             href={`/work/${next.slug}`}
             className="pager-link pager-next"
             style={{ background: nextTone.bg, color: nextTone.fg }}
-            data-magnetic
           >
             <span className="nav-num">Next project</span>
             {next.name}

@@ -27,10 +27,10 @@ export function Hero() {
           <p className="end-mark">built end to end.</p>
           <p className="pitch">{site.pitch}</p>
           <div className="hero-actions">
-            <a className="btn btn-lime" data-magnetic href={`mailto:${site.email}`}>
+            <a className="btn btn-lime" href={`mailto:${site.email}`}>
               Email Ajay
             </a>
-            <a className="btn btn-ghost" data-magnetic href={site.resume} download>
+            <a className="btn btn-ghost" href={site.resume} download>
               Resume
             </a>
           </div>
