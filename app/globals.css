@@ -690,16 +690,18 @@ em {
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 0.45rem;
-  padding: 0.85rem 0.65rem 0;
+  gap: 0.4rem;
+  padding: 0.7rem 0.55rem 0.7rem;
 }
 
 .device {
   position: relative;
-  flex: 1 1 0;
-  height: 92%;
+  flex: 0 1 auto;
+  width: auto;
+  height: 100%;
+  max-width: 32%;
+  aspect-ratio: 9 / 19;
   min-width: 0;
-  max-width: 34%;
   border-radius: 1.15rem;
   overflow: hidden;
   box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
@@ -713,11 +715,15 @@ em {
     0 14px 28px rgba(0, 0, 0, 0.32);
 }
 
+.device:nth-child(2) { z-index: 1; height: 100%; }
 .device:nth-child(1),
-.stage-desk .device:nth-child(2) { height: 86%; }
-.device:nth-child(2),
-.stage-desk .device:nth-child(3) { height: 96%; z-index: 1; }
-.device:nth-child(3) { height: 88%; }
+.device:nth-child(3) { height: 92%; }
+
+.tile-book .stage { min-height: 13rem; }
+.tile-book .device { max-width: 46%; }
+.tile-kamero .device,
+.tile-invites .device,
+.tile-admin .device { max-width: 34%; height: 100%; }
 
 .device-shot {
   position: absolute;
@@ -737,6 +743,11 @@ em {
   display: block;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.stage-phones .device-shot img {
   object-fit: cover;
   object-position: center top;
 }
@@ -744,19 +755,23 @@ em {
 .window-shot img {
   position: absolute;
   inset: 0;
+  object-fit: cover;
+  object-position: center 18%;
 }
 
 .window {
   position: relative;
-  flex: 1.4 1 0;
-  height: 72%;
+  flex: 1.2 1 42%;
+  align-self: stretch;
+  height: auto;
   min-width: 0;
-  align-self: center;
+  min-height: 9rem;
+  margin-block: 0.45rem;
   display: flex;
   flex-direction: column;
   border-radius: 0.75rem;
   overflow: hidden;
-  background: #1b1b1b;
+  background: #121212;
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
 }
 
@@ -781,12 +796,18 @@ em {
 .window-shot {
   position: relative;
   flex: 1 1 auto;
-  min-height: 0;
+  min-height: 8rem;
+}
+
+.tile-text .stage {
+  flex: 0 0 5rem;
+  min-height: 5rem;
 }
 
 .stage-type {
   display: grid;
   place-items: center;
+  padding: 0.2rem 0.6rem;
   background-image: radial-gradient(circle, color-mix(in srgb, currentColor 28%, transparent) 1.15px, transparent 1.25px);
   background-size: 15px 15px;
 }
@@ -794,9 +815,18 @@ em {
 .type-num {
   font-family: var(--font-serif), Georgia, serif;
   font-style: italic;
-  font-size: clamp(4.8rem, 14vw, 7.2rem);
-  line-height: 0.8;
+  font-size: 3.15rem;
+  line-height: 1;
   letter-spacing: -0.04em;
+}
+
+@media (max-width: 767px) {
+  .cards > li.tile-kamero .stage,
+  .cards > li.tile-invites .stage,
+  .cards > li.tile-admin .stage {
+    flex: 0 0 15.5rem;
+    min-height: 15.5rem;
+  }
 }
 
 .timeline {
