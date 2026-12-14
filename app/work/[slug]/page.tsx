@@ -126,7 +126,6 @@ export default async function ProjectPage({ params }: Props) {
               <li key={bullet}>{bullet}</li>
             ))}
           </ul>
-          {project.note ? <p className="project-note case-note">{project.note}</p> : null}
           {project.links.length > 0 ? (
             <>
               <h2>Links</h2>

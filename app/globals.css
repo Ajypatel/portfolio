@@ -549,8 +549,9 @@ em {
 .cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 11.5rem;
+  grid-auto-rows: auto;
   gap: var(--gap);
+  align-items: stretch;
   list-style: none;
   margin-block: 0;
   padding: 0;
@@ -559,19 +560,36 @@ em {
 .cards > li,
 .cards article {
   display: flex;
+  width: 100%;
   min-width: 0;
-  min-height: 0;
-  height: 100%;
 }
+
+.cards > li {
+  min-height: 18rem;
+}
+
+.cards article {
+  flex: 1;
+}
+
+.cards > li.tile-kamero { grid-column: 1 / -1; grid-row: 1; min-height: 24rem; }
+.cards > li.tile-invites { grid-column: 1 / -1; grid-row: 2; min-height: 24rem; }
+.cards > li.tile-admin { grid-column: 1 / -1; grid-row: 3; min-height: 24rem; }
+
+.cards > li.tile-lifesten { grid-column: 1; grid-row: 4; }
+.cards > li.tile-book { grid-column: 2; grid-row: 4; }
+.cards > li.tile-moti { grid-column: 1; grid-row: 5; }
+.cards > li.tile-seven { grid-column: 2; grid-row: 5; }
+.cards > li.tile-colleague { grid-column: 1; grid-row: 6; }
+.cards > li.tile-shyama { grid-column: 2; grid-row: 6; }
 
 .card {
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
   width: 100%;
   height: 100%;
-  min-height: 0;
+  min-height: inherit;
   padding: 0;
   overflow: hidden;
   border-radius: var(--radius);
@@ -600,33 +618,14 @@ em {
 .card-copy {
   position: relative;
   z-index: 1;
-  margin-top: auto;
-  padding: 0.85rem 0.95rem 0.95rem;
+  flex: 0 0 auto;
+  padding: 0.9rem 0.95rem 1rem;
   background: var(--card-bg, #111);
 }
 
-.card-copy::before {
-  content: "";
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  left: 0;
-  height: 2.4rem;
-  background: linear-gradient(to top, var(--card-bg, #111), transparent);
-  pointer-events: none;
-}
-
-.tile-seven .card-summary,
-.tile-seven .tags,
-.tile-seven .card-note,
-.tile-shyama .card-summary,
-.tile-shyama .tags {
-  display: none;
-}
-
-.tile-seven h3,
-.tile-shyama h3 {
-  font-size: 1.45rem;
+.tile-text .card-copy {
+  margin-top: auto;
+  background: transparent;
 }
 
 .card-summary {
@@ -640,27 +639,6 @@ em {
 .tile-short .card-note,
 .tags li:nth-child(n + 5) {
   display: none;
-}
-
-@media (min-width: 768px) {
-  .tile-kamero .tags li,
-  .tile-invites .tags li {
-    display: inline-flex;
-  }
-}
-
-@media (max-width: 767px) {
-  .tile-invites .card-summary,
-  .tile-admin .card-summary,
-  .tile-invites .card-note,
-  .tile-lifesten .card-summary,
-  .tile-book .card-summary,
-  .tile-invites .tags li:nth-child(n + 3),
-  .tile-admin .tags li:nth-child(n + 3),
-  .tile-lifesten .tags li:nth-child(n + 3),
-  .tile-book .tags li:nth-child(n + 3) {
-    display: none;
-  }
 }
 
 .card-num {
@@ -689,36 +667,22 @@ em {
 }
 
 .card-media {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 16rem;
+  overflow: hidden;
 }
 
 .card-shot {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   max-width: none;
-  object-fit: cover;
-  object-position: center 40%;
+  object-fit: contain;
+  object-position: center center;
   border-radius: 0;
   box-shadow: none;
-}
-
-.tile-invites .card-shot {
-  object-position: center 58%;
-}
-
-.tile-admin .card-shot {
-  object-position: center 42%;
-}
-
-.tile-kamero .card-shot {
-  object-position: center 28%;
-}
-
-.tile-lifesten .card-shot,
-.tile-moti .card-shot,
-.tile-book .card-shot {
-  object-position: center 22%;
 }
 
 .card-watermark {
@@ -733,16 +697,6 @@ em {
   opacity: 0.2;
   pointer-events: none;
 }
-
-.tile-kamero { grid-column: 1 / -1; grid-row: 1 / span 2; }
-.tile-invites { grid-column: 1; grid-row: 3 / span 2; }
-.tile-admin { grid-column: 2; grid-row: 3 / span 2; }
-.tile-lifesten { grid-column: 1; grid-row: 5 / span 2; }
-.tile-book { grid-column: 2; grid-row: 5 / span 2; }
-.tile-moti { grid-column: 1 / -1; grid-row: 7 / span 2; }
-.tile-seven { grid-column: 1 / -1; grid-row: 9 / span 1; }
-.tile-colleague { grid-column: 1; grid-row: 10 / span 2; }
-.tile-shyama { grid-column: 2; grid-row: 10 / span 2; }
 
 .timeline {
   position: relative;
@@ -1183,58 +1137,54 @@ em {
 
   .cards {
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    grid-auto-rows: 8.5rem;
   }
 
-  .tile-kamero { grid-column: 1 / span 6; grid-row: 1 / span 2; }
-  .tile-invites { grid-column: 1 / span 3; grid-row: 3 / span 3; }
-  .tile-admin { grid-column: 4 / span 3; grid-row: 3 / span 2; }
-  .tile-lifesten { grid-column: 4 / span 3; grid-row: 5 / span 2; }
-  .tile-book { grid-column: 1 / span 3; grid-row: 6 / span 2; }
-  .tile-moti { grid-column: 4 / span 3; grid-row: 7 / span 2; }
-  .tile-seven { grid-column: 1 / span 3; grid-row: 8 / span 1; }
-  .tile-colleague { grid-column: 1 / span 6; grid-row: 9 / span 2; }
-  .tile-shyama { grid-column: 1 / span 6; grid-row: 11 / span 1; }
-  .tile-colleague .tags { display: none; }
+  .cards > li.tile-kamero { grid-column: 1 / span 6; grid-row: 1; min-height: 24rem; }
+  .cards > li.tile-invites { grid-column: 1 / span 3; grid-row: 2; min-height: 24rem; }
+  .cards > li.tile-admin { grid-column: 4 / span 3; grid-row: 2; min-height: 24rem; }
+  .cards > li.tile-lifesten { grid-column: 1 / span 3; grid-row: 3; min-height: 20rem; }
+  .cards > li.tile-book { grid-column: 4 / span 3; grid-row: 3; min-height: 20rem; }
+  .cards > li.tile-moti { grid-column: 1 / span 3; grid-row: 4; min-height: 20rem; }
+  .cards > li.tile-seven { grid-column: 4 / span 3; grid-row: 4; min-height: 20rem; }
+  .cards > li.tile-colleague { grid-column: 1 / span 3; grid-row: 5; min-height: 14rem; }
+  .cards > li.tile-shyama { grid-column: 4 / span 3; grid-row: 5; min-height: 14rem; }
 }
 
 @media (min-width: 1024px) {
   .cards {
     grid-template-columns: repeat(12, minmax(0, 1fr));
-    grid-auto-rows: 7.25rem;
   }
 
-  .tile-kamero { grid-column: 1 / span 7; grid-row: 1 / span 3; }
-  .tile-invites { grid-column: 8 / span 5; grid-row: 1 / span 4; }
-  .tile-admin { grid-column: 1 / span 7; grid-row: 4 / span 2; }
-  .tile-moti { grid-column: 8 / span 5; grid-row: 5 / span 3; }
-  .tile-lifesten { grid-column: 1 / span 4; grid-row: 6 / span 3; }
-  .tile-book { grid-column: 5 / span 3; grid-row: 6 / span 2; }
-  .tile-seven { grid-column: 5 / span 3; grid-row: 8 / span 1; }
-  .tile-colleague { grid-column: 8 / span 5; grid-row: 8 / span 2; }
-  .tile-shyama { grid-column: 1 / span 7; grid-row: 9 / span 1; }
+  .cards > li.tile-kamero { grid-column: 1 / span 7; grid-row: 1; min-height: 28rem; }
+  .cards > li.tile-invites { grid-column: 8 / span 5; grid-row: 1; min-height: 28rem; }
+  .cards > li.tile-admin { grid-column: 1 / span 7; grid-row: 2; min-height: 24rem; }
+  .cards > li.tile-moti { grid-column: 8 / span 5; grid-row: 2; min-height: 24rem; }
+  .cards > li.tile-lifesten { grid-column: 1 / span 4; grid-row: 3; min-height: 22rem; }
+  .cards > li.tile-book { grid-column: 5 / span 4; grid-row: 3; min-height: 22rem; }
+  .cards > li.tile-seven { grid-column: 9 / span 4; grid-row: 3; min-height: 22rem; }
+  .cards > li.tile-colleague { grid-column: 1 / span 6; grid-row: 4; min-height: 15rem; }
+  .cards > li.tile-shyama { grid-column: 7 / span 6; grid-row: 4; min-height: 15rem; }
+
+  .tile-kamero .card,
+  .tile-admin .card {
+    flex-direction: row;
+    align-items: stretch;
+  }
 
   .tile-kamero .card-media,
   .tile-admin .card-media {
-    left: 42%;
+    flex: 1 1 48%;
+    order: 2;
+    min-height: 0;
   }
 
   .tile-kamero .card-copy,
   .tile-admin .card-copy {
-    max-width: 52%;
-    background: none;
+    flex: 1 1 46%;
+    align-self: center;
+    background: transparent;
   }
 
-  .tile-kamero .card-copy::before,
-  .tile-admin .card-copy::before {
-    content: none;
-  }
-
-  .tile-kamero .card-shot,
-  .tile-admin .card-shot {
-    object-fit: contain;
-    object-position: center center;
-  }
 }
 
 @media (min-width: 1024px) {

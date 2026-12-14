@@ -49,7 +49,7 @@
     },
     {
       "name": "Kamero Invites",
-      "summary": "Flutter e-invite maker for Android, iOS, and iPad. 25 animated designs rendered to video on the device. No server and no login. No public App Store listing.",
+      "summary": "Flutter e-invite maker for Android, iOS, and iPad. 25 animated designs rendered to video on the device. No server and no login.",
       "url": "https://ajypatel.com/work/kamero-invites",
       "website": "https://invites.kamero.ai",
       "playStore": "https://play.google.com/store/apps/details?id=ai.kamero.invites"
@@ -82,7 +82,7 @@
     },
     {
       "name": "SevenStarFx",
-      "summary": "Currency and copy-trading. Flutter, REST, custom animation. No public store listing.",
+      "summary": "Currency and copy-trading. Flutter, REST, custom animation.",
       "url": "https://ajypatel.com/work/sevenstarfx"
     },
     {
@@ -94,12 +94,12 @@
     },
     {
       "name": "Colleague",
-      "summary": "Rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation. No public store listing.",
+      "summary": "Rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation.",
       "url": "https://ajypatel.com/work/colleague"
     },
     {
       "name": "Shyama",
-      "summary": "E-commerce Android UI in Kotlin and Jetpack Compose. No public store listing.",
+      "summary": "E-commerce Android UI in Kotlin and Jetpack Compose.",
       "url": "https://ajypatel.com/work/shyama"
     }
   ],

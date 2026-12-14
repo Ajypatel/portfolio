@@ -69,7 +69,6 @@ export type Project = {
   shots: Shot[];
   cover?: Shot;
   coverCaption?: string;
-  note?: string;
 };
 
 export type Role = {
@@ -249,7 +248,6 @@ export const projects: Project[] = [
       },
     ],
     shots: invitesShots,
-    note: "No public App Store listing yet.",
   },
   {
     slug: "kamero-admin",
@@ -348,7 +346,6 @@ export const projects: Project[] = [
     ],
     links: [],
     shots: [],
-    note: "No public store listing.",
   },
   {
     slug: "moti",
@@ -382,7 +379,6 @@ export const projects: Project[] = [
     ],
     links: [],
     shots: [],
-    note: "No public store listing.",
   },
   {
     slug: "shyama",
@@ -395,7 +391,6 @@ export const projects: Project[] = [
     ],
     links: [],
     shots: [],
-    note: "No public store listing.",
   },
 ];
 

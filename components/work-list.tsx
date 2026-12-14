@@ -46,6 +46,7 @@ export function WorkList() {
                       <Shot
                         shot={{ ...shot, alt: "" }}
                         sizes="(min-width: 1024px) 42vw, (min-width: 768px) 46vw, 92vw"
+                        eager
                         className="card-shot"
                       />
                     </div>
@@ -63,7 +64,6 @@ export function WorkList() {
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
-                    {project.note ? <p className="card-note">{project.note}</p> : null}
                   </div>
                 </Link>
               </article>

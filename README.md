@@ -40,7 +40,7 @@ Production, only after review: deploy the accepted branch with `npx vercel --pro
 - `/llms.txt` and `/profile.json` — short machine-readable copies of the same facts
 - `/sitemap.xml` and `/robots.txt` — generated at build time
 
-Facts come from the resume. Store links and screenshots are the ones already in `public/projects/`. Kamero Admin has no published desktop screenshot; its cover is the official logo. SevenStarFx, Colleague, and Shyama have no public store listing.
+Facts come from the resume. Store links and screenshots are the ones already in `public/projects/`.
 
 ## Screenshots
 
