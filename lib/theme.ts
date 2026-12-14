@@ -6,7 +6,8 @@ export type Tone = {
 
 export const tones: Record<string, Tone> = {
   kamero: { bg: "#2a1464", fg: "#f4f0ff", accent: "#d6ff3c" },
-  "kamero-admin": { bg: "#241c14", fg: "#f6edd4", accent: "#e7c15a" },
+  "kamero-invites": { bg: "#4a1d8c", fg: "#f8f4ff", accent: "#f5b942" },
+  "kamero-admin": { bg: "#1a1428", fg: "#f6f1ea", accent: "#c4b5fd" },
   lifesten: { bg: "#0c6e62", fg: "#f3fffc", accent: "#d6ff3c" },
   bookforsport: { bg: "#ff5c1c", fg: "#1a0a00", accent: "#1a0a00" },
   sevenstarfx: { bg: "#17150f", fg: "#f6edd4", accent: "#e7c15a" },

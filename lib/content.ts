@@ -166,6 +166,39 @@ const bookPartner = phoneShots(
   "Partner app",
 );
 
+function storeShots(
+  base: string,
+  width: number,
+  height: number,
+  items: { file: string; alt: string }[],
+): Shot[] {
+  return items.map((item) => ({
+    src: `${base}/gallery/${item.file}.webp`,
+    srcSet: `${base}/gallery/${item.file}-sm.webp 420w, ${base}/gallery/${item.file}.webp ${width}w`,
+    width,
+    height,
+    alt: item.alt,
+  }));
+}
+
+const adminShots = storeShots("/projects/kamero-admin", 780, 1696, [
+  { file: "01", alt: "Kamero Studio store screenshot: the events list, manage all your events in one place." },
+  { file: "02", alt: "Kamero Studio store screenshot: albums inside an event." },
+  { file: "03", alt: "Kamero Studio store screenshot: browse and upload event photos in bulk." },
+  { file: "04", alt: "Kamero Studio store screenshot: share an event by QR code, app link, or web link." },
+  { file: "05", alt: "Kamero Studio store screenshot: studio profile and branding." },
+  { file: "06", alt: "Kamero Studio store screenshot: event details, category, and status." },
+  { file: "07", alt: "Kamero Studio store screenshot: studio menu, including the background upload queue." },
+]);
+
+const invitesShots = storeShots("/projects/kamero-invites", 780, 1387, [
+  { file: "01", alt: "Kamero Invites store screenshot: Discover, with search, categories, and a Free or Premium filter." },
+  { file: "02", alt: "Kamero Invites store screenshot: wedding designs filtered to Premium." },
+  { file: "03", alt: "Kamero Invites store screenshot: live preview while editing names, date, and venue." },
+  { file: "04", alt: "Kamero Invites store screenshot: export as video or still, square or 9:16 Story." },
+  { file: "05", alt: "Kamero Invites store screenshot: My Invites, with a saved draft." },
+]);
+
 const motiShots = phoneShots(
   "/projects/moti",
   "screens/app",
@@ -195,17 +228,52 @@ export const projects: Project[] = [
     shots: kameroShots,
   },
   {
-    slug: "kamero-admin",
-    name: "Kamero Admin",
-    summary: "Desktop event management for Windows and macOS.",
-    stack: ["Flutter desktop", "Rust FFI", "SQLite", "Riverpod", "EdDSA"],
+    slug: "kamero-invites",
+    name: "Kamero Invites",
+    summary: "E-invite maker. 25 animated designs, rendered to video on the phone.",
+    stack: ["Flutter", "GetX", "Android", "iOS", "iPad", "On-device video"],
     context: "Kamero · Ahmedabad · September 2024 – Present",
     bullets: [
-      "Built a cross-platform desktop admin suite integrating Rust FFI modules for fast native image processing and dynamic watermarking.",
-      "Engineered a SQLite-backed concurrent upload queue for high-volume event media and secure OTA updates with EdDSA signature verification.",
+      "Flutter app for Android and iOS, with adaptive iPad layouts. It turns 25 animated invitation designs, shared with invites.kamero.ai, into videos rendered entirely on the device. No server and no login.",
+      "Discover has search, categories, and a Free or Premium filter. The editor covers names, date, and venue, with a live preview and photo frames you can drag and pinch.",
+      "Export is Square or 9:16 Story, as SD or HD 1080p video, plus still images. Each premium design is a one-time in-app purchase, with restore, and still no login. My Invites keeps drafts and exports.",
+      "The web app's React designs are the single source. A build script bundles them into the app and generates the catalog and store products.",
+      "Rendering is frame-exact on the device with a virtual render clock, so a slow phone does not drop frames. Frame capture uses Android PixelCopy and iOS WKWebView snapshots.",
+      "A custom native video encoder plugin uses MediaCodec and MediaMuxer on Android, and AVAssetWriter on iOS. Releases are scripted to Play and TestFlight.",
+    ],
+    links: [
+      { label: "Website", href: "https://invites.kamero.ai" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=ai.kamero.invites",
+      },
+    ],
+    shots: invitesShots,
+    note: "No public App Store listing yet.",
+  },
+  {
+    slug: "kamero-admin",
+    name: "Kamero Admin",
+    summary: "One Flutter codebase for desktop and Kamero Studio on Android and iOS.",
+    stack: ["Flutter", "Riverpod", "go_router", "Dio", "freezed", "Rust"],
+    context: "Kamero · Ahmedabad · September 2024 – Present",
+    bullets: [
+      "One Flutter codebase ships Windows and macOS, and the mobile app Kamero Studio: Photographers, for photographers, studios, and admins who create and manage events. The platform picks the desktop or mobile entry.",
+      "On mobile: events and albums, bulk photo upload from the phone or iOS Files, and a background upload queue with pause and resume, an Android foreground service, and iOS Live Activity and Dynamic Island progress.",
+      "Share events by QR code, app link, or web link. Studio profile and branding, watermarks and sell-photos settings, gallery analytics with CSV export, a studio website and enquiries, a custom domain, and white-label app features.",
+      "The upload pipeline keeps an asset-id queue, prepares files just in time, uses R2 multipart for files over 20 MB, and uploads in chunks.",
+      "State and navigation use Riverpod, go_router, Dio, and freezed. On desktop, a Rust image pipeline through flutter_rust_bridge handles watermarks and EXIF. The project has 42 test files.",
     ],
     links: [
       { label: "Website", href: "https://kamero.ai/desktop-app" },
+      {
+        label: "Google Play",
+        href: "https://play.google.com/store/apps/details?id=ai.kamero.admin",
+      },
+      {
+        label: "App Store",
+        href: "https://apps.apple.com/in/app/kamero-studio-photographers/id6822292582",
+      },
       {
         label: "Windows",
         href: "https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe",
@@ -215,15 +283,7 @@ export const projects: Project[] = [
         href: "https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg",
       },
     ],
-    shots: [],
-    cover: {
-      src: "/projects/kamero-admin/hero.webp",
-      width: 1400,
-      height: 780,
-      alt: "Kamero logo with the name Kamero Admin. Kamero has not published a screenshot of the desktop app.",
-    },
-    coverCaption:
-      "Kamero has not published a screenshot of the desktop app. This cover uses the official Kamero logo.",
+    shots: adminShots,
   },
   {
     slug: "lifesten",

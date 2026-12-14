@@ -2,7 +2,7 @@ import Link from "next/link";
 import { projects, site, stats } from "@/lib/content";
 import { Shot } from "@/components/shot";
 
-const collageSlugs = ["lifesten", "kamero", "bookforsport"] as const;
+const collageSlugs = ["kamero-admin", "kamero", "kamero-invites"] as const;
 
 export function Hero() {
   const collage = collageSlugs.map((slug) => {
