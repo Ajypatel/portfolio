@@ -731,22 +731,18 @@ em {
 .device {
   position: relative;
   flex: 0 1 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
   width: auto;
   height: 100%;
   max-width: 32%;
-  aspect-ratio: 9 / 19;
   min-width: 0;
-  border-radius: 1.15rem;
-  overflow: hidden;
-  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.32);
 }
 
 .stage-phones .device {
-  border: 3px solid #161616;
-  background: #111;
-  box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.16),
-    0 14px 28px rgba(0, 0, 0, 0.32);
+  border: 0;
+  background: none;
 }
 
 .device:nth-child(2) { z-index: 1; height: 100%; }
@@ -759,7 +755,6 @@ em {
    desktop bento (stage height comes from min-height), collapsing them. Size them
    from the stage's own height with container units instead; same result elsewhere. */
 @media (min-width: 1024px) {
-  .tile-book .stage { container-type: size; }
   .tile-book .device:nth-child(2) { height: 100cqh; }
   .tile-book .device:nth-child(1),
   .tile-book .device:nth-child(3) { height: 92cqh; }
@@ -768,10 +763,40 @@ em {
 .tile-invites .device,
 .tile-admin .device { max-width: 34%; height: 100%; }
 
+@media (min-width: 1024px) {
+  /* Size container so screenshots can be capped with container units. Firefox
+     resolves percentage heights to 0 when a height only comes from min-height. */
+  .stage-phones,
+  .stage-devices,
+  .stage-desk { container-type: size; }
+
+  .device-shot {
+    height: auto;
+    max-height: 100cqh;
+  }
+
+  .device-shot img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100cqh;
+  }
+
+  .device:nth-child(1) .device-shot img,
+  .device:nth-child(3) .device-shot img,
+  .device:nth-child(1) .device-shot,
+  .device:nth-child(3) .device-shot {
+    max-height: 92cqh;
+  }
+}
+
+/* The screenshot itself is the phone: natural aspect ratio, phone-like rounded
+   corners, no frame or letterboxing. (Kamero's images carry their own bezel and
+   have the white margin cut out with transparency.) */
 .device-shot {
-  position: absolute;
-  inset: 0;
   display: block;
+  max-width: 100%;
+  line-height: 0;
 }
 
 .window-shot {
@@ -781,21 +806,25 @@ em {
   display: block;
 }
 
-.device-shot img,
+.device-shot img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  border-radius: 10% / 4.7%;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+.tile-kamero .device-shot img,
+.case-kamero .device-shot img {
+  border-radius: 0;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.3));
+}
+
 .window-shot img {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center center;
-}
-
-.stage-phones .device-shot img {
-  object-fit: cover;
-  object-position: center top;
-}
-
-.window-shot img {
   position: absolute;
   inset: 0;
   object-fit: cover;
@@ -1314,10 +1343,16 @@ em {
   .tile-admin .stage { min-height: 0; }
 
   .stage .device {
-    width: 46%;
+    width: auto;
     max-width: 46%;
     height: auto;
-    aspect-ratio: 9 / 19;
+    align-items: center;
+  }
+
+  .stage .device-shot img {
+    width: 100%;
+    height: auto;
+    max-height: none;
   }
 
   .stage-phones .device:nth-child(n + 3),

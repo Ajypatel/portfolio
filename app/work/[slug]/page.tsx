@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className="case">
+      <article className={`case case-${project.slug}`}>
         <header className="case-hero" style={{ background: tone.bg, color: tone.fg }}>
           <div className="wrap case-head">
             <p className="section-index">
