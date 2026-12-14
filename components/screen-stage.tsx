@@ -27,7 +27,7 @@ export function ScreenStage({
           <Shot
             shot={decorative ? { ...windowShot, alt: "" } : windowShot}
             sizes="(min-width: 1024px) 420px, 70vw"
-            priority={priority}
+            eager
             className="window-shot"
           />
         </div>
