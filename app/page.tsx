@@ -1,10 +1,10 @@
 import { Directory } from "@/components/directory";
-import { Device } from "@/components/os/device";
+import { Shell } from "@/components/os/shell";
 
 export default function HomePage() {
   return (
     <main>
-      <Device />
+      <Shell />
       <Directory />
     </main>
   );
