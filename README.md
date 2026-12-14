@@ -25,8 +25,8 @@ npm run preview
 Preview this branch. Do not promote it to production, and do not change the `ajypatel.com` domain, until the redesign is accepted.
 
 1. Import the repository if it is not already a Vercel project.
-2. Framework preset: Next.js. Build command: `npm run build`. Output directory: `out`. `vercel.json` sets the same values, plus the `www` to apex redirect and a few response headers.
-3. Open a preview deployment from this branch. Vercel’s Git integration does that for the pull request. A manual preview, without touching production, is `npx vercel` (not `npx vercel --prod`).
+2. Framework preset: Next.js. Build command: `npm run build`. Leave the output directory on the framework default. `output: "export"` makes Vercel publish `out/` on its own. Do not set that directory to `dist` (the old Vite build) or to `out` (the Next builder then looks for its route manifest in the wrong folder). `vercel.json` sets the framework, the build command, the www to apex redirect, and a few response headers.
+3. Open a preview deployment from this branch. A manual preview, without touching production, is `npx vercel` (not `npx vercel --prod`).
 
 `next.config.ts` sets `output: "export"`, so the build does not need a Node server at runtime.
 
@@ -51,4 +51,4 @@ pip install pillow
 python3 scripts/build-showcases.py
 ```
 
-Needs Google Chrome or Chromium. The checked-in `public/og.png` for this redesign is separate from that script’s cover; regenerate it only if you want the old composite card back.
+Needs Google Chrome or Chromium. The checked-in `public/og.png` for this redesign is separate from that script's cover; regenerate it only if you want the old composite card back.
