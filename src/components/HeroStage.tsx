@@ -1,0 +1,215 @@
+import { useState } from "react";
+import { ArrowDownRight, ChevronLeft, ChevronRight, Download, Mail, Maximize2, MapPin, Sparkles } from "lucide-react";
+import { PROFILE, PROJECTS, type Project } from "../data/portfolio";
+
+interface HeroStageProps {
+  onInspectProject: (project: Project) => void;
+}
+
+const STAGE_PROJECTS = PROJECTS.filter((p) => p.category === "mobile" && p.screens.length > 0);
+
+export function HeroStage({ onInspectProject }: HeroStageProps) {
+  const [activeAppId, setActiveAppId] = useState<string>(STAGE_PROJECTS[0].id);
+  const [screenIndex, setScreenIndex] = useState<number>(0);
+
+  const activeProject = STAGE_PROJECTS.find((p) => p.id === activeAppId) ?? STAGE_PROJECTS[0];
+  const currentScreen = activeProject.screens[screenIndex] ?? activeProject.screens[0];
+  const isInitialLcpImage = activeProject.id === STAGE_PROJECTS[0].id && screenIndex === 0;
+
+  const selectApp = (id: string) => {
+    setActiveAppId(id);
+    setScreenIndex(0);
+  };
+
+  const stepScreen = (delta: number) => {
+    const total = activeProject.screens.length;
+    setScreenIndex((prev) => (prev + delta + total) % total);
+  };
+
+  return (
+    <section id="top" className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
+        <div>
+          <div className="mb-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs text-[var(--muted)] sm:rounded-full">
+            <span className="font-mono-code font-medium text-[var(--accent)]">
+              {PROFILE.shortRole}
+            </span>
+            <span className="hidden sm:inline" aria-hidden="true">·</span>
+            <span className="inline-flex items-center gap-1">
+              <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+              {PROFILE.location}
+            </span>
+          </div>
+
+          <h1 className="font-serif-display text-4xl font-medium tracking-tight text-[var(--ink)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
+            {PROFILE.headline}
+          </h1>
+
+          <p className="mt-5 max-w-xl text-base text-[var(--muted)] sm:text-lg leading-relaxed">
+            {PROFILE.subheadline}
+          </p>
+
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <a
+              href={PROFILE.resumePath}
+              download
+              className="inline-flex items-center gap-2 rounded-xl bg-[var(--ink)] px-4 py-2.5 text-sm font-medium text-[var(--bg)] transition-opacity hover:opacity-90 no-underline"
+            >
+              <Download className="h-4 w-4" aria-hidden="true" />
+              <span>Resume PDF</span>
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              className="inline-flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] no-underline"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email me</span>
+            </a>
+            <a
+              href="#work"
+              className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)] no-underline"
+            >
+              <span>All 9 projects</span>
+              <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </div>
+
+          <dl className="mt-9 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
+            <div>
+              <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                Focus
+              </dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
+                Remote roles first
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                Relocation
+              </dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
+                Anywhere in India
+              </dd>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                Availability
+              </dt>
+              <dd className="mt-1 text-sm font-medium text-[var(--emerald)]">
+                From January 2027
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        {/* Interactive Mobile Device Stage */}
+        <div className="relative mx-auto w-full max-w-md">
+          <div
+            className="pointer-events-none absolute -inset-4 rounded-[2.5rem] opacity-35 blur-2xl"
+            style={{
+              background: `radial-gradient(circle at 50% 45%, ${activeProject.accent}, transparent 68%)`,
+            }}
+            aria-hidden="true"
+          />
+
+          <div className="surface-card relative rounded-[2rem] p-4 sm:p-5">
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
+                  Interactive App Stage
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => onInspectProject(activeProject)}
+                className="inline-flex items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+              >
+                <Maximize2 className="h-3 w-3" aria-hidden="true" />
+                <span>Inspect</span>
+              </button>
+            </div>
+
+            {/* App Switcher Pills */}
+            <div className="mb-4 grid grid-cols-4 gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-1">
+              {STAGE_PROJECTS.map((project) => {
+                const selected = project.id === activeProject.id;
+                return (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => selectApp(project.id)}
+                    aria-pressed={selected}
+                    className={`truncate rounded-lg px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                      selected
+                        ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs"
+                        : "text-[var(--muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {project.name.split(" ")[0]}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Phone Bezel Stage */}
+            <div className="flex items-center justify-center gap-2 sm:gap-3">
+              <button
+                type="button"
+                onClick={() => stepScreen(-1)}
+                aria-label={`Previous ${activeProject.name} screenshot`}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <div
+                className="relative w-[220px] sm:w-[244px] rounded-[2.2rem] border-[5px] border-zinc-800 bg-zinc-950 p-1.5"
+                style={{ boxShadow: "var(--shadow-phone)" }}
+              >
+                {/* Dynamic Island Notch */}
+                <div
+                  className="pointer-events-none absolute top-3 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black/90"
+                  aria-hidden="true"
+                />
+                <div className="relative aspect-[9/19.2] w-full overflow-hidden rounded-[1.7rem] bg-zinc-900">
+                  <img
+                    src={currentScreen.src}
+                    alt={currentScreen.alt}
+                    width={currentScreen.width}
+                    height={currentScreen.height}
+                    fetchPriority={isInitialLcpImage ? "high" : undefined}
+                    decoding={isInitialLcpImage ? "sync" : "async"}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => stepScreen(1)}
+                aria-label={`Next ${activeProject.name} screenshot`}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface-raised)] text-[var(--ink)] transition-colors hover:border-[var(--line-strong)] cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+
+            {/* Stage Footer Caption */}
+            <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold text-[var(--ink)]">{activeProject.name}</p>
+                <p className="truncate text-xs text-[var(--muted)]">
+                  {activeProject.badge ?? activeProject.subtitle}
+                </p>
+              </div>
+              <span className="font-mono-code shrink-0 rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--muted)]">
+                {String(screenIndex + 1).padStart(2, "0")} / {String(activeProject.screens.length).padStart(2, "0")}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
