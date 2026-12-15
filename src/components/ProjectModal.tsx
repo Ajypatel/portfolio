@@ -107,17 +107,20 @@ export function ProjectModal({ project, initialScreenIndex, onClose }: ProjectMo
                   </div>
                 </div>
 
-                <div className="w-[220px] rounded-[2rem] border-4 border-zinc-800 bg-zinc-950 p-1.5 shadow-xl">
-                  <img
-                    src={activeScreen.src}
-                    width={activeScreen.width}
-                    height={activeScreen.height}
-                    alt={activeScreen.alt}
-                    fetchPriority="low"
-                    loading="lazy"
-                    decoding="async"
-                    className="aspect-[9/19.2] w-full rounded-[1.5rem] object-cover"
-                  />
+                <div className="w-[228px] rounded-[2.2rem] border-4 border-zinc-800 bg-zinc-950 px-1.5 pt-3.5 pb-2 shadow-xl">
+                  <div className="mx-auto mb-2 h-1 w-12 rounded-full bg-zinc-700/80" aria-hidden="true" />
+                  <div className="flex h-[396px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-zinc-950">
+                    <img
+                      src={activeScreen.src}
+                      width={activeScreen.width}
+                      height={activeScreen.height}
+                      alt={activeScreen.alt}
+                      fetchPriority="low"
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-full max-w-full rounded-[1.15rem] object-contain"
+                    />
+                  </div>
                 </div>
 
                 <div className="mt-4 flex max-w-full gap-2 overflow-x-auto pb-1">

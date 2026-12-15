@@ -11,7 +11,7 @@ export interface ProjectScreen {
   width: number;
   height: number;
   alt: string;
-  group?: "consumer" | "partner";
+  group?: "consumer" | "partner" | "app" | "store";
 }
 
 export interface Project {
@@ -19,7 +19,7 @@ export interface Project {
   index: string;
   name: string;
   subtitle: string;
-  category: ProjectCategory;
+  categories: ProjectCategory[];
   accent: string;
   badge?: string;
   released: boolean;
@@ -61,24 +61,24 @@ export interface SkillGroup {
 export const PROFILE = {
   name: "Ajay Piparva",
   alternateName: "Ajay Patel",
-  role: "Senior Flutter & Cross-Platform Engineer",
+  role: "Flutter & Cross-Platform Developer",
   shortRole: "Flutter · Android · iOS · Desktop",
   location: "Rajkot, Gujarat, India",
   email: "apiparva@gmail.com",
   phone: "+91 6352890145",
   phoneDisplay: "+91 63528 90145",
-  linkedin: "https://www.linkedin.com/in/ajay-piparva",
+  linkedin: "https://www.linkedin.com/in/ajay-piparva-838532200",
   github: "https://github.com/Ajypatel",
   website: "https://ajypatel.com",
   resumePath: "/ajay-piparva-resume.pdf",
-  availability: "Remote roles first · Open to India relocation",
+  availability: "Remote roles first · Open to product-company roles & India relocation",
   availableFrom: "Available January 2027",
   headline: "Shipping cross-platform software that lives in 900K+ pockets.",
   subheadline:
-    "Self-taught on live products over 4+ years — from 70+ white-label Flutter apps and Rust FFI desktop engines at Kamero to full-stack Supabase mobile platforms.",
+    "Self-taught on live products over 4+ years — from 70+ white-label Flutter apps, on-device video rendering, and Rust FFI desktop/mobile suites at Kamero to full-stack Supabase platforms.",
   aboutParagraphs: [
-    "Self-taught, and the learning happened on software that shipped. Android started with a Tops Technologies Kotlin specialization in May 2022. Flutter, Supabase, desktop engineering, and Rust FFI came after that — on real products already in people's hands.",
-    "At Kamero AI Solutions, I built and scaled white-label Flutter apps for 70+ photographer brands reaching 900K+ installs across Google Play and the App Store, alongside the Kamero Admin desktop suite for Windows and macOS powered by Rust FFI, a SQLite concurrent upload queue, and EdDSA-signed OTA updates.",
+    "Self-taught, and the learning happened on software that shipped. Android started with a Tops Technologies Kotlin specialization in May 2022. Flutter, Supabase, desktop engineering, on-device video rendering, and Rust FFI came after that — on real products already in people's hands.",
+    "At Kamero, I scaled white-label Flutter apps for 70+ photographer brands (900K+ installs across Google Play and the App Store), built Kamero Admin across Windows, macOS, and Kamero Studio: Photographers (Android & iOS) from one Flutter codebase, and shipped Kamero Invites with frame-exact on-device video encoding.",
     "Before Kamero, at Clevero Technology and 1lint, I took Lifesten Health and BookForSport from database schema to both app stores, built live WebSocket tracking for Colleague, and contributed across Flutter, Kotlin, Java, and Swift on Moti (100K+ downloads).",
   ],
   languages: ["English", "Gujarati", "Hindi"],
@@ -94,10 +94,10 @@ export const PROOF_PILLARS = [
   },
   {
     id: "desktop",
-    metric: "Rust FFI",
-    label: "Desktop Engine",
-    detail: "Windows & macOS Flutter desktop suite with native Rust image processing, SQLite queue & EdDSA OTA.",
-    accent: "#2563eb",
+    metric: "4 Surfaces",
+    label: "One Codebase",
+    detail: "Kamero Admin & Kamero Studio ship Windows, macOS, Android & iOS with Rust FFI & Live Activity.",
+    accent: "#6366f1",
   },
   {
     id: "ai",
@@ -110,7 +110,7 @@ export const PROOF_PILLARS = [
     id: "fullstack",
     metric: "DB → Store",
     label: "End-to-End Ownership",
-    detail: "Solo builds spanning Supabase schemas, RBAC web admin panels, CI/CD pipelines & store releases.",
+    detail: "Solo Supabase + Flutter builds, custom MediaCodec/AVAssetWriter encoders, CI/CD & store releases.",
     accent: "#16a34a",
   },
 ] as const;
@@ -119,18 +119,18 @@ export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "kamero",
     index: "01",
-    role: "Senior Front Developer – Flutter",
-    company: "Kamero AI Solutions",
+    role: "Application / Flutter Developer",
+    company: "Kamero",
     location: "Ahmedabad",
-    period: "September 2024 – January 2027",
+    period: "September 2024 – Present",
     current: true,
     bullets: [
-      "Maintain and scale white-label Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.",
-      "Built the Kamero Admin desktop app for Windows and macOS featuring Rust FFI native image processing, a SQLite concurrent upload queue, and EdDSA-verified OTA updates.",
-      "Collaborated with the AI/ML team to integrate facial recognition APIs achieving 99.4% matching accuracy for event photo discovery.",
-      "Implemented end-to-end CI/CD automation pipelines so multi-app store releases never depend on manual builds.",
+      "Maintained and scaled white-label Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.",
+      "Built Kamero Admin across Windows, macOS, and Kamero Studio: Photographers (Android & iOS) from one Flutter codebase — featuring Rust FFI image processing, SQLite/R2 chunked uploads, iOS Live Activity, and EdDSA OTA updates.",
+      "Shipped Kamero Invites for Android, iOS, and iPad with on-device frame-exact video rendering (PixelCopy / WKWebView + native MediaCodec & AVAssetWriter encoders).",
+      "Collaborated with AI/ML teams to integrate facial recognition APIs (99.4% match accuracy) and implemented CI/CD for multi-app store releases.",
     ],
-    tags: ["Flutter", "Dart", "Rust FFI", "SQLite", "EdDSA OTA", "CI/CD", "White-label"],
+    tags: ["Flutter", "Dart", "Rust FFI", "SQLite", "EdDSA OTA", "CI/CD", "White-label", "GetX", "Riverpod"],
   },
   {
     id: "clevero",
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
     index: "01",
     name: "Kamero",
     subtitle: "AI Event Photo Sharing · White-Label Platform",
-    category: "mobile",
+    categories: ["mobile"],
     accent: "#7c3aed",
     badge: "100K+ Downloads · 4.6★",
     released: true,
@@ -216,32 +216,95 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    id: "kamero-admin",
+    id: "kamero-invites",
     index: "02",
-    name: "Kamero Admin",
-    subtitle: "Windows & macOS Desktop Suite · Rust FFI · EdDSA",
-    category: "desktop",
-    accent: "#6366f1",
-    badge: "Windows & macOS Native",
+    name: "Kamero Invites",
+    subtitle: "Animated E-Invite Maker · Android, iOS & iPad · On-Device Video",
+    categories: ["mobile"],
+    accent: "#a855f7",
+    badge: "25 Animated Designs · 1080p Export",
     released: true,
     summary:
-      "Cross-platform Flutter desktop suite for photographers to ingest, watermark, and concurrently upload massive event folders with crash-safe SQLite persistence and cryptographically signed updates.",
+      "Flutter (GetX) e-invite maker for Android, iOS, and adaptive iPad layouts that renders 25 animated invitation designs (shared with invites.kamero.ai) into Square or 9:16 Story SD/HD 1080p videos entirely on the device — no server and no login.",
     bullets: [
-      "One-shot folder upload where every nested subfolder automatically maps to an event album and continues uploading in the background.",
-      "Local SQLite concurrent upload queue allows pause, resume, and automatic recovery even after closing the desktop app.",
-      "Native Rust FFI modules accelerate image processing and dynamic watermarking; OTA update checks are verified with EdDSA signatures.",
+      "Frame-exact on-device rendering driven by a virtual render clock so slower phones never drop frames — capturing frames via Android PixelCopy and iOS WKWebView snapshots.",
+      "Custom native video encoder plugin using MediaCodec & MediaMuxer on Android and AVAssetWriter on iOS, plus drag-and-pinch photo frames and live text previews.",
+      "Web app React designs serve as a single source bundled into the mobile app via build script; includes one-time IAP with restore, My Invites drafts, and scripted Play/TestFlight releases.",
     ],
     architecture: {
       challenge:
-        "Photographers upload tens of thousands of high-res event photos on unstable venue Wi-Fi while needing fast watermarking and reliable auto-updates.",
+        "Rendering complex web/React animated invitations smoothly into 1080p MP4 videos offline on mobile devices without dropped frames or backend rendering costs.",
       solution:
-        "Embedded Rust FFI for native multi-threaded image resizing/watermarking, backed by an ACID SQLite job queue, Riverpod state, and EdDSA-signed OTA releases.",
+        "Built a deterministic virtual render clock driving bundled React templates, capturing exact frames with PixelCopy (Android) and WKWebView snapshots (iOS) into native MediaCodec/AVAssetWriter video encoders.",
       outcome:
-        "Production desktop releases for Windows (.exe) and macOS (.dmg) supporting bulk folder ingestion, QR sharing, and Kam-Sync.",
+        "Shipped live on Google Play and iOS/iPadOS with 25 interactive designs, offline Square/9:16 video & still exports, and zero server compute cost.",
     },
-    tags: ["Flutter", "Windows", "macOS", "Rust", "Rust FFI", "SQLite", "Riverpod", "EdDSA OTA"],
+    tags: ["Flutter", "Dart", "GetX", "Android", "iOS", "Kotlin", "Swift", "CI/CD"],
     links: [
-      { label: "Desktop Page", url: "https://kamero.ai/desktop-app", kind: "website" },
+      { label: "Website", url: "https://invites.kamero.ai", kind: "website" },
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=ai.kamero.invites",
+        kind: "play",
+      },
+    ],
+    qrTarget: {
+      label: "Scan for Google Play",
+      url: "https://play.google.com/store/apps/details?id=ai.kamero.invites",
+    },
+    screens: [
+      { src: "/projects/kamero-invites/raw/01.webp", width: 780, height: 1691, alt: "Kamero Invites Discover screen with search, categories, and Free or Premium filter", group: "app" },
+      { src: "/projects/kamero-invites/raw/02.webp", width: 780, height: 1691, alt: "Kamero Invites Discover screen filtered to Premium wedding designs", group: "app" },
+      { src: "/projects/kamero-invites/raw/03.webp", width: 780, height: 1691, alt: "Kamero Invites live preview while editing names, date, and venue", group: "app" },
+      { src: "/projects/kamero-invites/raw/04.webp", width: 780, height: 1691, alt: "Kamero Invites editor for invitation text and photo frame", group: "app" },
+      { src: "/projects/kamero-invites/raw/05.webp", width: 780, height: 1691, alt: "Kamero Invites editor with text fields expanded", group: "app" },
+      { src: "/projects/kamero-invites/raw/06.webp", width: 780, height: 1691, alt: "Kamero Invites export choices: video or still, square or 9:16 Story", group: "app" },
+      { src: "/projects/kamero-invites/raw/07.webp", width: 780, height: 1691, alt: "Kamero Invites exported still image preview", group: "app" },
+      { src: "/projects/kamero-invites/raw/08.webp", width: 780, height: 1691, alt: "Kamero Invites My Invites saved drafts screen", group: "app" },
+      { src: "/projects/kamero-invites/gallery/01.webp", width: 780, height: 1387, alt: "Kamero Invites store screenshot: Discover 25 animated designs", group: "store" },
+      { src: "/projects/kamero-invites/gallery/02.webp", width: 780, height: 1387, alt: "Kamero Invites store screenshot: Wedding designs filtered to Premium", group: "store" },
+      { src: "/projects/kamero-invites/gallery/03.webp", width: 780, height: 1387, alt: "Kamero Invites store screenshot: Live preview while editing", group: "store" },
+      { src: "/projects/kamero-invites/gallery/04.webp", width: 780, height: 1387, alt: "Kamero Invites store screenshot: Export as video or still", group: "store" },
+      { src: "/projects/kamero-invites/gallery/05.webp", width: 780, height: 1387, alt: "Kamero Invites store screenshot: My Invites saved drafts", group: "store" },
+    ],
+  },
+  {
+    id: "kamero-admin",
+    index: "03",
+    name: "Kamero Admin & Kamero Studio",
+    subtitle: "One Flutter Codebase · Desktop (Windows/macOS) + Mobile (Android/iOS)",
+    categories: ["desktop", "mobile"],
+    accent: "#6366f1",
+    badge: "Desktop + Mobile Apps",
+    released: true,
+    summary:
+      "One Flutter codebase ships Windows and macOS desktop installers plus the mobile app Kamero Studio: Photographers on Google Play and the App Store — handling bulk uploads, background queues, live progress, branding, and Rust-accelerated image pipelines.",
+    bullets: [
+      "Desktop & Mobile from one codebase: SQLite asset-id queue with pause/resume, R2 multipart chunked uploads (>20 MB), Android foreground service, and iOS Live Activity + Dynamic Island upload progress.",
+      "Manage events and albums, bulk upload from folders or iOS Files, share via QR/app/web links, configure studio branding, watermarks, sell-photos pricing, gallery analytics CSV export, and custom domains.",
+      "Desktop builds run a Rust image pipeline via flutter_rust_bridge (watermarks & EXIF) plus EdDSA-signed OTA updates, backed by Riverpod, go_router, Dio, freezed, and 42 test files.",
+    ],
+    architecture: {
+      challenge:
+        "Photographers upload massive event galleries from both studio desktops and phones at venues on flaky Wi-Fi while needing instant background resilience and consistent branding tools.",
+      solution:
+        "Unified one Flutter codebase (Riverpod, go_router, Dio, freezed) targeting desktop and mobile — pairing SQLite/R2 multipart chunked queues, Android foreground services, iOS Live Activity, Rust FFI via flutter_rust_bridge, and EdDSA OTA.",
+      outcome:
+        "Live across Windows (.exe), macOS (.dmg), Google Play, and App Store (Kamero Studio: Photographers) with 42 test files.",
+    },
+    tags: ["Flutter", "Windows", "macOS", "Android", "iOS", "Rust", "Rust FFI", "SQLite", "Riverpod", "EdDSA OTA"],
+    links: [
+      { label: "Website", url: "https://kamero.ai/desktop-app", kind: "website" },
+      {
+        label: "Google Play",
+        url: "https://play.google.com/store/apps/details?id=ai.kamero.admin",
+        kind: "play",
+      },
+      {
+        label: "App Store",
+        url: "https://apps.apple.com/in/app/kamero-studio-photographers/id6822292582",
+        kind: "appstore",
+      },
       {
         label: "Windows (.exe)",
         url: "https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe",
@@ -254,18 +317,26 @@ export const PROJECTS: Project[] = [
       },
     ],
     qrTarget: {
-      label: "Scan Desktop Page",
-      url: "https://kamero.ai/desktop-app",
+      label: "Scan Kamero Studio (Play)",
+      url: "https://play.google.com/store/apps/details?id=ai.kamero.admin",
     },
     coverImage: "/projects/kamero-admin/source/kamero-logo.webp",
-    screens: [],
+    screens: [
+      { src: "/projects/kamero-admin/gallery/01.webp", width: 780, height: 1696, alt: "Kamero Studio: manage all your events in one place" },
+      { src: "/projects/kamero-admin/gallery/02.webp", width: 780, height: 1696, alt: "Kamero Studio: albums inside an event" },
+      { src: "/projects/kamero-admin/gallery/03.webp", width: 780, height: 1696, alt: "Kamero Studio: browse and upload event photos in bulk" },
+      { src: "/projects/kamero-admin/gallery/04.webp", width: 780, height: 1696, alt: "Kamero Studio: share an event by QR code, app link, or web link" },
+      { src: "/projects/kamero-admin/gallery/05.webp", width: 780, height: 1696, alt: "Kamero Studio: studio profile and branding" },
+      { src: "/projects/kamero-admin/gallery/06.webp", width: 780, height: 1696, alt: "Kamero Studio: event details, category, and status" },
+      { src: "/projects/kamero-admin/gallery/07.webp", width: 780, height: 1696, alt: "Kamero Studio: studio menu and background upload queue" },
+    ],
   },
   {
     id: "lifesten",
-    index: "03",
+    index: "04",
     name: "Lifesten Health",
     subtitle: "Health & Social Wellness · Flutter + Supabase",
-    category: "mobile",
+    categories: ["mobile"],
     accent: "#10b981",
     badge: "Mobile + Web Admin",
     released: true,
@@ -313,10 +384,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "bookforsport",
-    index: "04",
+    index: "05",
     name: "BookForSport",
     subtitle: "Dual-App Sports Venue Platform · Consumer + Partner",
-    category: "mobile",
+    categories: ["mobile"],
     accent: "#16a34a",
     badge: "4 Store Listings",
     released: true,
@@ -379,10 +450,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "moti",
-    index: "05",
+    index: "06",
     name: "Moti (formerly Paisha)",
     subtitle: "Super-App · Rides, Food, Groceries & Delivery",
-    category: "mobile",
+    categories: ["mobile"],
     accent: "#ea580c",
     badge: "100K+ Downloads",
     released: true,
@@ -430,10 +501,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "lookoff",
-    index: "06",
+    index: "07",
     name: "LookOff",
     subtitle: "Native macOS Menu-Bar Break Reminder · Swift 6",
-    category: "desktop",
+    categories: ["desktop"],
     accent: "#0ea5e9",
     badge: "Open Source · Swift 6",
     released: true,
@@ -463,10 +534,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "sevenstarfx",
-    index: "07",
+    index: "08",
     name: "SevenStarFx",
     subtitle: "Currency & Copy-Trading · Clevero Technology",
-    category: "rd",
+    categories: ["rd"],
     accent: "#eab308",
     badge: "Private Release",
     released: false,
@@ -490,10 +561,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "colleague",
-    index: "08",
+    index: "09",
     name: "Colleague",
     subtitle: "SaaS Ride-Hailing · WebSockets & AR Navigation",
-    category: "rd",
+    categories: ["rd"],
     accent: "#ec4899",
     badge: "Private Release",
     released: false,
@@ -517,10 +588,10 @@ export const PROJECTS: Project[] = [
   },
   {
     id: "shyama",
-    index: "09",
+    index: "10",
     name: "Shyama",
     subtitle: "Native Android E-Commerce · Kotlin & Jetpack Compose",
-    category: "rd",
+    categories: ["rd"],
     accent: "#8b5cf6",
     badge: "Private Release",
     released: false,

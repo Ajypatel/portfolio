@@ -26,35 +26,35 @@ type FilterTab = "all" | ProjectCategory;
 
 const FILTER_TABS: { id: FilterTab; label: string; count: number }[] = [
   { id: "all", label: "All Work", count: PROJECTS.length },
-  { id: "mobile", label: "Mobile Stores", count: PROJECTS.filter((p) => p.category === "mobile").length },
-  { id: "desktop", label: "Desktop & macOS", count: PROJECTS.filter((p) => p.category === "desktop").length },
-  { id: "rd", label: "Private R&D", count: PROJECTS.filter((p) => p.category === "rd").length },
+  { id: "mobile", label: "Mobile Apps", count: PROJECTS.filter((p) => p.categories.includes("mobile")).length },
+  { id: "desktop", label: "Desktop & macOS", count: PROJECTS.filter((p) => p.categories.includes("desktop")).length },
+  { id: "rd", label: "Private R&D", count: PROJECTS.filter((p) => p.categories.includes("rd")).length },
 ];
 
 const PIPELINE_STEPS = [
   {
     id: "folder",
     icon: FolderUp,
-    title: "Folder Ingest",
-    detail: "Select one root folder; every nested subfolder automatically becomes an event album.",
+    title: "Folder & Files Ingest",
+    detail: "Select a desktop folder (subfolders become albums) or pick bulk photos from phone & iOS Files.",
   },
   {
     id: "sqlite",
     icon: Database,
-    title: "SQLite Queue",
-    detail: "ACID local upload queue supports pause, resume, concurrency, and crash recovery.",
+    title: "SQLite / R2 Chunked Queue",
+    detail: "Asset-id upload queue with pause/resume, Android foreground service, iOS Live Activity & R2 multipart (>20 MB).",
   },
   {
     id: "rust",
     icon: Cpu,
-    title: "Rust FFI Core",
-    detail: "Native multi-threaded image resizing and dynamic watermarking via Rust FFI.",
+    title: "Rust FFI Pipeline",
+    detail: "Desktop image processing via flutter_rust_bridge for fast watermarks & EXIF handling.",
   },
   {
     id: "eddsa",
     icon: ShieldCheck,
-    title: "EdDSA OTA",
-    detail: "Cryptographically signed desktop auto-updates with QR sharing & Kam-Sync.",
+    title: "EdDSA OTA & Sharing",
+    detail: "Signed desktop OTA updates, QR/app/web sharing, gallery CSV analytics & 42 test files.",
   },
 ];
 
@@ -67,10 +67,13 @@ function MobileProjectCard({
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
   const [bfsGroup, setBfsGroup] = useState<"consumer" | "partner">("consumer");
+  const [invitesGroup, setInvitesGroup] = useState<"app" | "store">("app");
 
   const visibleScreens =
     project.id === "bookforsport"
       ? project.screens.filter((s) => s.group === bfsGroup)
+      : project.id === "kamero-invites"
+      ? project.screens.filter((s) => s.group === invitesGroup)
       : project.screens;
 
   const scrollTrack = (direction: number) => {
@@ -135,6 +138,35 @@ function MobileProjectCard({
             </div>
           )}
 
+          {project.id === "kamero-invites" && (
+            <div className="inline-flex rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-1 text-xs">
+              <button
+                type="button"
+                onClick={() => setInvitesGroup("app")}
+                aria-pressed={invitesGroup === "app"}
+                className={`rounded-lg px-2.5 py-1 font-medium cursor-pointer ${
+                  invitesGroup === "app"
+                    ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs"
+                    : "text-[var(--muted)]"
+                }`}
+              >
+                App UI (8)
+              </button>
+              <button
+                type="button"
+                onClick={() => setInvitesGroup("store")}
+                aria-pressed={invitesGroup === "store"}
+                className={`rounded-lg px-2.5 py-1 font-medium cursor-pointer ${
+                  invitesGroup === "store"
+                    ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs"
+                    : "text-[var(--muted)]"
+                }`}
+              >
+                Store (5)
+              </button>
+            </div>
+          )}
+
           <button
             type="button"
             onClick={() => onInspect(project, 0)}
@@ -150,7 +182,7 @@ function MobileProjectCard({
       <div className="relative mt-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-3 sm:p-4">
         <div className="mb-2.5 flex items-center justify-between">
           <span className="font-mono-code text-[11px] text-[var(--muted)]">
-            {visibleScreens.length} official store screenshots · click any screen to inspect
+            {visibleScreens.length} screenshots · click any screen to inspect
           </span>
           <div className="flex items-center gap-1">
             <button
@@ -194,7 +226,7 @@ function MobileProjectCard({
                   alt={screen.alt}
                   loading="lazy"
                   decoding="async"
-                  className="h-56 w-auto rounded-xl object-cover sm:h-64"
+                  className="h-56 w-auto rounded-xl object-contain sm:h-64"
                 />
               </button>
             );
@@ -249,17 +281,24 @@ function KameroAdminCard({
   onInspect,
 }: {
   project: Project;
-  onInspect: (project: Project) => void;
+  onInspect: (project: Project, screenIdx?: number) => void;
 }) {
   const [activeStage, setActiveStage] = useState(0);
+  const trackRef = useRef<HTMLDivElement>(null);
   const current = PIPELINE_STEPS[activeStage];
+
+  const scrollTrack = (direction: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * 240, behavior: "smooth" });
+  };
 
   return (
     <article className="surface-card card-hover rounded-3xl p-5 sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex items-center gap-3.5">
           {project.coverImage && (
-            <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[var(--line)] bg-white p-2">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--line)] bg-white p-2">
               <img
                 src={project.coverImage}
                 alt="Kamero logo"
@@ -286,18 +325,73 @@ function KameroAdminCard({
 
         <button
           type="button"
-          onClick={() => onInspect(project)}
+          onClick={() => onInspect(project, 0)}
           className="inline-flex items-center gap-1.5 rounded-xl border border-[var(--line-strong)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] cursor-pointer"
         >
           <Monitor className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-          <span>Architecture</span>
+          <span>Case Study &amp; Screens</span>
         </button>
       </div>
 
-      {/* Interactive Desktop Pipeline */}
-      <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4">
+      {/* Kamero Studio Mobile App Screenshot Reel */}
+      {project.screens.length > 0 && (
+        <div className="relative mt-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-3 sm:p-4">
+          <div className="mb-2.5 flex items-center justify-between gap-2">
+            <span className="font-mono-code text-[11px] text-[var(--muted)]">
+              Kamero Studio: Photographers (Android &amp; iOS) · {project.screens.length} store screenshots
+            </span>
+            <div className="flex items-center gap-1">
+              <button
+                type="button"
+                onClick={() => scrollTrack(-1)}
+                aria-label="Scroll Kamero Studio screenshots left"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--line-strong)] cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrack(1)}
+                aria-label="Scroll Kamero Studio screenshots right"
+                className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--line)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--line-strong)] cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <div
+            ref={trackRef}
+            tabIndex={0}
+            aria-label="Kamero Studio mobile screenshot gallery"
+            className="reel-strip flex gap-3 overflow-x-auto pb-2 scroll-smooth"
+          >
+            {project.screens.map((screen, idx) => (
+              <button
+                key={screen.src}
+                type="button"
+                onClick={() => onInspect(project, idx)}
+                className="group relative shrink-0 overflow-hidden rounded-2xl border-2 border-zinc-800/80 bg-zinc-950 p-1 transition-transform hover:-translate-y-0.5 cursor-pointer"
+              >
+                <img
+                  src={screen.src}
+                  width={screen.width}
+                  height={screen.height}
+                  alt={screen.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-56 w-auto rounded-xl object-contain sm:h-64"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Interactive Desktop + Mobile Architecture Pipeline */}
+      <div className="mt-4 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4">
         <p className="font-mono-code mb-3 text-[11px] uppercase tracking-wider text-[var(--muted)]">
-          Interactive Desktop Pipeline (click a stage)
+          Shared Desktop &amp; Mobile Architecture Pipeline (click a stage)
         </p>
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {PIPELINE_STEPS.map((step, idx) => {
@@ -329,30 +423,41 @@ function KameroAdminCard({
         </p>
       </div>
 
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex flex-wrap gap-1.5">
-          {project.tags.map((tag) => (
-            <span
-              key={tag}
-              className="font-mono-code rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--muted)]"
-            >
-              {tag}
-            </span>
+      <div className="mt-5 grid gap-5 lg:grid-cols-[1.35fr_1fr]">
+        <ul className="space-y-2 text-sm text-[var(--muted)]">
+          {project.bullets.map((b) => (
+            <li key={b} className="flex gap-2.5 leading-relaxed">
+              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-500" aria-hidden="true" />
+              <span>{b}</span>
+            </li>
           ))}
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {project.links.map((link) => (
-            <a
-              key={link.url}
-              href={link.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] no-underline"
-            >
-              <span>{link.label}</span>
-              <ArrowUpRight className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
-            </a>
-          ))}
+        </ul>
+
+        <div className="flex flex-col justify-between gap-4">
+          <div className="flex flex-wrap gap-1.5">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="font-mono-code rounded-md border border-[var(--line)] bg-[var(--bg-subtle)] px-2 py-0.5 text-[11px] text-[var(--muted)]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {project.links.map((link) => (
+              <a
+                key={link.url}
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] px-3 py-1.5 text-xs font-medium text-[var(--ink)] hover:border-[var(--accent)] no-underline"
+              >
+                <span>{link.label}</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[var(--muted)]" aria-hidden="true" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </article>
@@ -388,7 +493,6 @@ function LookOffCard({
           </span>
         </div>
 
-        {/* Interactive macOS menu-bar widget simulation */}
         <div className="mt-5 rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2.5 shadow-xs">
             <div className="flex items-center gap-2.5">
@@ -474,7 +578,6 @@ function RdProjectCard({
           </span>
         </div>
 
-        {/* Custom domain vector motif */}
         <div className="mt-4 flex h-24 items-center justify-center overflow-hidden rounded-2xl border border-[var(--line)] bg-[var(--bg-subtle)] px-4">
           {project.id === "sevenstarfx" && (
             <svg viewBox="0 0 240 64" className="h-14 w-full" aria-hidden="true">
@@ -551,14 +654,20 @@ export function WorkFoundry({
   const [tab, setTab] = useState<FilterTab>("all");
 
   const filtered = PROJECTS.filter((project) => {
-    const matchesTab = tab === "all" || project.category === tab;
+    const matchesTab = tab === "all" || project.categories.includes(tab);
     const matchesSkill = !activeSkill || project.tags.includes(activeSkill);
     return matchesTab && matchesSkill;
   });
 
-  const mobileProjects = filtered.filter((p) => p.category === "mobile");
-  const desktopProjects = filtered.filter((p) => p.category === "desktop");
-  const rdProjects = filtered.filter((p) => p.category === "rd");
+  // Render Kamero Admin (which spans desktop + mobile) in Desktop & Cross-Platform when showing All,
+  // and render it when Mobile tab is active too without duplicating cards.
+  const pureMobileProjects = filtered.filter(
+    (p) => p.categories.includes("mobile") && p.id !== "kamero-admin"
+  );
+  const crossPlatformAndDesktop = filtered.filter(
+    (p) => p.categories.includes("desktop") || (tab === "mobile" && p.id === "kamero-admin")
+  );
+  const rdProjects = filtered.filter((p) => p.categories.includes("rd"));
 
   return (
     <section id="work" aria-labelledby="work-title" className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
@@ -632,13 +741,13 @@ export function WorkFoundry({
         </div>
       ) : (
         <div className="mt-8 space-y-6">
-          {mobileProjects.length > 0 && (
+          {pureMobileProjects.length > 0 && (
             <div className="space-y-6">
               <div className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
                 <Smartphone className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
                 <span className="font-mono-code uppercase tracking-wider">Shipped Mobile Applications</span>
               </div>
-              {mobileProjects.map((project) => (
+              {pureMobileProjects.map((project) => (
                 <MobileProjectCard
                   key={project.id}
                   project={project}
@@ -648,29 +757,29 @@ export function WorkFoundry({
             </div>
           )}
 
-          {desktopProjects.length > 0 && (
-            <div className="space-y-4 pt-2">
+          {crossPlatformAndDesktop.length > 0 && (
+            <div className="space-y-6 pt-2">
               <div className="flex items-center gap-2 text-xs font-medium text-[var(--muted)]">
                 <Monitor className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
-                <span className="font-mono-code uppercase tracking-wider">Desktop &amp; Native macOS</span>
+                <span className="font-mono-code uppercase tracking-wider">
+                  Cross-Platform Desktop, Studio Mobile &amp; macOS
+                </span>
               </div>
-              <div className="grid gap-6 lg:grid-cols-[1.35fr_1fr]">
-                {desktopProjects.map((project) =>
-                  project.id === "kamero-admin" ? (
-                    <KameroAdminCard
-                      key={project.id}
-                      project={project}
-                      onInspect={(p) => onInspectProject(p, 0)}
-                    />
-                  ) : (
-                    <LookOffCard
-                      key={project.id}
-                      project={project}
-                      onInspect={(p) => onInspectProject(p, 0)}
-                    />
-                  )
-                )}
-              </div>
+              {crossPlatformAndDesktop.map((project) =>
+                project.id === "kamero-admin" ? (
+                  <KameroAdminCard
+                    key={project.id}
+                    project={project}
+                    onInspect={onInspectProject}
+                  />
+                ) : (
+                  <LookOffCard
+                    key={project.id}
+                    project={project}
+                    onInspect={(p) => onInspectProject(p, 0)}
+                  />
+                )
+              )}
             </div>
           )}
 

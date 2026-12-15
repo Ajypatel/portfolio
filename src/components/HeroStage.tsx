@@ -6,7 +6,16 @@ interface HeroStageProps {
   onInspectProject: (project: Project) => void;
 }
 
-const STAGE_PROJECTS = PROJECTS.filter((p) => p.category === "mobile" && p.screens.length > 0);
+const STAGE_PROJECTS = PROJECTS.filter((p) => p.categories.includes("mobile") && p.screens.length > 0);
+
+const SHORT_STAGE_LABELS: Record<string, string> = {
+  kamero: "Kamero",
+  "kamero-invites": "Invites",
+  "kamero-admin": "Studio",
+  lifesten: "Lifesten",
+  bookforsport: "Sports",
+  moti: "Moti",
+};
 
 export function HeroStage({ onInspectProject }: HeroStageProps) {
   const [activeAppId, setActiveAppId] = useState<string>(STAGE_PROJECTS[0].id);
@@ -28,7 +37,7 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
 
   return (
     <section id="top" className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.9fr] lg:gap-12">
+      <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.95fr] lg:gap-12">
         <div>
           <div className="mb-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs text-[var(--muted)] sm:rounded-full">
             <span className="font-mono-code font-medium text-[var(--accent)]">
@@ -69,7 +78,7 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
               href="#work"
               className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)] no-underline"
             >
-              <span>All 9 projects</span>
+              <span>All {PROJECTS.length} projects</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
@@ -130,8 +139,8 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
               </button>
             </div>
 
-            {/* App Switcher Pills */}
-            <div className="mb-4 grid grid-cols-4 gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-1">
+            {/* 6-App Switcher Pills */}
+            <div className="mb-4 grid grid-cols-3 gap-1.5 rounded-xl border border-[var(--line)] bg-[var(--bg-subtle)] p-1 sm:grid-cols-6">
               {STAGE_PROJECTS.map((project) => {
                 const selected = project.id === activeProject.id;
                 return (
@@ -140,19 +149,19 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
                     type="button"
                     onClick={() => selectApp(project.id)}
                     aria-pressed={selected}
-                    className={`truncate rounded-lg px-2 py-1.5 text-xs font-medium transition-colors cursor-pointer ${
+                    className={`truncate rounded-lg px-1.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
                       selected
                         ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs"
                         : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
-                    {project.name.split(" ")[0]}
+                    {SHORT_STAGE_LABELS[project.id] ?? project.name}
                   </button>
                 );
               })}
             </div>
 
-            {/* Phone Bezel Stage */}
+            {/* Phone Bezel Stage — uncropped object-contain inside fixed frame */}
             <div className="flex items-center justify-center gap-2 sm:gap-3">
               <button
                 type="button"
@@ -164,15 +173,15 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
               </button>
 
               <div
-                className="relative w-[220px] sm:w-[244px] rounded-[2.2rem] border-[5px] border-zinc-800 bg-zinc-950 p-1.5"
+                className="relative w-[228px] sm:w-[252px] rounded-[2.25rem] border-[5px] border-zinc-800 bg-zinc-950 px-1.5 pt-4 pb-2"
                 style={{ boxShadow: "var(--shadow-phone)" }}
               >
-                {/* Dynamic Island Notch */}
+                {/* Top bezel speaker slit (above screen, never overlaps screenshot) */}
                 <div
-                  className="pointer-events-none absolute top-3 left-1/2 z-10 h-4 w-16 -translate-x-1/2 rounded-full bg-black/90"
+                  className="mx-auto mb-2 h-1 w-12 rounded-full bg-zinc-700/80"
                   aria-hidden="true"
                 />
-                <div className="relative aspect-[9/19.2] w-full overflow-hidden rounded-[1.7rem] bg-zinc-900">
+                <div className="flex h-[396px] sm:h-[436px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-zinc-950">
                   <img
                     src={currentScreen.src}
                     alt={currentScreen.alt}
@@ -180,7 +189,7 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
                     height={currentScreen.height}
                     fetchPriority={isInitialLcpImage ? "high" : undefined}
                     decoding={isInitialLcpImage ? "sync" : "async"}
-                    className="h-full w-full object-cover object-top"
+                    className="max-h-full max-w-full rounded-[1.15rem] object-contain"
                   />
                 </div>
               </div>

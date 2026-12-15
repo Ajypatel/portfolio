@@ -1,68 +1,66 @@
 # Ajay Piparva
 
-> Flutter developer in Rajkot, Gujarat, India. 4+ years on product apps for Android, iOS, Windows, and macOS. Most recent role: Senior Front Developer – Flutter at Kamero AI Solutions, Ahmedabad (September 2024 – January 2027). Open to remote roles first, and to relocating anywhere in India. Available from January 2027.
+> Flutter and cross-platform developer in Rajkot, Gujarat, India. 4+ years delivering Android, iOS, Windows, and macOS apps. Current role: Application / Flutter Developer at Kamero, Ahmedabad (September 2024 – Present). Open to remote and product-company roles from January 2027.
 
 ## Contact
 
 - Email: apiparva@gmail.com
 - Phone: +91 6352890145
-- LinkedIn: https://www.linkedin.com/in/ajay-piparva
+- LinkedIn: https://www.linkedin.com/in/ajay-piparva-838532200
 - GitHub: https://github.com/Ajypatel
 - Resume: https://ajypatel.com/ajay-piparva-resume.pdf
 - Location: Rajkot, Gujarat, India
 - Languages: English, Gujarati, Hindi
-- Availability: remote roles first; open to relocating anywhere in India; available from January 2027
+- Availability: open to remote and product-company roles from January 2027
 
 ## Summary
 
-Self-taught, and the learning happened on software that shipped. Android started with a Tops Technologies course in Rajkot (May 2022). Flutter, Supabase, desktop, and Rust FFI came on live apps after that.
+Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.
 
-Kamero is Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store, plus a Windows and macOS admin app with Rust FFI. At 1lint he took Lifesten Health and BookForSport from the database to the stores, and built rider and driver booking with live tracking for Colleague. Career order before Kamero: 1lint, then Clevero Technology.
-
-The Resume cites 900K+ installs across Google Play and the App Store for the Kamero Flutter apps, and 99.4% face-match accuracy. Kamero on Google Play: 100K+ downloads and a 4.6 rating. Moti (formerly Paisha) on Google Play: 100K+ downloads.
+The resume cites 70+ white-label apps, 900K+ installs across Google Play and the App Store, and 99.4% face-match accuracy.
 
 ## Experience
 
-### Senior Front Developer – Flutter — Kamero AI Solutions, Ahmedabad
-September 2024 – January 2027
+### Application / Flutter Developer — Kamero, Ahmedabad
+September 2024 – Present
 
-- Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.
-- Kamero Admin desktop app (Windows and macOS): Rust FFI native image processing, SQLite concurrent upload queue, EdDSA-verified OTA updates.
-- Facial recognition APIs with the AI/ML team, 99.4% matching accuracy for event photo discovery.
-- CI/CD for multi-app store releases.
+- Maintained and scaled the Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.
+- Built the Kamero Admin desktop app (Windows and macOS): Rust FFI native image processing, a SQLite concurrent upload queue, and EdDSA-verified OTA updates.
+- Collaborated with AI/ML teams to integrate facial recognition APIs, reaching 99.4% matching accuracy for automated event photo discovery.
+- Implemented CI/CD pipelines for builds and multi-app store releases.
 
 ### Senior Flutter Developer — Clevero Technology, Rajkot
 May 2024 – September 2024
 
-- Flutter currency and copy-trading apps, including SevenStarFx. REST APIs, live market dashboards, responsive animations.
-- Modular architecture for high-frequency trading interfaces.
+- Engineered Flutter currency and copy-trading applications, including SevenStarFx, with REST API integrations, live market dashboards, and responsive animations.
+- Designed a modular Flutter architecture for high-frequency trading interfaces.
 
 ### Flutter / Mobile Application Developer — 1lint, Rajkot
 June 2022 – May 2024
 
-- Production apps: Lifesten Health, BookForSport, Paisha, Colleague, Shyama. Health, sports booking, ride-hailing, and e-commerce.
-- Full-stack Flutter and Supabase: schema, auth, real-time sync, role-based web admin.
-- Also Flutter, Kotlin (Jetpack Compose), Java, and Swift. WebSocket tracking and location navigation.
+- Built and shipped production apps across health, sports booking, ride-hailing, and e-commerce: Lifesten Health, BookForSport, Paisha, Colleague, and Shyama.
+- Architected full-stack Flutter and Supabase platforms: database schemas, authentication, real-time synchronization, and role-based web admin panels.
+- Contributed across Flutter, Kotlin (Jetpack Compose), Java, and Swift, including WebSocket tracking and location-based navigation.
 
 ## Selected projects
 
-- Kamero — AI event photo sharing. Flutter, Android, iOS, face recognition, CI/CD. 100K+ downloads and 4.6 on Google Play. https://kamero.ai https://apps.apple.com/in/app/kamero/id1124101530 https://play.google.com/store/apps/details?id=com.happyfall.kamero
-- Kamero Admin — Flutter desktop app for Windows and macOS. One-shot folder upload (subfolders become albums), background queue, bulk download into album folders. SQLite upload queue, Rust FFI image processing and watermarks, EdDSA-verified updates. No store listing. https://kamero.ai/desktop-app https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg
-- Lifesten Health — Flutter mobile and web admin, Supabase, face scanning. https://apps.apple.com/in/app/lifesten-health/id6447431354 https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
-- BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://play.google.com/store/apps/details?id=com.bookforsport https://play.google.com/store/apps/details?id=com.bookforsport.partner https://apps.apple.com/in/app/bookforsport/id6479744382 https://apps.apple.com/in/app/bookforsport-partner/id6479747795
-- Moti (formerly Paisha) — rides and deliveries. Flutter, Java, Swift. 100K+ downloads on Google Play. https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322 https://play.google.com/store/apps/details?id=com.paisha.app
-- LookOff — macOS menu-bar break reminder. Swift 6. Source only, no store listing. https://github.com/Ajypatel/lookoff
-- SevenStarFx — currency and copy-trading. Flutter, REST, custom animation. Clevero. Not publicly released. No store listing or website.
-- Colleague — rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation. Not publicly released. No store listing or website.
-- Shyama — e-commerce Android UI in Kotlin and Jetpack Compose. Not publicly released. No store listing or website.
+- Kamero — AI event photo sharing. Flutter, Android, iOS, facial recognition, CI/CD. 70+ photographer brands, 900K+ installs, 99.4% face-match accuracy. https://ajypatel.com/work/kamero https://kamero.ai https://apps.apple.com/in/app/kamero/id1124101530 https://play.google.com/store/apps/details?id=com.happyfall.kamero
+- Kamero Invites — Flutter (GetX) e-invite maker for Android, iOS, and iPad. 25 animated designs shared with https://invites.kamero.ai, rendered to video on the device. No server and no login. https://ajypatel.com/work/kamero-invites https://invites.kamero.ai https://play.google.com/store/apps/details?id=ai.kamero.invites
+- Kamero Admin — one Flutter codebase for Windows and macOS desktop and the mobile app Kamero Studio: Photographers. Events, bulk upload, background queue, QR and link sharing, studio profile. Rust image pipeline on desktop via flutter_rust_bridge. https://ajypatel.com/work/kamero-admin https://kamero.ai/desktop-app https://play.google.com/store/apps/details?id=ai.kamero.admin https://apps.apple.com/in/app/kamero-studio-photographers/id6822292582 https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg
+- Lifesten Health — Flutter mobile apps, role-based web admin, and Supabase. Face scanning, wellness assessments, community features. https://ajypatel.com/work/lifesten https://apps.apple.com/in/app/lifesten-health/id6447431354 https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
+- BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://ajypatel.com/work/bookforsport https://play.google.com/store/apps/details?id=com.bookforsport https://play.google.com/store/apps/details?id=com.bookforsport.partner https://apps.apple.com/in/app/bookforsport/id6479744382 https://apps.apple.com/in/app/bookforsport-partner/id6479747795
+- SevenStarFx — currency and copy-trading. Flutter, REST APIs, custom animations. Clevero Technology. https://ajypatel.com/work/sevenstarfx
+- Moti (formerly Paisha) — rides and deliveries. Flutter, Java, Swift. https://ajypatel.com/work/moti https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322 https://play.google.com/store/apps/details?id=com.paisha.app
+- Colleague — rider and driver booking and live tracking over WebSockets, plus AR-based navigation. https://ajypatel.com/work/colleague
+- Shyama — e-commerce Android UI in Kotlin and Jetpack Compose. https://ajypatel.com/work/shyama
 
 ## Skills
 
 - Frameworks: Flutter (Android, iOS, Windows, macOS, Web), Jetpack Compose, Material Design
 - Languages: Dart, Kotlin, TypeScript, Swift, Rust, Java
 - State: Riverpod, BLoC, Provider, GetX
-- Backend: Supabase, Firebase, SQLite, REST, WebSockets
-- Architecture: white-label, CI/CD, Rust FFI, EdDSA secure OTA, RBAC, Git
+- Backend: Supabase, Firebase, SQLite, REST APIs, WebSockets
+- Architecture: white-label architecture, CI/CD, Rust FFI, EdDSA / secure OTA updates, RBAC, Git
 
 ## Education
 
@@ -72,4 +70,4 @@ June 2022 – May 2024
 
 ## Limits
 
-Figures 70+ apps, 900K+ installs across Google Play and the App Store, and 99.4% match accuracy are stated on Ajay Piparva’s Resume. Kamero’s 100K+ downloads and 4.6 rating, and Moti’s 100K+ downloads, are the public store figures he confirmed. SevenStarFx, Colleague, and Shyama have no public listings. Store links are the listings checked for those product names.
+Figures 70+ apps, 900K+ installs across Google Play and the App Store, and 99.4% match accuracy are stated on Ajay Piparva’s resume. Store links are the listings already published for those product names. Kamero Admin ships as desktop and as Kamero Studio: Photographers. Do not cite install counts for Kamero Invites.

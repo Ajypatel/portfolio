@@ -1,25 +1,24 @@
 {
   "name": "Ajay Piparva",
-  "alternateName": "Ajay Patel",
   "url": "https://ajypatel.com/",
-  "role": "Senior Front Developer – Flutter",
+  "role": "Application / Flutter Developer",
+  "title": "Flutter & Cross-Platform Developer",
   "location": "Rajkot, Gujarat, India",
   "email": "apiparva@gmail.com",
   "telephone": "+91 6352890145",
-  "linkedin": "https://www.linkedin.com/in/ajay-piparva",
+  "linkedin": "https://www.linkedin.com/in/ajay-piparva-838532200",
   "github": "https://github.com/Ajypatel",
   "resume": "https://ajypatel.com/ajay-piparva-resume.pdf",
-  "availability": "Remote roles first. Open to relocating anywhere in India. Available from January 2027.",
-  "summary": "Flutter developer, 4+ years, on Android, iOS, and desktop. Self-taught on live products after a Tops Technologies Android course in May 2022.",
-  "about": "Flutter apps at Kamero for 70+ photographer brands with 900K+ installs across Google Play and the App Store, plus a Windows and macOS admin app with Rust FFI. At 1lint, Lifesten Health and BookForSport went from the database to the stores. Colleague was rider and driver booking with live tracking. Career before Kamero: 1lint, then Clevero.",
+  "availability": "Open to remote and product-company roles from January 2027.",
+  "summary": "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
   "languages": ["English", "Gujarati", "Hindi"],
   "experience": [
     {
-      "title": "Senior Front Developer – Flutter",
-      "org": "Kamero AI Solutions",
+      "title": "Application / Flutter Developer",
+      "org": "Kamero",
       "location": "Ahmedabad",
       "start": "2024-09",
-      "end": "2027-01",
+      "end": null,
       "summary": "Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store. Desktop admin with Rust FFI, SQLite upload queue, and EdDSA OTA. Face-match APIs at 99.4%. CI/CD for store releases."
     },
     {
@@ -42,57 +41,66 @@
   "work": [
     {
       "name": "Kamero",
-      "summary": "AI event photo sharing. White-label Flutter, face recognition, CI/CD. 100K+ downloads and 4.6 on Google Play.",
-      "url": "https://kamero.ai",
+      "summary": "AI event photo sharing. White-label Flutter, face recognition, CI/CD. 70+ brands, 900K+ installs, 99.4% face-match accuracy.",
+      "url": "https://ajypatel.com/work/kamero",
+      "website": "https://kamero.ai",
       "playStore": "https://play.google.com/store/apps/details?id=com.happyfall.kamero",
       "appStore": "https://apps.apple.com/in/app/kamero/id1124101530"
     },
     {
+      "name": "Kamero Invites",
+      "summary": "Flutter e-invite maker for Android, iOS, and iPad. 25 animated designs rendered to video on the device. No server and no login.",
+      "url": "https://ajypatel.com/work/kamero-invites",
+      "website": "https://invites.kamero.ai",
+      "playStore": "https://play.google.com/store/apps/details?id=ai.kamero.invites"
+    },
+    {
       "name": "Kamero Admin",
-      "summary": "Flutter desktop app for Windows and macOS. One-shot folder upload, SQLite background queue, Rust FFI image processing, EdDSA-verified updates, and bulk event download. No store listing.",
-      "url": "https://kamero.ai/desktop-app",
+      "summary": "One Flutter codebase for Windows and macOS desktop and Kamero Studio: Photographers on Android and iOS. Events, bulk upload, background queue, QR and link sharing, studio profile. Rust image pipeline on desktop.",
+      "url": "https://ajypatel.com/work/kamero-admin",
+      "website": "https://kamero.ai/desktop-app",
+      "playStore": "https://play.google.com/store/apps/details?id=ai.kamero.admin",
+      "appStore": "https://apps.apple.com/in/app/kamero-studio-photographers/id6822292582",
       "windows": "https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe",
       "macOS": "https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg"
     },
     {
       "name": "Lifesten Health",
       "summary": "Flutter mobile and web admin, Supabase, face scanning and wellness tracking.",
+      "url": "https://ajypatel.com/work/lifesten",
       "playStore": "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth",
       "appStore": "https://apps.apple.com/in/app/lifesten-health/id6447431354"
     },
     {
       "name": "BookForSport",
       "summary": "Sports venue booking. Consumer app, owner app, Supabase, RBAC.",
+      "url": "https://ajypatel.com/work/bookforsport",
       "playStore": "https://play.google.com/store/apps/details?id=com.bookforsport",
       "playStorePartner": "https://play.google.com/store/apps/details?id=com.bookforsport.partner",
       "appStore": "https://apps.apple.com/in/app/bookforsport/id6479744382",
       "appStorePartner": "https://apps.apple.com/in/app/bookforsport-partner/id6479747795"
     },
     {
+      "name": "SevenStarFx",
+      "summary": "Currency and copy-trading. Flutter, REST, custom animation.",
+      "url": "https://ajypatel.com/work/sevenstarfx"
+    },
+    {
       "name": "Moti",
-      "summary": "Formerly Paisha. Rides and deliveries. Flutter, Java, Swift. 100K+ downloads on Google Play.",
+      "summary": "Formerly Paisha. Rides and deliveries. Flutter, Java, Swift.",
+      "url": "https://ajypatel.com/work/moti",
       "playStore": "https://play.google.com/store/apps/details?id=com.paisha.app",
       "appStore": "https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322"
     },
     {
-      "name": "LookOff",
-      "summary": "macOS menu-bar break reminder. Swift 6. Source on GitHub, no store listing.",
-      "url": "https://github.com/Ajypatel/lookoff"
-    },
-    {
-      "name": "SevenStarFx",
-      "summary": "Currency and copy-trading. Flutter, REST, custom animation.",
-      "released": false
-    },
-    {
       "name": "Colleague",
       "summary": "Rider and driver booking and live tracking over WebSockets. Contributed to AR-based navigation.",
-      "released": false
+      "url": "https://ajypatel.com/work/colleague"
     },
     {
       "name": "Shyama",
       "summary": "E-commerce Android UI in Kotlin and Jetpack Compose.",
-      "released": false
+      "url": "https://ajypatel.com/work/shyama"
     }
   ],
   "skills": {
@@ -108,7 +116,7 @@
     "Certified Android Developer, Tops Technologies"
   ],
   "sameAs": [
-    "https://www.linkedin.com/in/ajay-piparva",
+    "https://www.linkedin.com/in/ajay-piparva-838532200",
     "https://github.com/Ajypatel"
   ]
 }
