@@ -73,13 +73,38 @@ export const PROFILE = {
   resumePath: "/ajay-piparva-resume.pdf",
   availability: "Remote roles first · Open to product-company roles & India relocation",
   availableFrom: "Available January 2027",
-  headline: "Shipping cross-platform software that lives in 900K+ pockets.",
+  headline: "Self-taught builder shipping products that live in 900K+ pockets.",
   subheadline:
-    "Self-taught on live products over 4+ years — from 70+ white-label Flutter apps, on-device video rendering, and Rust FFI desktop/mobile suites at Kamero to full-stack Supabase platforms.",
+    "Highly motivated, product-first engineer with 4+ years shipping real software end to end — comfortable picking up whatever the product demands across Flutter, native Swift/Kotlin, Rust FFI, desktop, and Supabase.",
+  mindset: {
+    eyebrow: "01 — Product Mindset & Proof",
+    title: "Self-learned. Versatile. Passionate about shipping products.",
+    lead: "I didn't learn from toy tutorials — I learned by owning live products in users' hands. Whenever a product needed a missing piece, I dove in and built it.",
+    pillars: [
+      {
+        id: "self-taught",
+        title: "Self-Learned on Live Software",
+        detail:
+          "Started with an Android Kotlin course in May 2022, then taught myself Flutter, Supabase, Rust FFI, on-device video encoders, and CI/CD directly on production releases.",
+      },
+      {
+        id: "versatile",
+        title: "Ready to Work on Anything Required",
+        detail:
+          "Passionate about solving the whole problem — jumping fluently across Dart, Swift, Kotlin, Java, Rust, TypeScript, and database schemas whenever the product calls for it.",
+      },
+      {
+        id: "product-depth",
+        title: "4+ Years of Product Ownership",
+        detail:
+          "Major experience across commercial mobile, desktop, and web products — scaling 70+ white-label apps, dual-sided marketplaces, AI photo discovery, and 100K+ download apps.",
+      },
+    ],
+  },
   aboutParagraphs: [
-    "Self-taught, and the learning happened on software that shipped. Android started with a Tops Technologies Kotlin specialization in May 2022. Flutter, Supabase, desktop engineering, on-device video rendering, and Rust FFI came after that — on real products already in people's hands.",
+    "Self-taught and intrinsically motivated, my growth happened directly inside shipping product teams. After starting Android in May 2022, I kept picking up whatever stack or system the next product problem required — from mobile UI and state architecture to backend databases, desktop pipelines, and native bridges.",
     "At Kamero, I scaled white-label Flutter apps for 70+ photographer brands (900K+ installs across Google Play and the App Store), built Kamero Admin across Windows, macOS, and Kamero Studio: Photographers (Android & iOS) from one Flutter codebase, and shipped Kamero Invites with frame-exact on-device video encoding.",
-    "Before Kamero, at Clevero Technology and 1lint, I took Lifesten Health and BookForSport from database schema to both app stores, built live WebSocket tracking for Colleague, and contributed across Flutter, Kotlin, Java, and Swift on Moti (100K+ downloads).",
+    "Across Clevero Technology and 1lint, I took products like Lifesten Health and BookForSport from Postgres schema to both app stores, built live WebSocket tracking for Colleague, engineered responsive trading interfaces for SevenStarFx, and contributed across Flutter, Kotlin, Java, and Swift on Moti (100K+ downloads).",
   ],
   languages: ["English", "Gujarati", "Hindi"],
 } as const;

@@ -10,9 +10,12 @@ export function ExperienceTimeline() {
             03 — Career Timeline
           </p>
           <h2 id="experience-title" className="font-serif-display mt-1 text-3xl font-medium tracking-tight">
-            From May 2022 to 900K+ installs
+            4+ years building live products end to end
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[var(--muted)]">
+            {PROFILE.aboutParagraphs[0]}
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">
             {PROFILE.aboutParagraphs[1]}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-[var(--muted)]">

@@ -86,26 +86,26 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
           <dl className="mt-9 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
             <div>
               <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                Focus
+                Product Depth
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
-                Remote roles first
+                4+ yrs · 10 shipped products
               </dd>
             </div>
             <div>
               <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                Relocation
+                Versatility
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
-                Anywhere in India
+                Mobile · Desktop · Native · DB
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
               <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                Availability
+                Open To
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--emerald)]">
-                From January 2027
+                Remote first · India · Jan 2027
               </dd>
             </div>
           </dl>
