@@ -869,6 +869,8 @@ export const roles: Role[] = [
 export const skillGroups = [
   {
     title: "Frameworks & platforms",
+    summary:
+      "Single-codebase architecture shipping native-feeling Android, iOS, Windows, macOS, and web apps.",
     items: [
       "Flutter (Android, iOS, Windows, macOS, Web)",
       "Jetpack Compose",
@@ -877,18 +879,22 @@ export const skillGroups = [
   },
   {
     title: "Languages",
+    summary: "Product UI, native OS bridges, Rust FFI modules, and TypeScript web surfaces.",
     items: ["Dart", "Kotlin", "TypeScript", "Swift", "Rust", "Java"],
   },
   {
     title: "State management",
+    summary: "Predictable reactive state, code-generated models, and modular feature boundaries.",
     items: ["Riverpod", "BLoC", "Provider", "GetX"],
   },
   {
     title: "Backend & databases",
+    summary: "Postgres RBAC schemas, resilient SQLite queues, REST APIs, and live sockets.",
     items: ["Supabase", "Firebase", "SQLite", "REST APIs", "WebSockets"],
   },
   {
     title: "Architecture & DevOps",
+    summary: "70+ white-label flavors, signed desktop OTA updates, Rust FFI & store CI/CD.",
     items: [
       "White-label architecture",
       "CI/CD pipelines",
