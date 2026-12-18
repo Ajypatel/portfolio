@@ -3,7 +3,7 @@ export const site = {
   title: "Flutter & Cross-Platform Developer",
   headline: "Flutter & cross-platform developer — built end to end.",
   pitch:
-    "Android, iOS, Windows, and macOS apps from a single Flutter codebase.",
+    "Self-taught product engineer shipping scalable Android, iOS, Windows, macOS, and Supabase apps — adapting to whatever the product needs.",
   summary:
     "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
   url: "https://ajypatel.com",
@@ -96,8 +96,69 @@ export type Role = {
   org: string;
   place: string;
   dates: string;
+  focus: string;
+  shippedSlugs: string[];
   bullets: string[];
 };
+
+export type ProductPillar = {
+  kicker: string;
+  title: string;
+  detail: string;
+};
+
+export type IndustryMeta = {
+  name: string;
+  tagline: string;
+};
+
+export const industries: IndustryMeta[] = [
+  {
+    name: "AI & Event Tech",
+    tagline: "White-label mobile platforms, on-device video rendering, Rust FFI pipelines & 900K+ installs.",
+  },
+  {
+    name: "Mobility & On-Demand",
+    tagline: "Real-time WebSocket dispatch, AR pickup navigation & multi-service super-app flows (100K+ downloads).",
+  },
+  {
+    name: "Health & Wellness",
+    tagline: "Optical face-scan assessments, gamified habit loops, social feeds & Supabase role-based admins.",
+  },
+  {
+    name: "Sports & Venue Booking",
+    tagline: "Two-sided marketplace syncing consumer bookings, split wallets & venue partner calendars in real time.",
+  },
+  {
+    name: "Fintech & Trading",
+    tagline: "High-frequency MT5/REST market watchlists, Master Trader copy-trading & PAMM allocation UIs.",
+  },
+  {
+    name: "E-Commerce",
+    tagline: "Reusable native Android Jetpack Compose Material 3 storefront & cart UI architecture.",
+  },
+];
+
+export const productPillars: ProductPillar[] = [
+  {
+    kicker: "9 Shipped Products",
+    title: "Built inside product teams, start to store",
+    detail:
+      "Most of my 4+ years have been spent owning long-lived products end to end — from Postgres schemas, Rust FFI, and design systems through App Store, Play Store, Windows, and macOS releases.",
+  },
+  {
+    kicker: "Multi-Industry",
+    title: "Proven across 6 production domains",
+    detail:
+      "Delivered consumer and B2B platforms across AI event photography, fintech copy-trading, telehealth wellness, sports marketplaces, ride-hailing super-apps, and e-commerce.",
+  },
+  {
+    kicker: "Self-Taught & Versatile",
+    title: "Whatever the product requires",
+    detail:
+      "Started with self-driven Android roots and scaled rapidly across Flutter mobile & desktop, Rust FFI, Swift, Kotlin Compose, Supabase RBAC, WebSockets, and automated CI/CD.",
+  },
+];
 
 type Pair = {
   gallery: string;
@@ -769,11 +830,13 @@ export const roles: Role[] = [
     org: "Kamero",
     place: "Ahmedabad",
     dates: "September 2024 – Present",
+    focus: "Product Company · Flagship AI Event Suite",
+    shippedSlugs: ["kamero", "kamero-admin", "kamero-invites"],
     bullets: [
-      "Maintained and scaled the Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store.",
-      "Built the cross-platform Kamero Admin desktop app for Windows and macOS: Rust FFI native image processing, a SQLite concurrent upload queue, and EdDSA-verified OTA updates.",
-      "Collaborated with AI/ML teams to integrate facial recognition APIs, reaching 99.4% matching accuracy for automated event photo discovery.",
-      "Implemented CI/CD pipelines for builds and multi-app store releases.",
+      "Core product engineer owning and scaling Kamero's Flutter consumer ecosystem across 70+ white-label photographer apps and 900K+ Google Play & App Store installs.",
+      "Architected the cross-platform Kamero Admin / Studio suite (Windows, macOS, Android, iOS) with Rust FFI native image pipelines, a resilient SQLite + R2 upload queue, EdDSA OTA updates, and 42 automated test files.",
+      "Engineered the offline-first Kamero Invites 1080p on-device video studio using virtual render clocks and custom Android MediaCodec / iOS AVAssetWriter encoders.",
+      "Integrated 99.4%-accurate AI facial recognition discovery flows alongside CI/CD multi-app release automation.",
     ],
   },
   {
@@ -781,9 +844,11 @@ export const roles: Role[] = [
     org: "Clevero Technology",
     place: "Rajkot",
     dates: "May 2024 – September 2024",
+    focus: "Fintech Product Engineering",
+    shippedSlugs: ["sevenstarfx"],
     bullets: [
-      "Engineered Flutter currency and copy-trading applications, including SevenStarFx, with REST API integrations, live market dashboards, and responsive animations.",
-      "Designed a modular Flutter architecture for high-frequency trading interfaces.",
+      "Led Flutter UI architecture for multi-asset forex, MT5, and Master Trader copy-trading workflows powering SevenStarFx (120+ instruments).",
+      "Built high-frequency REST market quote dashboards, proportional allocation views, and smooth 60fps transitions isolated to granular widget trees.",
     ],
   },
   {
@@ -791,10 +856,12 @@ export const roles: Role[] = [
     org: "1lint",
     place: "Rajkot",
     dates: "June 2022 – May 2024",
+    focus: "Zero-to-One Product Delivery",
+    shippedSlugs: ["lifesten", "bookforsport", "moti", "colleague", "shyama"],
     bullets: [
-      "Built and shipped production apps across health, sports booking, ride-hailing, and e-commerce: Lifesten Health, BookForSport, Paisha, Colleague, and Shyama.",
-      "Architected full-stack Flutter and Supabase platforms: database schemas, authentication, real-time synchronization, and role-based web admin panels.",
-      "Contributed across Flutter, Kotlin (Jetpack Compose), Java, and Swift, including WebSocket tracking and location-based navigation.",
+      "Solely built or co-architected 5 end-to-end production apps spanning wellness (Lifesten Health), two-sided venue booking (BookForSport), mobility/delivery super-apps (Moti — 100K+ downloads, Colleague), and e-commerce (Shyama).",
+      "Owned complete full-stack product delivery on Supabase: relational Postgres schemas, authentication, RBAC policies, storage buckets, real-time streams, and Flutter Web admin portals.",
+      "Shipped across Flutter, native Kotlin (Jetpack Compose), Java, and Swift — implementing 30s optical face scans, WebSocket live dispatch, and AR pickup navigation.",
     ],
   },
 ];

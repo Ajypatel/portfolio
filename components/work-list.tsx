@@ -1,8 +1,11 @@
+"use client";
+
 import Link from "next/link";
-import { projects } from "@/lib/content";
-import { cardStage } from "@/lib/stage";
+import { useState } from "react";
+import { SevenStarBentoStage, ShyamaBentoStage } from "@/components/product-stages";
 import { ScreenStage } from "@/components/screen-stage";
-import { SevenStarMiniCard } from "@/components/sevenstar-ui";
+import { industries, projects } from "@/lib/content";
+import { cardStage } from "@/lib/stage";
 import { toneFor } from "@/lib/theme";
 
 const tileClass: Record<string, string> = {
@@ -12,57 +15,84 @@ const tileClass: Record<string, string> = {
   lifesten: "tile-lifesten",
   bookforsport: "tile-book",
   moti: "tile-moti",
-  sevenstarfx: "tile-seven tile-text",
+  sevenstarfx: "tile-seven",
   colleague: "tile-colleague tile-side",
-  shyama: "tile-shyama tile-text",
+  shyama: "tile-shyama",
 };
 
-function TextTileMotif({ slug }: { slug: string }) {
-  if (slug === "sevenstarfx") {
-    return <SevenStarMiniCard />;
+function CardStage({ project, priority }: { project: (typeof projects)[number]; priority: boolean }) {
+  const stage = cardStage(project);
+  if (stage) {
+    return <ScreenStage shots={stage.shots} kind={stage.kind} priority={priority} decorative />;
   }
-  if (slug === "colleague") {
-    return (
-      <svg className="type-motif" viewBox="0 0 180 48" aria-hidden="true">
-        <path
-          d="M14 36 C56 36, 68 12, 102 20 C128 26, 144 10, 168 12"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeDasharray="5 4"
-          strokeLinecap="round"
-        />
-        <circle cx="14" cy="36" r="4" fill="currentColor" />
-        <circle cx="102" cy="20" r="3" fill="currentColor" />
-        <circle cx="168" cy="12" r="4" fill="currentColor" />
-      </svg>
-    );
+  if (project.slug === "sevenstarfx") {
+    return <SevenStarBentoStage />;
   }
-  return (
-    <svg className="type-motif" viewBox="0 0 180 48" aria-hidden="true">
-      <rect x="14" y="10" width="42" height="28" rx="6" fill="none" stroke="currentColor" strokeWidth="1.8" />
-      <rect x="68" y="6" width="44" height="36" rx="6" fill="none" stroke="currentColor" strokeWidth="2" />
-      <rect x="124" y="10" width="42" height="28" rx="6" fill="none" stroke="currentColor" strokeWidth="1.8" />
-    </svg>
-  );
+  return <ShyamaBentoStage />;
 }
 
 export function WorkList() {
+  const [activeIndustry, setActiveIndustry] = useState<string>("All");
+  const isFiltered = activeIndustry !== "All";
+  const visibleProjects = isFiltered
+    ? projects.filter((project) => project.industry === activeIndustry)
+    : projects;
+  const activeMeta = industries.find((item) => item.name === activeIndustry);
+
   return (
     <section id="work" className="band band-paper" aria-labelledby="work-title">
-      <div className="wrap section-head">
-        <p className="section-index">01 — Work</p>
-        <h2 id="work-title">
-          Selected <em>work</em>
-        </h2>
+      <div className="wrap section-head work-head">
+        <div>
+          <p className="section-index">01 — Work by Industry</p>
+          <h2 id="work-title">
+            Selected <em>work</em>
+          </h2>
+        </div>
+        <p className="work-domain-note">
+          {activeMeta
+            ? activeMeta.tagline
+            : `${projects.length} production products built across ${industries.length} industries — filter by domain or browse the full grid.`}
+        </p>
       </div>
-      <ol className="wrap cards" role="list">
-        {projects.map((project, index) => {
-          const tone = toneFor(project.slug);
-          const stage = cardStage(project);
-          const numeral = String(index + 1).padStart(2, "0");
+
+      <div className="wrap industry-bar" role="tablist" aria-label="Filter projects by industry">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeIndustry === "All"}
+          onClick={() => setActiveIndustry("All")}
+          className={`industry-pill ${activeIndustry === "All" ? "is-active" : ""}`}
+        >
+          <span>All Industries</span>
+          <span className="industry-count">{projects.length}</span>
+        </button>
+        {industries.map((ind) => {
+          const count = projects.filter((item) => item.industry === ind.name).length;
+          const selected = activeIndustry === ind.name;
           return (
-            <li key={project.slug} className={tileClass[project.slug] ?? "tile-book"}>
+            <button
+              key={ind.name}
+              type="button"
+              role="tab"
+              aria-selected={selected}
+              onClick={() => setActiveIndustry(ind.name)}
+              className={`industry-pill ${selected ? "is-active" : ""}`}
+            >
+              <span>{ind.name}</span>
+              <span className="industry-count">{count}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      <ol className={`wrap cards ${isFiltered ? "cards--filtered" : ""}`} role="list">
+        {visibleProjects.map((project, index) => {
+          const tone = toneFor(project.slug);
+          const originalIndex = projects.findIndex((item) => item.slug === project.slug);
+          const numeral = String(originalIndex + 1).padStart(2, "0");
+          const itemClass = isFiltered ? "tile-filtered" : (tileClass[project.slug] ?? "tile-book");
+          return (
+            <li key={project.slug} className={itemClass}>
               <article>
                 <Link
                   href={`/work/${project.slug}`}
@@ -75,14 +105,7 @@ export function WorkList() {
                     ["--card-soft" as string]: tone.soft,
                   }}
                 >
-                  {stage ? (
-                    <ScreenStage shots={stage.shots} kind={stage.kind} priority={index === 0} decorative />
-                  ) : (
-                    <div className="stage stage-type" aria-hidden="true">
-                      <span className="type-num">{numeral}</span>
-                      <TextTileMotif slug={project.slug} />
-                    </div>
-                  )}
+                  <CardStage project={project} priority={index === 0} />
                   <div className="card-copy">
                     <div className="card-meta">
                       <p className="card-num">

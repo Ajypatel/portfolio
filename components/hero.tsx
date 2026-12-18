@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { projects, site, stats, type Shot as ShotData } from "@/lib/content";
-import { SevenStarTilePreview } from "@/components/sevenstar-ui";
+import { SevenStarTilePreview } from "@/components/product-stages";
 import { Shot } from "@/components/shot";
 import { toneFor } from "@/lib/theme";
 

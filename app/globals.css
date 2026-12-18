@@ -728,6 +728,79 @@ em {
   font-size: 1.05rem;
 }
 
+.work-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 2rem;
+}
+
+.work-domain-note {
+  max-width: 32rem;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #4a4e42;
+}
+
+.industry-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+.industry-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.38rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(14, 15, 12, 0.16);
+  background: #e8e3d5;
+  color: #252820;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition:
+    background var(--dur-fast) var(--ease),
+    color var(--dur-fast) var(--ease),
+    border-color var(--dur-fast) var(--ease),
+    transform var(--dur-fast) var(--ease);
+}
+
+.industry-pill:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.industry-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
+}
+
+.industry-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.25rem;
+  height: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: rgba(14, 15, 12, 0.1);
+  color: inherit;
+}
+
+.industry-pill.is-active .industry-count {
+  background: var(--lime);
+  color: var(--ink);
+}
+
 .cards {
   display: grid;
   grid-template-columns: 1fr;
@@ -853,8 +926,10 @@ em {
 .card-copy {
   position: relative;
   z-index: 2;
-  flex: 0 0 auto;
-  padding: 0.85rem 0.95rem 1rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1 0 auto;
+  padding: 0.9rem 1rem 1.05rem;
   background: var(--card-bg, #111);
 }
 
@@ -877,6 +952,11 @@ em {
   max-width: 36rem;
   margin-top: 0.35rem;
   font-size: 0.95rem;
+}
+
+.card-copy .tags {
+  margin-top: auto;
+  padding-top: 0.75rem;
 }
 
 .tile-short .card-summary,
@@ -921,19 +1001,22 @@ em {
 
 .stage-phones,
 .stage-devices,
-.stage-desk {
+.stage-desk,
+.stage-mockup {
   display: flex;
-  align-items: flex-end;
+  flex: none;
+  align-items: center;
   justify-content: center;
-  gap: 0.4rem;
-  padding: 0.7rem 0.55rem 0.7rem;
+  gap: 0.55rem;
+  height: 15.5rem;
+  padding: 0.95rem 0.75rem 0.65rem;
 }
 
 .device {
   position: relative;
   flex: 0 1 auto;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   width: auto;
   height: 100%;
@@ -950,54 +1033,18 @@ em {
 .device:nth-child(1),
 .device:nth-child(3) { height: 92%; }
 
-.tile-book .stage { min-height: 13rem; }
 .tile-book .device { max-width: 46%; }
-/* Firefox resolves the percentage heights of the BookForSport phones to 0 in the
-   desktop bento (stage height comes from min-height), collapsing them. Size them
-   from the stage's own height with container units instead; same result elsewhere. */
-@media (min-width: 1024px) {
-  .tile-book .device:nth-child(2) { height: 100cqh; }
-  .tile-book .device:nth-child(1),
-  .tile-book .device:nth-child(3) { height: 92cqh; }
-}
 .tile-kamero .device,
 .tile-invites .device,
 .tile-admin .device,
 .tile-colleague .device { max-width: 34%; height: 100%; }
 
-@media (min-width: 1024px) {
-  /* Size container so screenshots can be capped with container units. Firefox
-     resolves percentage heights to 0 when a height only comes from min-height. */
-  .stage-phones,
-  .stage-devices,
-  .stage-desk { container-type: size; }
-
-  .device-shot {
-    height: auto;
-    max-height: 100cqh;
-  }
-
-  .device-shot img,
-  img.device-shot {
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100cqh;
-  }
-
-  .device:nth-child(1) .device-shot img,
-  .device:nth-child(3) .device-shot img,
-  .device:nth-child(1) .device-shot,
-  .device:nth-child(3) .device-shot {
-    max-height: 92cqh;
-  }
-}
-
-/* The screenshot itself is the phone: natural aspect ratio, phone-like rounded
-   corners, no frame or letterboxing. (Kamero's images carry their own bezel and
-   have the white margin cut out with transparency.) */
 .device-shot {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  width: auto;
   max-width: 100%;
   line-height: 0;
 }
@@ -1015,8 +1062,212 @@ img.device-shot {
   width: auto;
   height: auto;
   max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
   border-radius: 10% / 4.7%;
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.28));
+}
+
+.stage-mockup {
+  padding: 0.95rem 0.85rem 0.65rem;
+  gap: 0.65rem;
+}
+
+.stage-mockup-hero {
+  height: auto;
+  min-height: 22rem;
+  padding: 0.5rem 0;
+}
+
+.mock-phone {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+  height: 100%;
+  max-width: 10.4rem;
+  padding: 0.65rem;
+  border-radius: 1.05rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.62rem;
+  line-height: 1.25;
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.34);
+}
+
+.stage-mockup-hero .mock-phone {
+  max-width: 14.5rem;
+  min-height: 19.5rem;
+  padding: 0.9rem;
+  font-size: 0.7rem;
+}
+
+.mock-seven-a,
+.mock-seven-b {
+  background: linear-gradient(175deg, #270b10 0%, #11080a 100%);
+  border: 1px solid rgba(255, 71, 71, 0.38);
+  color: #fff5f5;
+}
+
+.mock-shyama-a,
+.mock-shyama-b {
+  background: linear-gradient(175deg, #541744 0%, #2b0a22 100%);
+  border: 1px solid rgba(249, 168, 212, 0.36);
+  color: #fff2f9;
+}
+
+.mock-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.mock-pill {
+  padding: 0.12rem 0.38rem;
+  border-radius: 999px;
+  font-size: 0.52rem;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mock-pill.is-live {
+  background: rgba(74, 222, 128, 0.18);
+  color: #4ade80;
+}
+
+.mock-stat-box,
+.mock-bag-summary {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mock-kicker {
+  font-size: 0.54rem;
+  color: #fca5a5;
+}
+
+.mock-big-green {
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #4ade80;
+}
+
+.mock-kv-pair,
+.mock-kv-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  font-size: 0.55rem;
+  opacity: 0.85;
+}
+
+.mock-quote-list,
+.mock-catalog {
+  display: grid;
+  gap: 0.32rem;
+}
+
+.mock-quote-item,
+.mock-product-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  padding: 0.32rem 0.4rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mock-product-card {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.mock-quote-item span,
+.mock-quote-right span {
+  display: block;
+  font-size: 0.52rem;
+  opacity: 0.72;
+}
+
+.mock-quote-right {
+  text-align: right;
+}
+
+.mock-quote-right .is-green {
+  color: #4ade80;
+  opacity: 1;
+}
+
+.mock-quote-right .is-red {
+  color: #fb7185;
+  opacity: 1;
+}
+
+.mock-search-bar {
+  padding: 0.32rem 0.45rem;
+  border-radius: 0.45rem;
+  background: rgba(255, 255, 255, 0.09);
+  font-size: 0.55rem;
+  opacity: 0.82;
+}
+
+.mock-chip-row,
+.mock-size-row {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.mock-chip-row span,
+.mock-size-row span {
+  padding: 0.16rem 0.4rem;
+  border-radius: 999px;
+  font-size: 0.52rem;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.mock-chip-row .is-on,
+.mock-size-row .is-on {
+  background: #f9a8d4;
+  color: #2b0a22;
+  font-weight: 700;
+}
+
+.mock-swatch {
+  height: 1.55rem;
+  border-radius: 0.32rem;
+  background: linear-gradient(135deg, rgba(249, 168, 212, 0.42), rgba(190, 24, 93, 0.35));
+}
+
+.mock-tag-rose {
+  color: #f9a8d4;
+  font-weight: 600;
+}
+
+.mock-cta-btn {
+  padding: 0.38rem 0.45rem;
+  border-radius: 0.45rem;
+  text-align: center;
+  font-size: 0.56rem;
+  font-weight: 600;
+  background: rgba(244, 22, 23, 0.24);
+  border: 1px solid rgba(255, 71, 71, 0.42);
+  color: #ffd0d5;
+}
+
+.mock-cta-btn.is-rose {
+  background: #f9a8d4;
+  border-color: #f9a8d4;
+  color: #2b0a22;
 }
 
 .tile-kamero .device-shot img,
@@ -1107,6 +1358,53 @@ img.device-shot {
 }
 
 
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--gap);
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+@media (min-width: 900px) {
+  .pillars-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.pillar-card {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 1.15rem 1.25rem;
+  border-radius: var(--radius);
+  background: #171910;
+  box-shadow:
+    inset 0 2px 0 rgba(214, 255, 60, 0.45),
+    inset 0 0 0 1px var(--line);
+}
+
+.pillar-kicker {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+
+.pillar-card h3 {
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--cream);
+}
+
+.pillar-card p:last-child {
+  font-size: 0.94rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
 .timeline {
   position: relative;
   display: grid;
@@ -1158,9 +1456,72 @@ img.device-shot {
 .role-top {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.35rem 1rem;
+  gap: 0.45rem 1rem;
+}
+
+.role-heading-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.role-focus {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.role-products {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.55rem;
+  margin-top: 0.25rem;
+}
+
+.role-products-label {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.role-product-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.role-product-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--lime);
+  background: rgba(214, 255, 60, 0.09);
+  border: 1px solid rgba(214, 255, 60, 0.34);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.role-product-links a:hover,
+.role-product-links a:focus-visible {
+  background: var(--lime);
+  color: var(--ink);
 }
 
 .role-node {
@@ -1387,7 +1748,25 @@ img.device-shot {
 }
 
 .case-hero {
-  padding: clamp(1.6rem, 5vw, 4rem) 0 2.2rem;
+  padding: clamp(1.75rem, 4.5vw, 3.5rem) 0 clamp(2rem, 4.5vw, 3.25rem);
+}
+
+.case-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.case-head,
+.case-hero-showcase {
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .case-hero-grid {
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  }
 }
 
 .case-hero h1 {
@@ -1419,18 +1798,122 @@ img.device-shot {
   color: inherit;
 }
 
-.case-hero-stage {
-  position: relative;
-  height: clamp(16rem, 36vw, 24rem);
-  margin-top: 1.5rem;
-  overflow: hidden;
-  border-radius: 1.2rem;
+.case-hero-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
 }
 
-.case-hero-stage .stage {
-  position: absolute;
-  inset: 0;
-  height: auto;
+.case-link-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.35rem;
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.74rem;
+  font-weight: 500;
+  text-decoration: none;
+  background: color-mix(in srgb, var(--accent, currentColor) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent, currentColor) 48%, transparent);
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.case-link-pill:hover,
+.case-link-pill:focus-visible {
+  background: var(--accent, var(--cream));
+  color: #0e0f0c;
+}
+
+.case-hero-showcase {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 1.35rem;
+  padding: 0.8rem;
+  background: rgba(0, 0, 0, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.case-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.6rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.case-showcase-item {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.case-showcase-grid--5 .case-showcase-item:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+
+.case-showcase-grid--5 .case-showcase-item:nth-child(5) {
+  grid-column: 4 / span 2;
+}
+
+.case-showcase-frame {
+  aspect-ratio: 9 / 16;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem;
+  overflow: hidden;
+}
+
+.case-showcase-shot,
+.case-showcase-shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+
+.case-showcase-cap {
+  padding: 0.24rem 0.45rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.62rem;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.34);
+  opacity: 0.88;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 639px) {
+  .case-hero-showcase {
+    padding: 0.65rem;
+  }
+
+  .case-showcase-grid {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(118px, 37%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.25rem;
+  }
+
+  .case-showcase-item,
+  .case-showcase-grid--5 .case-showcase-item:nth-child(4),
+  .case-showcase-grid--5 .case-showcase-item:nth-child(5) {
+    grid-column: auto;
+    scroll-snap-align: start;
+  }
 }
 
 .case-gallery,
@@ -2023,38 +2506,23 @@ img.device-shot {
 
   .stage-phones,
   .stage-devices,
-  .stage-desk {
+  .stage-desk,
+  .stage-mockup {
     flex: none;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 5;
+    height: 16.5rem;
   }
-
-  .tile-text .stage {
-    aspect-ratio: auto;
-    flex: none;
-    height: auto;
-    min-height: 4.75rem;
-  }
-
-  .tile-book .stage,
-  .tile-kamero .stage,
-  .tile-invites .stage,
-  .tile-admin .stage,
-  .tile-colleague .stage { min-height: 0; }
 
   .stage .device {
+    height: 100%;
     width: auto;
     max-width: 46%;
-    height: auto;
     align-items: center;
   }
 
-  .stage .device-shot img,
-  .stage img.device-shot {
-    width: 100%;
-    height: auto;
-    max-height: none;
+  .stage .device:nth-child(1),
+  .stage .device:nth-child(3) {
+    height: 92%;
   }
 
   .stage-phones .device:nth-child(n + 3),
@@ -2150,9 +2618,33 @@ img.device-shot {
 @media (max-width: 639px) {
   :root { --gutter: 1.25rem; }
 
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .industry-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    padding-bottom: 0.25rem;
+  }
+
+  .industry-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
   .cards {
     grid-template-columns: 1fr;
     gap: 1.15rem;
+  }
+
+  .stage-phones,
+  .stage-devices,
+  .stage-desk,
+  .stage-mockup {
+    height: 15.5rem;
   }
 
   .card h3,
@@ -2191,32 +2683,72 @@ img.device-shot {
 @media (min-width: 1024px) {
   .cards {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    gap: var(--gap);
   }
 
-  .cards {
-    grid-auto-rows: minmax(6.7rem, auto);
+  .cards > li { min-height: 0; }
+
+  .cards > li.tile-kamero { grid-column: 1 / span 7; }
+  .cards > li.tile-invites { grid-column: 8 / span 5; }
+  .cards > li.tile-admin { grid-column: 1 / span 7; }
+  .cards > li.tile-lifesten { grid-column: 8 / span 5; }
+  .cards > li.tile-book { grid-column: 1 / span 4; }
+  .cards > li.tile-seven { grid-column: 5 / span 4; }
+  .cards > li.tile-moti { grid-column: 9 / span 4; }
+  .cards > li.tile-colleague { grid-column: 1 / span 7; }
+  .cards > li.tile-shyama { grid-column: 8 / span 5; }
+
+  .cards.cards--filtered {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21.5rem), 1fr));
   }
 
-  .cards > li { min-height: min-content; }
+  .cards.cards--filtered > li {
+    grid-column: auto;
+  }
 
-  .cards > li.tile-kamero { grid-column: 1 / span 8; grid-row: 1 / span 3; }
-  .cards > li.tile-invites { grid-column: 9 / span 4; grid-row: 1 / span 4; }
-  .cards > li.tile-admin { grid-column: 1 / span 8; grid-row: 4 / span 3; }
-  .cards > li.tile-moti { grid-column: 9 / span 4; grid-row: 5 / span 3; }
-  .cards > li.tile-lifesten { grid-column: 1 / span 5; grid-row: 7 / span 3; }
-  .cards > li.tile-book { grid-column: 6 / span 3; grid-row: 7 / span 3; }
-  .cards > li.tile-seven { grid-column: 9 / span 4; grid-row: 8 / span 2; }
-  .cards > li.tile-colleague { grid-column: 1 / span 7; grid-row: 10 / span 3; }
-  .cards > li.tile-shyama { grid-column: 8 / span 5; grid-row: 10 / span 3; }
+  .stage-phones,
+  .stage-devices,
+  .stage-desk {
+    height: 17.5rem;
+    container-type: size;
+  }
+
+  .stage-mockup {
+    height: 17.5rem;
+  }
+
+  .device-shot {
+    max-height: 100cqh;
+  }
+
+  .device-shot img,
+  img.device-shot {
+    max-height: 100cqh;
+  }
+
+  .device:nth-child(1) .device-shot img,
+  .device:nth-child(3) .device-shot img,
+  .device:nth-child(1) .device-shot,
+  .device:nth-child(3) .device-shot {
+    max-height: 92cqh;
+  }
 
   .tile-side .card {
     flex-direction: row;
   }
 
-  .tile-side .stage { order: 2; }
+  .tile-side .stage {
+    order: 2;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 20rem;
+    align-self: stretch;
+  }
+
   .tile-side .card-copy {
     order: 1;
-    flex: 0 0 36%;
+    flex: 0 0 38%;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;

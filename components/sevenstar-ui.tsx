@@ -27,43 +27,6 @@ export function SevenStarMiniCard() {
   );
 }
 
-export function SevenStarTilePreview() {
-  return (
-    <div className="seven-tile-phone" aria-hidden="true">
-      <div className="seven-tile-head">
-        <span>★ SEVENSTARFX</span>
-        <span className="seven-tile-badge">COPY</span>
-      </div>
-      <div className="seven-tile-card">
-        <span className="seven-tile-kicker">MASTER STRATEGY</span>
-        <strong>+153.0%</strong>
-        <span className="seven-tile-sub">17+ Followers · Autocopy</span>
-      </div>
-      <svg viewBox="0 0 120 34" className="seven-tile-chart">
-        <path
-          d="M2 30 L22 25 L42 27 L62 17 L82 19 L102 9 L118 4"
-          fill="none"
-          stroke="#f41617"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="118" cy="4" r="2.8" fill="#4ade80" />
-      </svg>
-      <div className="seven-tile-rows">
-        <div>
-          <span>EUR/USD</span>
-          <strong className="is-green">+0.34%</strong>
-        </div>
-        <div>
-          <span>XAU/USD</span>
-          <strong className="is-green">+1.12%</strong>
-        </div>
-      </div>
-    </div>
-  );
-}
-
 const QUOTES = [
   { pair: "EUR/USD", spread: "0.2", bid: "1.08412", ask: "1.08414", change: "+0.34%", up: true },
   { pair: "XAU/USD", spread: "1.4", bid: "2648.30", ask: "2648.44", change: "+1.12%", up: true },

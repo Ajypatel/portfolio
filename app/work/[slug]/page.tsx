@@ -3,11 +3,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ExternalLink } from "@/components/external-link";
 import { Frame } from "@/components/frame";
-import { ScreenStage } from "@/components/screen-stage";
-import { cardStage } from "@/lib/stage";
-import { Shot } from "@/components/shot";
+import { SevenStarBentoStage, ShyamaBentoStage } from "@/components/product-stages";
 import { SevenStarCopyTradingShowcase } from "@/components/sevenstar-ui";
+import { Shot } from "@/components/shot";
 import { getProject, projectIndex, projects, site } from "@/lib/content";
+import { caseShowcaseShots } from "@/lib/stage";
 import { toneFor } from "@/lib/theme";
 
 type Props = {
@@ -49,7 +49,7 @@ export default async function ProjectPage({ params }: Props) {
   const next = projects[(index + 1) % projects.length];
   const tone = toneFor(project.slug);
   const nextTone = toneFor(next.slug);
-  const hero = cardStage(project);
+  const showcaseShots = caseShowcaseShots(project);
   const groups: { label: string; shots: typeof project.shots }[] = [];
   for (const shot of project.shots) {
     const label = shot.group ?? "";
@@ -84,40 +84,78 @@ export default async function ProjectPage({ params }: Props) {
             color: tone.fg,
           }}
         >
-          <div className="wrap case-head">
-            <div className="case-crumbs">
-              <p className="section-index">
-                <Link href="/#work">Work</Link>
-                <span aria-hidden="true"> / </span>
-                {String(index + 1).padStart(2, "0")}
-                <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
-              </p>
-              <div className="case-badges">
-                <span className="case-badge-industry">{project.industry}</span>
-                {project.metric ? <span className="case-badge-metric">{project.metric}</span> : null}
+          <div className="wrap case-hero-grid">
+            <div className="case-head">
+              <div className="case-crumbs">
+                <p className="section-index">
+                  <Link href="/#work">Work</Link>
+                  <span aria-hidden="true"> / </span>
+                  {String(index + 1).padStart(2, "0")}
+                  <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
+                </p>
+                <div className="case-badges">
+                  <span className="case-badge-industry">{project.industry}</span>
+                  {project.metric ? <span className="case-badge-metric">{project.metric}</span> : null}
+                </div>
               </div>
+
+              <h1 id="content" tabIndex={-1}>
+                <em>{project.name}</em>
+              </h1>
+              <p className="case-summary">{project.summary}</p>
+              <p className="case-context">
+                {project.context}
+                <span aria-hidden="true"> · </span>
+                {project.surfaces.join(" / ")}
+              </p>
+              <ul className="tags" role="list">
+                {project.stack.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              {project.links.length > 0 ? (
+                <div className="case-hero-links">
+                  {project.links.map((link) => (
+                    <ExternalLink key={link.href} href={link.href} className="case-link-pill">
+                      {link.label} ↗
+                    </ExternalLink>
+                  ))}
+                </div>
+              ) : null}
             </div>
 
-            <h1 id="content" tabIndex={-1}>
-              <em>{project.name}</em>
-            </h1>
-            <p className="case-summary">{project.summary}</p>
-            <p className="case-context">
-              {project.context}
-              <span aria-hidden="true"> · </span>
-              {project.surfaces.join(" / ")}
-            </p>
-            <ul className="tags" role="list">
-              {project.stack.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-          </div>
-          {hero ? (
-            <div className="wrap case-hero-stage">
-              <ScreenStage shots={hero.shots} kind={hero.kind} priority />
+            <div className="case-hero-showcase">
+              {showcaseShots.length > 0 ? (
+                <ul
+                  className={`case-showcase-grid ${showcaseShots.length === 5 ? "case-showcase-grid--5" : ""}`}
+                  role="list"
+                  aria-label={`${project.name} product screen highlights`}
+                >
+                  {showcaseShots.map((shot, shotIndex) => (
+                    <li key={shot.src} className="case-showcase-item">
+                      <div className="case-showcase-frame">
+                        <Shot
+                          shot={shot}
+                          sizes="(min-width: 1024px) 180px, 140px"
+                          priority={shotIndex < 2}
+                          eager
+                          className="case-showcase-shot"
+                        />
+                      </div>
+                      <span className="case-showcase-cap">
+                        {shot.group ? `${shot.group} · ` : ""}
+                        {String(shotIndex + 1).padStart(2, "0")}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              ) : project.slug === "sevenstarfx" ? (
+                <SevenStarBentoStage detailed />
+              ) : (
+                <ShyamaBentoStage detailed />
+              )}
             </div>
-          ) : null}
+          </div>
         </header>
 
         {project.cover ? (

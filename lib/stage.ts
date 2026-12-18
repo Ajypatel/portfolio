@@ -66,3 +66,19 @@ export function cardStage(project: Project): { kind: StageKind; shots: Shot[] } 
   }
   return null;
 }
+
+export function caseShowcaseShots(project: Project): Shot[] {
+  if (project.slug === "kamero-invites") {
+    return fromProject(project, [0, 1, 2, 3, 5, 7], "App");
+  }
+  if (project.slug === "bookforsport") {
+    return [
+      ...fromProject(project, [1, 2, 3, 4], "App"),
+      ...fromProject(project, [0, 2], "Partner app"),
+    ];
+  }
+  if (project.slug === "colleague") {
+    return project.shots;
+  }
+  return project.shots.slice(0, 6);
+}
