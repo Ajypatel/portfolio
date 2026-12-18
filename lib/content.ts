@@ -555,39 +555,43 @@ export const projects: Project[] = [
     slug: "sevenstarfx",
     name: "SevenStarFx",
     industry: "Fintech & Trading",
-    metric: "Private release",
-    surfaces: ["Android", "iOS"],
+    metric: "120+ instruments · Copy Trading",
+    surfaces: ["Android", "iOS", "MT5 / REST"],
     summary: "Currency and copy-trading.",
     overview:
-      "SevenStarFx is a high-frequency currency and copy-trading mobile application built at Clevero Technology. Engineered for responsive market watchlists, copy-trading account management, and fluid 60fps UI transitions under continuous live quote updates.",
-    stack: ["Flutter", "REST APIs", "Custom animations"],
+      "Seven Star FX (sevenstarfx.com) is a multi-asset forex & CFD brokerage offering Copy Trading, PAMM Multi-Trader allocation, and 120+ trading instruments across currencies, metals, energies, global indices, and crypto with <15ms NDD execution. Built responsive Flutter trading dashboards, Master Trader mirroring flows, and live REST market feeds at Clevero Technology.",
+    stack: ["Flutter", "REST APIs", "Copy Trading", "Custom animations"],
     context: "Clevero Technology · Rajkot · May 2024 – September 2024",
     features: [
       {
-        title: "Live Currency Dashboards",
-        detail: "Responsive trading pairs and market charts hydrated from low-latency REST APIs.",
+        title: "Master Trader Copy-Trading Feed",
+        detail: "Discover strategy providers ranked by Return Total (%), Max Profit (%), Followers, and Performance Fee (%) with one-tap Follow & live Autocopying mirroring.",
       },
       {
-        title: "Copy-Trading Account Flows",
-        detail: "Account management, trader following, and portfolio visibility inside one modular Flutter flow.",
+        title: "Live Market Quotes (120+ Instruments)",
+        detail: "Real-time bid/ask spreads from 0.0 pips across Forex currencies, Metals, Energies, Indices, and Crypto hydrated via REST APIs.",
       },
       {
-        title: "Smooth Tick-Stream Animations",
-        detail: "Custom transitions isolated to granular widget boundaries so rapid market updates stay fluid.",
+        title: "PAMM & Multi-Account Scaling",
+        detail: "Configure proportional lot allocation, copy ratios, and risk management controls across mirrored follower accounts.",
+      },
+      {
+        title: "60fps Tick-Stream Animations",
+        detail: "Custom transitions isolated to granular widget boundaries so rapid price-tick dashboards stay responsive.",
       },
     ],
     architecture: {
       challenge:
-        "Keeping market chart animations and quote rows smooth when live REST payloads update at high frequency.",
+        "Keeping market watchlists, profit-percentage badges, and chart animations smooth when live REST payloads update continuously.",
       solution:
-        "Designed modular Flutter state boundaries isolating rapid tick updates from layout-heavy screen trees.",
+        "Designed modular Flutter state boundaries isolating rapid tick updates and copy-trade status polling from layout-heavy screen trees.",
       outcome:
-        "Delivered responsive trading and copy-trading interfaces for Clevero Technology.",
+        "Delivered responsive trading, copy-trading, and account management mobile screens for Clevero Technology.",
     },
     bullets: [
       "Built responsive Flutter trading dashboards, account management flows, and market data visualizations integrated with REST APIs.",
     ],
-    links: [],
+    links: [{ label: "Website", href: "https://www.sevenstarfx.com/" }],
     shots: [],
   },
   {

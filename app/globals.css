@@ -1382,6 +1382,368 @@ em {
   }
 }
 
+/* SevenStarFx Copy-Trading Mini Card & 3-Screen Showcase */
+.seven-mini {
+  display: grid;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1 1 auto;
+  max-width: 14.5rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.85rem;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 71, 71, 0.35);
+}
+
+.seven-mini-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.seven-mini-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff5f5;
+}
+
+.seven-mini-pill {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.58rem;
+  font-weight: 600;
+  padding: 0.12rem 0.4rem;
+  border-radius: 999px;
+  background: rgba(75, 193, 144, 0.18);
+  color: #4bc190;
+  border: 1px solid rgba(75, 193, 144, 0.4);
+}
+
+.seven-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.seven-mini-stats span {
+  display: block;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.56rem;
+  color: rgba(255, 245, 245, 0.65);
+}
+
+.seven-mini-stats strong {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #ff6b6b;
+}
+
+.case-seven-ui {
+  padding-top: clamp(2.25rem, 4.5vw, 3.5rem);
+}
+
+.seven-ui-head h2 {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #5c614f;
+}
+
+.seven-ui-note {
+  max-width: 44rem;
+  font-size: 0.92rem;
+  color: #4a4e42;
+}
+
+.seven-phones {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.2rem;
+}
+
+@media (min-width: 900px) {
+  .seven-phones {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.seven-phone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem;
+  border-radius: 1.6rem;
+  background: #ffffff;
+  color: #212529;
+  border: 4px solid #1b1819;
+  box-shadow: 0 22px 44px -16px rgba(14, 15, 12, 0.25);
+}
+
+.seven-phone-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid #eceef2;
+}
+
+.seven-brand-mark {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #111111;
+}
+
+.seven-tag-red,
+.seven-tag-mint,
+.seven-tag-muted {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+}
+
+.seven-tag-red {
+  background: #ffebeb;
+  color: #c91213;
+}
+
+.seven-tag-mint {
+  background: #e6f7ef;
+  color: #137a52;
+}
+
+.seven-tag-muted {
+  background: #f2f4f6;
+  color: #555555;
+}
+
+.seven-trader-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 0.85rem;
+  border-radius: 1rem;
+  background: #f5f6fa;
+  border: 1px solid #e6e8ef;
+}
+
+.seven-trader-top {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.seven-avatar {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: #f41617;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.seven-trader-name {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.seven-trader-sub {
+  font-size: 0.72rem;
+  color: #666666;
+}
+
+.seven-follow-btn {
+  margin-left: auto;
+  border: 1px solid #f41617;
+  background: #f41617;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seven-follow-btn.is-active {
+  background: #137a52;
+  border-color: #137a52;
+}
+
+.seven-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.seven-metrics-grid dt {
+  font-size: 0.66rem;
+  color: #666666;
+}
+
+.seven-metrics-grid dd {
+  margin: 0.08rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #111111;
+}
+
+.seven-metrics-grid dd.is-green,
+.seven-quote-row span.is-green {
+  color: #137a52;
+}
+
+.seven-quote-row span.is-red {
+  color: #c91213;
+}
+
+.seven-sparkline {
+  width: 100%;
+  height: auto;
+}
+
+.seven-risk-box {
+  padding: 0.75rem;
+  border-radius: 0.9rem;
+  background: #fff5f5;
+  border: 1px solid #ffd5d5;
+}
+
+.seven-risk-label {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  color: #7a1c1c;
+  margin-bottom: 0.45rem;
+}
+
+.seven-risk-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.seven-risk-pill {
+  border: 1px solid #e5b8b8;
+  background: #ffffff;
+  color: #333333;
+  border-radius: 0.55rem;
+  padding: 0.35rem 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.seven-risk-pill.is-selected {
+  background: #f41617;
+  border-color: #f41617;
+  color: #ffffff;
+}
+
+.seven-mirror-stack {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.seven-follower-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  padding: 0.8rem;
+  border-radius: 0.95rem;
+  background: #f5f6fa;
+  border: 1px solid #e6e8ef;
+}
+
+.seven-follower-name {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #111111;
+}
+
+.seven-follower-meta {
+  font-size: 0.72rem;
+  color: #555555;
+}
+
+.seven-auto-badge {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.62rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #f41617;
+  color: #ffffff;
+}
+
+.seven-quotes-table {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.seven-quotes-hdr,
+.seven-quote-row {
+  display: grid;
+  grid-template-columns: 1.2fr 0.6fr 1fr;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.76rem;
+}
+
+.seven-quotes-hdr {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.64rem;
+  text-transform: uppercase;
+  color: #666666;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid #eceef2;
+}
+
+.seven-quote-row {
+  padding: 0.55rem 0.65rem;
+  border-radius: 0.7rem;
+  background: #f5f6fa;
+}
+
+.seven-quote-row strong {
+  display: block;
+  color: #111111;
+}
+
+.seven-quote-row span {
+  font-family: var(--font-plex), ui-monospace, monospace;
+  font-size: 0.68rem;
+}
+
+.seven-spread {
+  text-align: center;
+  font-weight: 600;
+  color: #333333;
+}
+
+.seven-bidask {
+  text-align: right;
+  display: grid;
+  font-weight: 600;
+  color: #111111;
+}
+
 .case-cover figcaption,
 .case-note {
   max-width: 40rem;

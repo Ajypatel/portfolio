@@ -6,6 +6,7 @@ import { Frame } from "@/components/frame";
 import { ScreenStage } from "@/components/screen-stage";
 import { cardStage } from "@/lib/stage";
 import { Shot } from "@/components/shot";
+import { SevenStarCopyTradingShowcase } from "@/components/sevenstar-ui";
 import { getProject, projectIndex, projects, site } from "@/lib/content";
 import { toneFor } from "@/lib/theme";
 
@@ -149,6 +150,8 @@ export default async function ProjectPage({ params }: Props) {
             </div>
           </section>
         ) : null}
+
+        {project.slug === "sevenstarfx" ? <SevenStarCopyTradingShowcase /> : null}
 
         {groups.map((group) => (
           <div key={group.label || "screens"} className="wrap case-gallery">

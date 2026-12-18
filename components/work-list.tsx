@@ -2,6 +2,7 @@ import Link from "next/link";
 import { projects } from "@/lib/content";
 import { cardStage } from "@/lib/stage";
 import { ScreenStage } from "@/components/screen-stage";
+import { SevenStarMiniCard } from "@/components/sevenstar-ui";
 import { toneFor } from "@/lib/theme";
 
 const tileClass: Record<string, string> = {
@@ -18,19 +19,7 @@ const tileClass: Record<string, string> = {
 
 function TextTileMotif({ slug }: { slug: string }) {
   if (slug === "sevenstarfx") {
-    return (
-      <svg className="type-motif" viewBox="0 0 180 48" aria-hidden="true">
-        <path
-          d="M6 38 L32 30 L56 34 L84 18 L112 22 L140 10 L174 6"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2.2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <circle cx="174" cy="6" r="3.5" fill="currentColor" />
-      </svg>
-    );
+    return <SevenStarMiniCard />;
   }
   if (slug === "colleague") {
     return (
