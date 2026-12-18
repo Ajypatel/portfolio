@@ -13,7 +13,7 @@ const tileClass: Record<string, string> = {
   bookforsport: "tile-book",
   moti: "tile-moti",
   sevenstarfx: "tile-seven tile-text",
-  colleague: "tile-colleague tile-text",
+  colleague: "tile-colleague tile-side",
   shyama: "tile-shyama tile-text",
 };
 

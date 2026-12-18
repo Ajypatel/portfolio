@@ -86,6 +86,7 @@ export type Project = {
   bullets: string[];
   links: LinkItem[];
   shots: Shot[];
+  galleryNote?: string;
   cover?: Shot;
   coverCaption?: string;
 };
@@ -265,6 +266,44 @@ const motiShots = phoneShots(
   "Moti",
   zip(Array(8).fill(315), Array(8).fill(675), numbered(8)),
 );
+
+const colleagueShots: Shot[] = [
+  {
+    src: "/projects/colleague/gallery/01.jpg",
+    width: 738,
+    height: 1600,
+    alt: "Rider app live map with current location pin and pickup/drop-off selection.",
+    group: "Rider app",
+  },
+  {
+    src: "/projects/colleague/gallery/02.jpg",
+    width: 738,
+    height: 1600,
+    alt: "Rider app vehicle category selector with fares, ETAs, and Confirm Your Ride CTA.",
+    group: "Rider app",
+  },
+  {
+    src: "/projects/colleague/gallery/03.jpg",
+    width: 738,
+    height: 1600,
+    alt: "Rider app ride confirmation modal showing driver ETA and route summary.",
+    group: "Rider app",
+  },
+  {
+    src: "/projects/colleague/gallery/04.jpg",
+    width: 738,
+    height: 1600,
+    alt: "Driver app live dispatch screen at pickup location with Verify PIN action.",
+    group: "Driver app",
+  },
+  {
+    src: "/projects/colleague/gallery/05.jpg",
+    width: 738,
+    height: 1600,
+    alt: "Driver app verified ride state ready to start trip.",
+    group: "Driver app",
+  },
+];
 
 export const projects: Project[] = [
   {
@@ -683,7 +722,9 @@ export const projects: Project[] = [
       "Developed rider and driver booking and live tracking flows using WebSockets, and contributed to AR-based navigation.",
     ],
     links: [],
-    shots: [],
+    shots: colleagueShots,
+    galleryNote:
+      "Representative MIT-licensed Flutter Uber-clone UI screens (SujitChanda-VirtualEmployee/Travel-App-User & Travel-App-Driver) illustrating Rider & Driver booking flows; original private client screenshots are not publicly released.",
   },
   {
     slug: "shyama",

@@ -153,9 +153,12 @@ export default async function ProjectPage({ params }: Props) {
 
         {project.slug === "sevenstarfx" ? <SevenStarCopyTradingShowcase /> : null}
 
-        {groups.map((group) => (
+        {groups.map((group, groupIndex) => (
           <div key={group.label || "screens"} className="wrap case-gallery">
             {group.label ? <h2>{group.label}</h2> : <h2 className="sr-only">Screens</h2>}
+            {groupIndex === 0 && project.galleryNote ? (
+              <p className="case-gallery-note">{project.galleryNote}</p>
+            ) : null}
             <ul className="gallery" role="list">
               {group.shots.map((shot, shotIndex) => (
                 <li key={shot.src}>

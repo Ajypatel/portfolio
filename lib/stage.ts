@@ -61,5 +61,8 @@ export function cardStage(project: Project): { kind: StageKind; shots: Shot[] } 
       ),
     };
   }
+  if (project.slug === "colleague") {
+    return { kind: "phones", shots: fromProject(project, [0, 1, 3]) };
+  }
   return null;
 }

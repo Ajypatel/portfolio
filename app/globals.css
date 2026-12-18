@@ -786,7 +786,8 @@ em {
 }
 .tile-kamero .device,
 .tile-invites .device,
-.tile-admin .device { max-width: 34%; height: 100%; }
+.tile-admin .device,
+.tile-colleague .device { max-width: 34%; height: 100%; }
 
 @media (min-width: 1024px) {
   /* Size container so screenshots can be capped with container units. Firefox
@@ -800,7 +801,8 @@ em {
     max-height: 100cqh;
   }
 
-  .device-shot img {
+  .device-shot img,
+  img.device-shot {
     width: auto;
     height: auto;
     max-width: 100%;
@@ -831,7 +833,8 @@ em {
   display: block;
 }
 
-.device-shot img {
+.device-shot img,
+img.device-shot {
   display: block;
   width: auto;
   height: auto;
@@ -1745,9 +1748,11 @@ em {
 }
 
 .case-cover figcaption,
+.case-gallery-note,
 .case-note {
-  max-width: 40rem;
-  margin-top: 0.75rem;
+  max-width: 46rem;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
   color: #4e5146;
 }
 
@@ -1859,7 +1864,8 @@ em {
   .tile-book .stage,
   .tile-kamero .stage,
   .tile-invites .stage,
-  .tile-admin .stage { min-height: 0; }
+  .tile-admin .stage,
+  .tile-colleague .stage { min-height: 0; }
 
   .stage .device {
     width: auto;
@@ -1868,7 +1874,8 @@ em {
     align-items: center;
   }
 
-  .stage .device-shot img {
+  .stage .device-shot img,
+  .stage img.device-shot {
     width: 100%;
     height: auto;
     max-height: none;
@@ -2023,8 +2030,8 @@ em {
   .cards > li.tile-lifesten { grid-column: 1 / span 5; grid-row: 7 / span 3; }
   .cards > li.tile-book { grid-column: 6 / span 3; grid-row: 7 / span 3; }
   .cards > li.tile-seven { grid-column: 9 / span 4; grid-row: 8 / span 2; }
-  .cards > li.tile-colleague { grid-column: 1 / span 7; grid-row: 10 / span 2; }
-  .cards > li.tile-shyama { grid-column: 8 / span 5; grid-row: 10 / span 2; }
+  .cards > li.tile-colleague { grid-column: 1 / span 7; grid-row: 10 / span 3; }
+  .cards > li.tile-shyama { grid-column: 8 / span 5; grid-row: 10 / span 3; }
 
   .tile-side .card {
     flex-direction: row;
