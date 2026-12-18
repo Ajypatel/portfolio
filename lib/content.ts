@@ -60,12 +60,29 @@ export type LinkItem = {
   href: string;
 };
 
+export type FeatureItem = {
+  title: string;
+  detail: string;
+};
+
+export type ArchitectureBreakdown = {
+  challenge: string;
+  solution: string;
+  outcome: string;
+};
+
 export type Project = {
   slug: string;
   name: string;
+  industry: string;
+  metric?: string;
+  surfaces: string[];
   summary: string;
+  overview: string;
   stack: string[];
   context: string;
+  features: FeatureItem[];
+  architecture: ArchitectureBreakdown;
   bullets: string[];
   links: LinkItem[];
   shots: Shot[];
@@ -253,9 +270,40 @@ export const projects: Project[] = [
   {
     slug: "kamero",
     name: "Kamero",
+    industry: "AI & Event Tech",
+    metric: "900K+ installs · 70+ brands",
+    surfaces: ["Android", "iOS", "QR Web Galleries"],
     summary: "AI event photo sharing for photographer brands.",
+    overview:
+      "Kamero is an AI-powered event photo delivery platform built for photographers, studios, and event organizers. Guests snap a quick selfie to pull up every photo they appear in across thousands of event shots, browse QR-accessible web or native apps, contribute guest uploads, and explore custom-branded studio portfolios (yourstudio.kamero.ai).",
     stack: ["Flutter", "Android", "iOS", "Facial recognition APIs", "CI/CD"],
     context: "Kamero · Ahmedabad · September 2024 – Present",
+    features: [
+      {
+        title: "Selfie Face-Recognition Discovery",
+        detail: "Guests take a selfie in-app and AI matches their face at 99.4% accuracy in seconds instead of scrolling huge event albums.",
+      },
+      {
+        title: "70+ White-Label Branded Apps",
+        detail: "Single Flutter codebase compiles branded Play Store & App Store listings with studio logos, portfolios, watermarks, and push notifications.",
+      },
+      {
+        title: "Kam-Sync & Multi-Level Privacy",
+        detail: "Supports live camera-to-cloud syncing, PIN protection, face-only privacy mode, invite-only access, and collaborative guest uploads.",
+      },
+      {
+        title: "AI Photo Enhancement & Web Links",
+        detail: "Instant QR web galleries for guests who prefer zero-install access alongside native iOS and Android experiences.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Maintaining feature parity and release velocity across 70+ separately branded iOS and Android apps without duplicating code.",
+      solution:
+        "Built flavor-driven white-label theming, dynamic brand config hydration, AI face-match discovery flows, and automated CI/CD multi-app release pipelines.",
+      outcome:
+        "Scaled to 900K+ combined installs across Google Play and the App Store with 99.4% face-match accuracy and a 4.6★ Google Play rating.",
+    },
     bullets: [
       "Scaled the Flutter apps for 70+ photographer brands with 900K+ installs across Google Play and the App Store, from one codebase.",
       "Integrated AI facial recognition APIs (99.4% accuracy) for event photo matching, sharing, and secure media delivery.",
@@ -273,9 +321,40 @@ export const projects: Project[] = [
   {
     slug: "kamero-invites",
     name: "Kamero Invites",
+    industry: "AI & Event Tech",
+    metric: "25 animated templates · 1080p",
+    surfaces: ["Android", "iOS", "iPadOS"],
     summary: "E-invite maker. 25 animated designs, rendered to video on the phone.",
+    overview:
+      "Kamero Invites is an offline-first digital invitation studio sharing 25 animated templates with invites.kamero.ai. Users customize wedding, engagement, and birthday invites with drag-and-pinch photo frames and render Square or 9:16 Story SD/HD 1080p MP4 videos right on their device — with zero server rendering and zero login required.",
     stack: ["Flutter", "GetX", "Android", "iOS", "iPad", "On-device video"],
     context: "Kamero · Ahmedabad · September 2024 – Present",
+    features: [
+      {
+        title: "25 Shared React-Powered Templates",
+        detail: "Searchable catalog by event category with Free & Premium filters (₹299 one-time IAP unlock + restore, no account needed).",
+      },
+      {
+        title: "Live WYSIWYG Editor & Photo Frames",
+        detail: "Real-time preview while editing names, dates, and venues, with multi-touch drag and pinch photo framing.",
+      },
+      {
+        title: "Virtual Render Clock & Frame Capture",
+        detail: "Deterministic virtual clock guarantees zero dropped frames even on slower phones using Android PixelCopy and iOS WKWebView snapshots.",
+      },
+      {
+        title: "Custom Native Video Encoder Plugin",
+        detail: "Encodes crisp Square & 9:16 Story 1080p videos natively via MediaCodec/MediaMuxer on Android and AVAssetWriter on iOS.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Exporting complex animated React web invitations into smooth 1080p MP4 videos directly on mobile hardware without frame drops or backend GPU costs.",
+      solution:
+        "Engineered a single-source template bundler driving a virtual render clock, capturing deterministic frames into custom MediaCodec and AVAssetWriter native encoders.",
+      outcome:
+        "Shipped live to Google Play and iOS/iPadOS with scripted TestFlight/Play releases, My Invites draft storage, and zero server render cost.",
+    },
     bullets: [
       "Flutter app for Android and iOS, with adaptive iPad layouts. It turns 25 animated invitation designs, shared with invites.kamero.ai, into videos rendered entirely on the device. No server and no login.",
       "Discover has search, categories, and a Free or Premium filter. The editor covers names, date, and venue, with a live preview and photo frames you can drag and pinch.",
@@ -296,9 +375,40 @@ export const projects: Project[] = [
   {
     slug: "kamero-admin",
     name: "Kamero Admin",
+    industry: "AI & Event Tech",
+    metric: "4 platforms · Rust FFI",
+    surfaces: ["Windows", "macOS", "Android", "iOS"],
     summary: "One Flutter codebase for desktop and Kamero Studio on Android and iOS.",
+    overview:
+      "Kamero Admin (shipping on mobile as Kamero Studio: Photographers) is the studio operations hub built from one Flutter codebase across Windows, macOS, Android, and iOS. Photographers create events, bulk-upload from desktop folders or iOS Files, track background progress on Dynamic Island, configure watermarks and print/photo pricing, and view gallery analytics.",
     stack: ["Flutter", "Riverpod", "go_router", "Dio", "freezed", "Rust"],
     context: "Kamero · Ahmedabad · September 2024 – Present",
+    features: [
+      {
+        title: "Desktop Folder Ingest & Mobile Bulk Upload",
+        detail: "Desktop picks one root folder and maps subfolders to albums; mobile uploads in bulk from phone galleries or iOS Files.",
+      },
+      {
+        title: "Resilient SQLite + R2 Multipart Queue",
+        detail: "Persistent asset-id queue supports pause/resume, Android foreground service, iOS Live Activity & Dynamic Island, and R2 chunked uploads (>20 MB).",
+      },
+      {
+        title: "Rust FFI Image Pipeline & EdDSA OTA",
+        detail: "Desktop builds run native Rust watermarks and EXIF processing via flutter_rust_bridge plus cryptographically verified OTA updates.",
+      },
+      {
+        title: "Studio Branding, Analytics & Custom Domains",
+        detail: "Share events via QR/app/web links, manage sell-photos pricing, export gallery analytics CSVs, and customize studio websites.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Photographers upload thousands of high-resolution venue photos over unreliable Wi-Fi from both studio laptops and mobile devices.",
+      solution:
+        "Unified Riverpod, go_router, Dio, and freezed across desktop and mobile — pairing just-in-time file prep, R2 multipart queues, native OS background progress, and Rust FFI.",
+      outcome:
+        "Production releases across Windows (.exe), macOS (.dmg), Google Play, and App Store backed by 42 automated test files.",
+    },
     bullets: [
       "One Flutter codebase ships Windows and macOS, and the mobile app Kamero Studio: Photographers, for photographers, studios, and admins who create and manage events. The platform picks the desktop or mobile entry.",
       "On mobile: events and albums, bulk photo upload from the phone or iOS Files, and a background upload queue with pause and resume, an Android foreground service, and iOS Live Activity and Dynamic Island progress.",
@@ -330,9 +440,40 @@ export const projects: Project[] = [
   {
     slug: "lifesten",
     name: "Lifesten Health",
+    industry: "Health & Wellness",
+    metric: "Mobile + Web Admin",
+    surfaces: ["Android", "iOS", "Web Admin"],
     summary: "Health and social wellness, on mobile and a web admin.",
+    overview:
+      "Built for Kigali-based health-tech company Lifesten Health, the platform gamifies daily physical, nutritional, and mental wellness to help prevent non-communicable diseases. Solely developed end-to-end across Flutter mobile apps, a role-based Flutter web admin, and Supabase backend — integrating 30-second optical facial wellness scans, wearable sync, and community challenges.",
     stack: ["Flutter", "Web admin", "Supabase", "Face scanning"],
     context: "1lint · Rajkot · June 2022 – May 2024",
+    features: [
+      {
+        title: "30-Second Transdermal Optical Face Scan",
+        detail: "Camera2-optimized facial blood-flow video scan delivering rapid wellness and heart-related insights for awareness and tracking.",
+      },
+      {
+        title: "Gamified Daily Challenges & Rewards",
+        detail: "Users earn points, partner vouchers, and discounts by completing fitness, nutrition, and mindfulness targets.",
+      },
+      {
+        title: "Social Communities & Content Hub",
+        detail: "Community feeds with posts, guided workouts, nutrition articles, video programmes, and leaderboard engagement.",
+      },
+      {
+        title: "Role-Based Web Admin & Supabase Stack",
+        detail: "Solely architected Postgres schema, authentication, storage buckets, real-time sync, and content moderation dashboard.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Shipping a multi-role health platform — mobile apps, optical wellness scanning, social community feeds, and moderation admin — as the sole engineer.",
+      solution:
+        "Unified Flutter codebase across mobile and web admin backed by Supabase Postgres, Row-Level Security, Storage, and real-time subscriptions.",
+      outcome:
+        "Launched globally on both Google Play and the Apple App Store with full community and wellness assessment workflows.",
+    },
     bullets: [
       "Solely developed the Flutter mobile apps, role-based web admin dashboard, and Supabase backend: schema, authentication, storage, and real-time sync.",
       "Delivered social community features (posts, articles, videos, comments) alongside automated face scanning, wellness assessments, and daily exercise tracking.",
@@ -352,9 +493,40 @@ export const projects: Project[] = [
   {
     slug: "bookforsport",
     name: "BookForSport",
+    industry: "Sports & Venue Booking",
+    metric: "4 store listings",
+    surfaces: ["Consumer App", "Partner App", "Supabase"],
     summary: "Sports venue booking for players and venue owners.",
+    overview:
+      "BookForSport ('PlayYourWay') is a two-sided sports venue marketplace serving players and turf/court owners across box cricket, football, pickleball, badminton, tennis, and padel. Independently engineered across the Consumer booking app, the zero-commission Venue Partner command center, and Supabase backend.",
     stack: ["Flutter", "Supabase", "RBAC", "Real-time sync"],
     context: "1lint · Rajkot · June 2022 – May 2024",
+    features: [
+      {
+        title: "Real-Time Court Discovery & Waitlists",
+        detail: "Players search nearby arenas by sport, compare ratings/amenities, book instant time slots, or join peak-hour waitlists.",
+      },
+      {
+        title: "Group Play & Smart Split Wallet",
+        detail: "Host private or open matches, split fees transparently via in-app smart wallet holds, and automate refunds on cancellations.",
+      },
+      {
+        title: "Partner Command Center & Analytics",
+        detail: "Venue owners manage multi-branch calendars, walk-in slots, staff permissions, promotional discounts, and monthly financial reports.",
+      },
+      {
+        title: "Role-Based Access Control (RBAC)",
+        detail: "Strict Supabase security policies separating players, venue owners, branch staff, and platform administrators.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Preventing double-bookings when concurrent players and venue staff modify court availability in real time across separate apps.",
+      solution:
+        "Built transactional Supabase slot reservation logic with real-time stream synchronization, RBAC policies, and dedicated Consumer & Partner apps.",
+      outcome:
+        "Shipped 4 production store listings across Google Play and the Apple App Store.",
+    },
     bullets: [
       "Independently built the consumer app, venue-owner app, and Supabase backend handling slot availability, reservations, and facility pricing.",
       "Implemented role-based access control for users, owners, and admins, and analytics dashboards for venue bookings and performance.",
@@ -382,9 +554,36 @@ export const projects: Project[] = [
   {
     slug: "sevenstarfx",
     name: "SevenStarFx",
+    industry: "Fintech & Trading",
+    metric: "Private release",
+    surfaces: ["Android", "iOS"],
     summary: "Currency and copy-trading.",
+    overview:
+      "SevenStarFx is a high-frequency currency and copy-trading mobile application built at Clevero Technology. Engineered for responsive market watchlists, copy-trading account management, and fluid 60fps UI transitions under continuous live quote updates.",
     stack: ["Flutter", "REST APIs", "Custom animations"],
     context: "Clevero Technology · Rajkot · May 2024 – September 2024",
+    features: [
+      {
+        title: "Live Currency Dashboards",
+        detail: "Responsive trading pairs and market charts hydrated from low-latency REST APIs.",
+      },
+      {
+        title: "Copy-Trading Account Flows",
+        detail: "Account management, trader following, and portfolio visibility inside one modular Flutter flow.",
+      },
+      {
+        title: "Smooth Tick-Stream Animations",
+        detail: "Custom transitions isolated to granular widget boundaries so rapid market updates stay fluid.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Keeping market chart animations and quote rows smooth when live REST payloads update at high frequency.",
+      solution:
+        "Designed modular Flutter state boundaries isolating rapid tick updates from layout-heavy screen trees.",
+      outcome:
+        "Delivered responsive trading and copy-trading interfaces for Clevero Technology.",
+    },
     bullets: [
       "Built responsive Flutter trading dashboards, account management flows, and market data visualizations integrated with REST APIs.",
     ],
@@ -394,9 +593,40 @@ export const projects: Project[] = [
   {
     slug: "moti",
     name: "Moti",
+    industry: "Mobility & On-Demand",
+    metric: "100K+ downloads",
+    surfaces: ["Android", "iOS"],
     summary: "Rides and deliveries. Formerly Paisha.",
+    overview:
+      "Moti (formerly Paisha) is an all-in-one super-app serving major Tanzanian cities including Dar es Salaam, Mwanza, Dodoma, and Arusha across ride-hailing (cars, Bajajis, Bodabodas), restaurant food delivery, supermarket groceries, pharmacy orders, electronics, and point-to-point parcel delivery.",
     stack: ["Flutter", "Java", "Swift"],
     context: "1lint · Rajkot · June 2022 – May 2024",
+    features: [
+      {
+        title: "Multi-Vehicle Ride Hailing",
+        detail: "Book cars, Bajajis, and Bodaboda motorcycle rides with live map tracking and ETA routing.",
+      },
+      {
+        title: "Food, Groceries & Pharmacy Commerce",
+        detail: "Unified marketplace spanning local kitchens, supermarkets, pharmacies, and retail shops.",
+      },
+      {
+        title: "On-Demand Parcel Dispatch",
+        detail: "Point-to-point courier scheduling and live driver navigation workflows.",
+      },
+      {
+        title: "Hybrid Flutter + Native Java/Swift",
+        detail: "Direct contributions across Dart UI, Android Java location services, and iOS Swift navigation modules.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Maintaining accurate background GPS location tracking and route navigation across mixed Flutter and native codebases.",
+      solution:
+        "Worked directly across Flutter, Android Java, and iOS Swift layers to stabilize live telemetry and delivery state flows.",
+      outcome:
+        "Scaled in production across Tanzania to 100K+ downloads on Google Play.",
+    },
     bullets: [
       "Contributed across Flutter, Java, and Swift codebases to enhance real-time location tracking, route navigation, and delivery workflows.",
     ],
@@ -415,9 +645,36 @@ export const projects: Project[] = [
   {
     slug: "colleague",
     name: "Colleague",
+    industry: "Mobility & On-Demand",
+    metric: "WebSockets · AR",
+    surfaces: ["Android", "iOS"],
     summary: "Rider and driver booking with live tracking.",
+    overview:
+      "Colleague is a SaaS ride-hailing platform connecting riders and drivers in real time. Built persistent WebSocket dispatch and live vehicle tracking flows alongside contributions to augmented-reality (AR) pickup navigation.",
     stack: ["Flutter", "WebSockets", "AR navigation"],
     context: "1lint · Rajkot · June 2022 – May 2024",
+    features: [
+      {
+        title: "Rider & Driver Booking Lifecycle",
+        detail: "End-to-end ride matching, driver acceptance, and live trip state transitions.",
+      },
+      {
+        title: "Persistent WebSocket Tracking",
+        detail: "Sub-second coordinate streaming with resilient reconnect handling on mobile networks.",
+      },
+      {
+        title: "AR-Assisted Pickup Navigation",
+        detail: "Contributed to camera-based AR directional overlays guiding riders toward approaching vehicles.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Synchronizing live driver coordinates and ride lifecycle states reliably over fluctuating mobile connections.",
+      solution:
+        "Implemented WebSocket event streams with reconnect backoff and integrated AR directional navigation views.",
+      outcome:
+        "Delivered complete rider/driver booking and AR-assisted pickup modules at 1lint.",
+    },
     bullets: [
       "Developed rider and driver booking and live tracking flows using WebSockets, and contributed to AR-based navigation.",
     ],
@@ -427,9 +684,32 @@ export const projects: Project[] = [
   {
     slug: "shyama",
     name: "Shyama",
+    industry: "E-Commerce",
+    metric: "Kotlin · Compose",
+    surfaces: ["Android (Native)"],
     summary: "E-commerce Android UI.",
+    overview:
+      "Shyama is a native Android e-commerce application crafted in Kotlin and Jetpack Compose, pairing a reusable Material Design component system with backend storefront and checkout APIs.",
     stack: ["Kotlin", "Jetpack Compose", "Material Design"],
     context: "1lint · Rajkot · June 2022 – May 2024",
+    features: [
+      {
+        title: "Reusable Jetpack Compose Kit",
+        detail: "Modular Material Design cards, product grids, and cart components built cleanly in Compose.",
+      },
+      {
+        title: "Backend Commerce Wiring",
+        detail: "Connected storefront views directly to inventory, cart, and order APIs.",
+      },
+    ],
+    architecture: {
+      challenge:
+        "Building a consistent, performant native Android storefront UI system with clean state separation.",
+      solution:
+        "Authored reusable Jetpack Compose primitives and Material Design tokens integrated with e-commerce REST services.",
+      outcome:
+        "Delivered a clean, modular native Android storefront architecture at 1lint.",
+    },
     bullets: [
       "Built reusable Material Design Android screens in Jetpack Compose and integrated them with the e-commerce services behind them.",
     ],

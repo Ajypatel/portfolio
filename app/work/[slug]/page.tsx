@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: Props) {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
     name: project.name,
-    description: project.summary,
+    description: project.overview,
     url: `${site.url}/work/${project.slug}`,
     author: { "@type": "Person", name: site.name, url: site.url },
   };
@@ -69,20 +69,43 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <Frame>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <article className={`case case-${project.slug}`}>
-        <header className="case-hero" style={{ background: tone.bg, color: tone.fg }}>
+      <article
+        className={`case case-${project.slug}`}
+        style={{
+          ["--accent" as string]: tone.accent,
+          ["--case-bg" as string]: tone.bg,
+        }}
+      >
+        <header
+          className="case-hero"
+          style={{
+            background: `radial-gradient(ellipse at 75% 10%, ${tone.soft} 0%, ${tone.bg} 70%)`,
+            color: tone.fg,
+          }}
+        >
           <div className="wrap case-head">
-            <p className="section-index">
-              <Link href="/#work">Work</Link>
-              <span aria-hidden="true"> / </span>
-              {String(index + 1).padStart(2, "0")}
-              <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
-            </p>
+            <div className="case-crumbs">
+              <p className="section-index">
+                <Link href="/#work">Work</Link>
+                <span aria-hidden="true"> / </span>
+                {String(index + 1).padStart(2, "0")}
+                <span className="case-count"> / {String(projects.length).padStart(2, "0")}</span>
+              </p>
+              <div className="case-badges">
+                <span className="case-badge-industry">{project.industry}</span>
+                {project.metric ? <span className="case-badge-metric">{project.metric}</span> : null}
+              </div>
+            </div>
+
             <h1 id="content" tabIndex={-1}>
               <em>{project.name}</em>
             </h1>
             <p className="case-summary">{project.summary}</p>
-            <p className="case-context">{project.context}</p>
+            <p className="case-context">
+              {project.context}
+              <span aria-hidden="true"> · </span>
+              {project.surfaces.join(" / ")}
+            </p>
             <ul className="tags" role="list">
               {project.stack.map((item) => (
                 <li key={item}>{item}</li>
@@ -108,6 +131,25 @@ export default async function ProjectPage({ params }: Props) {
           </figure>
         ) : null}
 
+        <section className="wrap case-overview" aria-labelledby="overview-title">
+          <h2 id="overview-title">Product overview</h2>
+          <p className="case-overview-text">{project.overview}</p>
+        </section>
+
+        {project.features.length > 0 ? (
+          <section className="wrap case-features" aria-labelledby="features-title">
+            <h2 id="features-title">Product capabilities</h2>
+            <div className="feature-grid">
+              {project.features.map((feat) => (
+                <article key={feat.title} className="feature-card">
+                  <h3>{feat.title}</h3>
+                  <p>{feat.detail}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        ) : null}
+
         {groups.map((group) => (
           <div key={group.label || "screens"} className="wrap case-gallery">
             {group.label ? <h2>{group.label}</h2> : <h2 className="sr-only">Screens</h2>}
@@ -127,8 +169,26 @@ export default async function ProjectPage({ params }: Props) {
           </div>
         ))}
 
+        <section className="wrap case-arch" aria-labelledby="arch-title">
+          <h2 id="arch-title">Engineering architecture</h2>
+          <div className="arch-grid">
+            <article className="arch-card">
+              <p className="arch-label">Challenge</p>
+              <p>{project.architecture.challenge}</p>
+            </article>
+            <article className="arch-card">
+              <p className="arch-label">Solution</p>
+              <p>{project.architecture.solution}</p>
+            </article>
+            <article className="arch-card arch-card-outcome">
+              <p className="arch-label">Outcome</p>
+              <p>{project.architecture.outcome}</p>
+            </article>
+          </div>
+        </section>
+
         <div className="wrap case-body">
-          <h2>Scope</h2>
+          <h2>Scope &amp; ownership</h2>
           <ul className="scope">
             {project.bullets.map((bullet) => (
               <li key={bullet}>{bullet}</li>

@@ -2,20 +2,21 @@ export type Tone = {
   bg: string;
   fg: string;
   accent: string;
+  soft: string;
 };
 
 export const tones: Record<string, Tone> = {
-  kamero: { bg: "#2a1464", fg: "#f4f0ff", accent: "#d6ff3c" },
-  "kamero-invites": { bg: "#4a1d8c", fg: "#f8f4ff", accent: "#f5b942" },
-  "kamero-admin": { bg: "#1a1428", fg: "#f6f1ea", accent: "#c4b5fd" },
-  lifesten: { bg: "#0c6e62", fg: "#f3fffc", accent: "#d6ff3c" },
-  bookforsport: { bg: "#ff5c1c", fg: "#1a0a00", accent: "#1a0a00" },
-  sevenstarfx: { bg: "#17150f", fg: "#f6edd4", accent: "#e7c15a" },
-  moti: { bg: "#ff4d2e", fg: "#1a0500", accent: "#1a0500" },
-  colleague: { bg: "#0e2f4d", fg: "#eef6ff", accent: "#8fd4ff" },
-  shyama: { bg: "#5c1848", fg: "#fff0f8", accent: "#ffb3df" },
+  kamero: { bg: "#261359", fg: "#f5f2ff", accent: "#f5b942", soft: "#3a2080" },
+  "kamero-invites": { bg: "#3b156e", fg: "#f8f4ff", accent: "#f5b942", soft: "#57219e" },
+  "kamero-admin": { bg: "#171326", fg: "#f6f1ea", accent: "#b89eff", soft: "#27203f" },
+  lifesten: { bg: "#0e2944", fg: "#f4f8fc", accent: "#ff8c24", soft: "#163b60" },
+  bookforsport: { bg: "#0a4a18", fg: "#f1fbf3", accent: "#65f07d", soft: "#106623" },
+  sevenstarfx: { bg: "#16140e", fg: "#f6edd4", accent: "#e7c15a", soft: "#242016" },
+  moti: { bg: "#c83218", fg: "#fff7f4", accent: "#ffd166", soft: "#e04024" },
+  colleague: { bg: "#11223d", fg: "#eef5ff", accent: "#7dd3fc", soft: "#193259" },
+  shyama: { bg: "#421134", fg: "#fff2f9", accent: "#f9a8d4", soft: "#5c1a49" },
 };
 
 export function toneFor(slug: string): Tone {
-  return tones[slug] ?? { bg: "#161616", fg: "#f4f1e8", accent: "#d6ff3c" };
+  return tones[slug] ?? { bg: "#161616", fg: "#f4f1e8", accent: "#d6ff3c", soft: "#232323" };
 }
