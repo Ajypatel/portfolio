@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import type { Project } from "./data/portfolio";
+import { useCallback, useEffect, useState } from "react";
+import { PROFILE, PROJECTS, type IndustryId, type Project } from "./data/portfolio";
 import { syncColorSchemeFromStorage } from "./utils/theme";
 import { TopBar } from "./components/TopBar";
 import { HeroStage } from "./components/HeroStage";
@@ -8,13 +8,32 @@ import { WorkFoundry } from "./components/WorkFoundry";
 import { ExperienceTimeline } from "./components/ExperienceTimeline";
 import { SkillsAndCredentials } from "./components/SkillsAndCredentials";
 import { ContactFooter } from "./components/ContactFooter";
-import { ProjectModal } from "./components/ProjectModal";
 import { CommandModal } from "./components/CommandModal";
+import { ProjectDetailsPage } from "./components/ProjectDetailsPage";
+
+function getProjectSlugFromPath(pathname: string): string | null {
+  const match = pathname.match(/^\/work\/([^/]+)\/?$/);
+  return match ? match[1] : null;
+}
 
 export function App() {
   const [activeSkill, setActiveSkill] = useState<string | null>(null);
-  const [inspected, setInspected] = useState<{ project: Project; screenIndex: number } | null>(null);
+  const [activeIndustry, setActiveIndustry] = useState<IndustryId | null>(null);
+  const [routeSlug, setRouteSlug] = useState<string | null>(() =>
+    getProjectSlugFromPath(window.location.pathname)
+  );
+  const [initialScreenIndex, setInitialScreenIndex] = useState(0);
   const [commandOpen, setCommandOpen] = useState(false);
+
+  const activeProject = routeSlug ? PROJECTS.find((p) => p.id === routeSlug) ?? null : null;
+
+  useEffect(() => {
+    if (activeProject) {
+      document.title = `${activeProject.name} — ${PROFILE.name}`;
+    } else {
+      document.title = `${PROFILE.name} — Flutter & Cross-Platform Engineer`;
+    }
+  }, [activeProject]);
 
   useEffect(() => {
     const unsync = syncColorSchemeFromStorage();
@@ -24,16 +43,43 @@ export function App() {
         setCommandOpen((prev) => !prev);
       }
     };
+    const onPopState = () => {
+      setRouteSlug(getProjectSlugFromPath(window.location.pathname));
+      setInitialScreenIndex(0);
+    };
+
     window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("popstate", onPopState);
     return () => {
       unsync();
       window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("popstate", onPopState);
     };
   }, []);
 
-  const handleInspectProject = (project: Project, initialScreen = 0) => {
-    setInspected({ project, screenIndex: initialScreen });
-  };
+  const openProjectPage = useCallback((project: Project, screenIdx = 0) => {
+    setInitialScreenIndex(screenIdx);
+    setRouteSlug(project.id);
+    const nextPath = `/work/${project.id}`;
+    if (window.location.pathname !== nextPath) {
+      window.history.pushState({ projectId: project.id }, "", nextPath);
+    }
+  }, []);
+
+  const navigateHomeSection = useCallback((hash?: string) => {
+    const wasOnProject = window.location.pathname !== "/";
+    if (wasOnProject) {
+      setRouteSlug(null);
+      window.history.pushState({}, "", hash ? `/${hash}` : "/");
+    }
+    requestAnimationFrame(() => {
+      if (hash) {
+        document.querySelector(hash)?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+  }, []);
 
   return (
     <div className="min-h-screen">
@@ -44,35 +90,45 @@ export function App() {
         Skip to work
       </a>
 
-      <TopBar onOpenCommand={() => setCommandOpen(true)} />
+      <TopBar
+        isProjectRoute={Boolean(activeProject)}
+        onNavigateHomeSection={navigateHomeSection}
+        onOpenCommand={() => setCommandOpen(true)}
+      />
 
-      <main>
-        <HeroStage onInspectProject={(p) => handleInspectProject(p, 0)} />
-        <BentoProof />
-        <WorkFoundry
-          activeSkill={activeSkill}
-          onClearSkill={() => setActiveSkill(null)}
-          onInspectProject={handleInspectProject}
+      {activeProject ? (
+        <ProjectDetailsPage
+          project={activeProject}
+          initialScreenIndex={initialScreenIndex}
+          onBackHome={() => navigateHomeSection("#work")}
+          onSelectProject={openProjectPage}
         />
-        <ExperienceTimeline />
-        <SkillsAndCredentials
-          activeSkill={activeSkill}
-          onSelectSkill={setActiveSkill}
-        />
-      </main>
+      ) : (
+        <main>
+          <HeroStage onOpenProject={(p) => openProjectPage(p, 0)} />
+          <BentoProof />
+          <WorkFoundry
+            activeSkill={activeSkill}
+            activeIndustry={activeIndustry}
+            onClearSkill={() => setActiveSkill(null)}
+            onSelectIndustry={setActiveIndustry}
+            onOpenProject={openProjectPage}
+          />
+          <ExperienceTimeline onOpenProject={(p) => openProjectPage(p, 0)} />
+          <SkillsAndCredentials
+            activeSkill={activeSkill}
+            onSelectSkill={setActiveSkill}
+          />
+        </main>
+      )}
 
       <ContactFooter />
-
-      <ProjectModal
-        project={inspected?.project ?? null}
-        initialScreenIndex={inspected?.screenIndex ?? 0}
-        onClose={() => setInspected(null)}
-      />
 
       <CommandModal
         open={commandOpen}
         onClose={() => setCommandOpen(false)}
-        onSelectProject={(p) => handleInspectProject(p, 0)}
+        onSelectProject={(p) => openProjectPage(p, 0)}
+        onNavigateSection={navigateHomeSection}
       />
     </div>
   );

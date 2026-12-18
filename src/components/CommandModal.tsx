@@ -8,9 +8,10 @@ interface CommandModalProps {
   open: boolean;
   onClose: () => void;
   onSelectProject: (project: Project) => void;
+  onNavigateSection: (hash: string) => void;
 }
 
-export function CommandModal({ open, onClose, onSelectProject }: CommandModalProps) {
+export function CommandModal({ open, onClose, onSelectProject, onNavigateSection }: CommandModalProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -62,7 +63,7 @@ export function CommandModal({ open, onClose, onSelectProject }: CommandModalPro
 
   const navigateToSection = (href: string) => {
     dialogRef.current?.close();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+    onNavigateSection(href);
   };
 
   return (

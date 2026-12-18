@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { ArrowDownRight, ChevronLeft, ChevronRight, Download, Mail, Maximize2, MapPin, Sparkles } from "lucide-react";
-import { PROFILE, PROJECTS, type Project } from "../data/portfolio";
+import { ArrowDownRight, ArrowRight, ChevronLeft, ChevronRight, Download, Mail, MapPin, Sparkles } from "lucide-react";
+import { INDUSTRIES, PROFILE, PROJECTS, type Project } from "../data/portfolio";
 
 interface HeroStageProps {
-  onInspectProject: (project: Project) => void;
+  onOpenProject: (project: Project) => void;
 }
 
 const STAGE_PROJECTS = PROJECTS.filter((p) => p.categories.includes("mobile") && p.screens.length > 0);
@@ -17,7 +17,7 @@ const SHORT_STAGE_LABELS: Record<string, string> = {
   moti: "Moti",
 };
 
-export function HeroStage({ onInspectProject }: HeroStageProps) {
+export function HeroStage({ onOpenProject }: HeroStageProps) {
   const [activeAppId, setActiveAppId] = useState<string>(STAGE_PROJECTS[0].id);
   const [screenIndex, setScreenIndex] = useState<number>(0);
 
@@ -36,7 +36,7 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
   };
 
   return (
-    <section id="top" className="relative mx-auto max-w-6xl px-4 pt-10 pb-14 sm:px-6 sm:pt-14 sm:pb-20">
+    <section id="top" className="relative mx-auto max-w-6xl px-4 pt-9 pb-12 sm:px-6 sm:pt-12 sm:pb-16">
       <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.95fr] lg:gap-12">
         <div>
           <div className="mb-5 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-xs text-[var(--muted)] sm:rounded-full">
@@ -50,15 +50,15 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
             </span>
           </div>
 
-          <h1 className="font-serif-display text-4xl font-medium tracking-tight text-[var(--ink)] sm:text-5xl lg:text-[3.35rem] lg:leading-[1.06]">
+          <h1 className="font-serif-display text-4xl font-medium tracking-tight text-[var(--ink)] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.06]">
             {PROFILE.headline}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base text-[var(--muted)] sm:text-lg leading-relaxed">
+          <p className="mt-4 max-w-xl text-base text-[var(--muted)] sm:text-[1.08rem] leading-relaxed">
             {PROFILE.subheadline}
           </p>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3">
+          <div className="mt-6 flex flex-wrap items-center gap-3">
             <a
               href={PROFILE.resumePath}
               download
@@ -78,26 +78,26 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
               href="#work"
               className="inline-flex items-center gap-1.5 rounded-xl px-3 py-2.5 text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)] no-underline"
             >
-              <span>All {PROJECTS.length} projects</span>
+              <span>Browse {PROJECTS.length} products</span>
               <ArrowDownRight className="h-4 w-4" aria-hidden="true" />
             </a>
           </div>
 
-          <dl className="mt-9 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-6 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-4 border-t border-[var(--line)] pt-5 sm:grid-cols-3">
             <div>
               <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                Product Depth
+                Product Experience
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
-                4+ yrs · 10 shipped products
+                4+ yrs · Product Teams
               </dd>
             </div>
             <div>
               <dt className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                Versatility
+                Domain Breadth
               </dt>
               <dd className="mt-1 text-sm font-medium text-[var(--ink)]">
-                Mobile · Desktop · Native · DB
+                {INDUSTRIES.length} Industries · {PROJECTS.length} Products
               </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
@@ -111,31 +111,46 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
           </dl>
         </div>
 
-        {/* Interactive Mobile Device Stage */}
+        {/* Interactive Brand-Themed Mobile Device Stage */}
         <div className="relative mx-auto w-full max-w-md">
           <div
-            className="pointer-events-none absolute -inset-4 rounded-[2.5rem] opacity-35 blur-2xl"
+            className="pointer-events-none absolute -inset-4 rounded-[2.5rem] opacity-40 blur-2xl transition-colors duration-300"
             style={{
-              background: `radial-gradient(circle at 50% 45%, ${activeProject.accent}, transparent 68%)`,
+              background: `radial-gradient(circle at 35% 35%, ${activeProject.accent}, transparent 62%), radial-gradient(circle at 75% 70%, ${activeProject.accentSecondary}, transparent 65%)`,
             }}
             aria-hidden="true"
           />
 
-          <div className="surface-card relative rounded-[2rem] p-4 sm:p-5">
-            <div className="mb-3 flex items-center justify-between gap-2">
+          <div
+            className="surface-card relative overflow-hidden rounded-[2rem] p-4 sm:p-5"
+            style={{
+              borderColor: `color-mix(in srgb, ${activeProject.accent} 32%, var(--line))`,
+            }}
+          >
+            {/* Brand gradient hairline */}
+            <div
+              className="absolute inset-x-0 top-0 h-1"
+              style={{
+                background: `linear-gradient(90deg, ${activeProject.accent}, ${activeProject.accentSecondary})`,
+              }}
+              aria-hidden="true"
+            />
+
+            <div className="mb-3 flex items-center justify-between gap-2 pt-0.5">
               <div className="flex items-center gap-2">
-                <Sparkles className="h-3.5 w-3.5 text-[var(--accent)]" aria-hidden="true" />
+                <Sparkles className="h-3.5 w-3.5" style={{ color: activeProject.accent }} aria-hidden="true" />
                 <span className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
-                  Interactive App Stage
+                  {activeProject.industryLabel}
                 </span>
               </div>
               <button
                 type="button"
-                onClick={() => onInspectProject(activeProject)}
-                className="inline-flex items-center gap-1 rounded-lg border border-[var(--line)] bg-[var(--surface-raised)] px-2.5 py-1 text-xs font-medium text-[var(--ink)] transition-colors hover:border-[var(--accent)] cursor-pointer"
+                onClick={() => onOpenProject(activeProject)}
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-white transition-opacity hover:opacity-90 cursor-pointer"
+                style={{ background: activeProject.accent }}
               >
-                <Maximize2 className="h-3 w-3" aria-hidden="true" />
-                <span>Inspect</span>
+                <span>Full Details</span>
+                <ArrowRight className="h-3 w-3" aria-hidden="true" />
               </button>
             </div>
 
@@ -149,9 +164,18 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
                     type="button"
                     onClick={() => selectApp(project.id)}
                     aria-pressed={selected}
-                    className={`truncate rounded-lg px-1.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                    style={
                       selected
-                        ? "bg-[var(--surface)] text-[var(--ink)] shadow-xs"
+                        ? {
+                            background: `color-mix(in srgb, ${project.accent} 16%, var(--surface))`,
+                            borderColor: `color-mix(in srgb, ${project.accent} 45%, transparent)`,
+                            color: "var(--ink)",
+                          }
+                        : undefined
+                    }
+                    className={`truncate rounded-lg border border-transparent px-1.5 py-1.5 text-[11px] font-medium transition-colors cursor-pointer ${
+                      selected
+                        ? "shadow-xs"
                         : "text-[var(--muted)] hover:text-[var(--ink)]"
                     }`}
                   >
@@ -176,12 +200,11 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
                 className="relative w-[228px] sm:w-[252px] rounded-[2.25rem] border-[5px] border-zinc-800 bg-zinc-950 px-1.5 pt-4 pb-2"
                 style={{ boxShadow: "var(--shadow-phone)" }}
               >
-                {/* Top bezel speaker slit (above screen, never overlaps screenshot) */}
                 <div
                   className="mx-auto mb-2 h-1 w-12 rounded-full bg-zinc-700/80"
                   aria-hidden="true"
                 />
-                <div className="flex h-[396px] sm:h-[436px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-zinc-950">
+                <div className="flex h-[392px] sm:h-[428px] w-full items-center justify-center overflow-hidden rounded-[1.5rem] bg-zinc-950">
                   <img
                     src={currentScreen.src}
                     alt={currentScreen.alt}
@@ -204,7 +227,6 @@ export function HeroStage({ onInspectProject }: HeroStageProps) {
               </button>
             </div>
 
-            {/* Stage Footer Caption */}
             <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--line)] pt-3">
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-[var(--ink)]">{activeProject.name}</p>
