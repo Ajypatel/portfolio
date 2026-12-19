@@ -35,7 +35,7 @@ export function QrBadge({ url, label, size = 84 }: QrBadgeProps) {
   if (!svgMarkup) return null;
 
   return (
-    <div className="inline-flex items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] p-2.5 pr-4">
+    <div className="inline-flex max-w-full items-center gap-3 rounded-xl border border-[var(--line)] bg-[var(--surface-raised)] p-2.5 pr-4">
       <div
         className="shrink-0 overflow-hidden rounded-lg bg-white p-1 shadow-xs [&>svg]:block [&>svg]:h-full [&>svg]:w-full"
         style={{ width: size + 8, height: size + 8 }}

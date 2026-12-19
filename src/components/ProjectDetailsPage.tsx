@@ -115,8 +115,8 @@ export function ProjectDetailsPage({
           aria-hidden="true"
         />
 
-        <div className="relative grid gap-6 lg:grid-cols-[1.45fr_0.85fr] lg:items-center">
-          <div>
+        <div className="relative grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,0.85fr)] lg:items-center">
+          <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="font-mono-code rounded-full px-2.5 py-0.5 text-xs font-semibold text-white"
@@ -162,7 +162,7 @@ export function ProjectDetailsPage({
             </div>
           </div>
 
-          <div className="flex flex-col items-start gap-4 lg:items-end">
+          <div className="flex min-w-0 flex-col items-start gap-4 lg:items-end">
             <div className="w-full rounded-2xl border border-[var(--line)] bg-[var(--surface-raised)] p-4">
               <p className="font-mono-code text-[11px] uppercase tracking-wider text-[var(--muted)]">
                 Target Surfaces
@@ -201,7 +201,7 @@ export function ProjectDetailsPage({
 
       {/* Interactive Screenshots / Architecture Visual Stage */}
       {filteredScreens.length > 0 && activeScreen && (
-        <section aria-label="Product screens" className="mt-8 grid gap-6 lg:grid-cols-[0.9fr_1.3fr]">
+        <section aria-label="Product screens" className="mt-8 grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.3fr)]">
           <div
             className="surface-card flex flex-col items-center rounded-3xl p-5"
             style={{

@@ -10,7 +10,7 @@
   "github": "https://github.com/Ajypatel",
   "resume": "https://ajypatel.com/ajay-piparva-resume.pdf",
   "availability": "Open to remote and product-company roles from January 2027.",
-  "summary": "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
+  "summary": "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating native Kotlin & Swift SDKs, Rust FFI, and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
   "languages": ["English", "Gujarati", "Hindi"],
   "experience": [
     {
@@ -35,7 +35,7 @@
       "location": "Rajkot",
       "start": "2022-06",
       "end": "2024-05",
-      "summary": "Lifesten Health, BookForSport, Paisha, Colleague, and Shyama. Flutter and Supabase full stack, plus Kotlin, Java, and Swift."
+      "summary": "Lifesten Health, BookForSport, Paisha, Colleague, and Shyama. Flutter and Supabase full stack, plus native Kotlin & Swift SDK integration, Java, and Swift."
     }
   ],
   "work": [
@@ -66,7 +66,7 @@
     },
     {
       "name": "Lifesten Health",
-      "summary": "Flutter mobile and web admin, Supabase, face scanning and wellness tracking.",
+      "summary": "Flutter mobile apps and web admin, Supabase, native Kotlin & Swift SDK integration, face scanning, and wellness tracking.",
       "url": "https://ajypatel.com/work/lifesten",
       "playStore": "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth",
       "appStore": "https://apps.apple.com/in/app/lifesten-health/id6447431354"
@@ -108,7 +108,7 @@
     "languages": ["Dart", "Kotlin", "TypeScript", "Swift", "Rust", "Java"],
     "state": ["Riverpod", "BLoC", "Provider", "GetX"],
     "backend": ["Supabase", "Firebase", "SQLite", "REST", "WebSockets"],
-    "architecture": ["White-label", "CI/CD", "Rust FFI", "EdDSA OTA", "RBAC", "Git"]
+    "architecture": ["Native SDKs (Kotlin & Swift)", "White-label", "CI/CD", "Rust FFI", "EdDSA OTA", "RBAC", "Git"]
   },
   "education": [
     "Android Development Course (Kotlin specialization), Tops Technologies, Rajkot, May 2022",

@@ -103,7 +103,7 @@ export const INDUSTRIES: IndustryMeta[] = [
     label: "Health & Wellness",
     shortLabel: "HealthTech",
     accent: "#10b981",
-    summary: "Optical facial wellness scanning, habit gamification & community care.",
+    summary: "Native Kotlin & Swift SDK integration in Flutter, optical wellness scanning & community care.",
   },
   {
     id: "sports-tech",
@@ -152,7 +152,7 @@ export const PROFILE = {
   availableFrom: "Available January 2027",
   headline: "Self-taught builder shipping products that live in 900K+ pockets.",
   subheadline:
-    "4+ years of product-based engineering across 6 industries. Self-learned, deeply motivated, and ready to build whatever the product requires across Flutter, Swift/Kotlin, Rust FFI, desktop, and Supabase.",
+    "4+ years of product-based engineering across 6 industries. Self-learned, deeply motivated, and ready to build whatever the product requires across Flutter, Kotlin/Swift SDK bridges, Rust FFI, desktop, and Supabase.",
   mindset: {
     eyebrow: "01 — Why Hire Ajay",
     title: "Self-learned. Versatile. Product-driven.",
@@ -168,7 +168,7 @@ export const PROFILE = {
         id: "versatile",
         title: "Ready for Anything Required",
         detail:
-          "Fluent across Dart, Swift, Kotlin, Java, Rust, and SQL — owning mobile UI, native bridges, desktop queues, or backend RBAC.",
+          "Fluent across Dart, Swift, Kotlin, Java, Rust, and SQL — owning mobile UI, native Kotlin & Swift SDK bridges, desktop queues, or backend RBAC.",
       },
       {
         id: "product-depth",
@@ -260,14 +260,15 @@ export const EXPERIENCE: ExperienceItem[] = [
     location: "Rajkot",
     period: "June 2022 – May 2024",
     productImpact:
-      "Took 5 products across HealthTech, SportsTech, Mobility, and Commerce from Postgres schema to live app stores.",
-    ownershipScope: ["0→1 Supabase Schemas", "Dual Marketplace Apps", "Web Admin Panels", "Native Swift & Kotlin"],
+      "Took 5 products across HealthTech, SportsTech, Mobility, and Commerce from Postgres schema and native Kotlin/Swift SDK bridges to live app stores.",
+    ownershipScope: ["0→1 Supabase Schemas", "Native Kotlin & Swift SDKs", "Dual Marketplace Apps", "Web Admin Panels"],
     shippedProjectIds: ["lifesten", "bookforsport", "moti", "colleague", "shyama"],
     highlights: [
       "Independently shipped Lifesten Health and BookForSport end-to-end: Supabase schemas, RBAC auth, real-time sync, mobile apps & web admins.",
+      "Handled native Kotlin (Android) and Swift (iOS) SDK integration inside Lifesten Health's Flutter app alongside 30s optical face scans — wiring platform-channel lifecycles, permissions, and callbacks into Dart.",
       "Contributed across Flutter, Kotlin (Jetpack Compose), Java, and Swift on Moti (100K+ downloads), Colleague WebSocket/AR tracking, and Shyama.",
     ],
-    tags: ["Flutter", "Supabase", "Kotlin", "Jetpack Compose", "Swift", "Java", "WebSockets", "RBAC"],
+    tags: ["Flutter", "Supabase", "Kotlin", "Swift", "Native SDKs", "Jetpack Compose", "Java", "WebSockets", "RBAC"],
   },
 ];
 
@@ -488,8 +489,8 @@ export const PROJECTS: Project[] = [
     id: "lifesten",
     index: "04",
     name: "Lifesten Health",
-    tagline: "30-second optical face-scan wellness platform, social communities & Supabase web admin.",
-    subtitle: "Health & Social Wellness · Flutter + Supabase",
+    tagline: "Native Kotlin & Swift SDK integration in Flutter, optical face scanning, social communities & Supabase web admin.",
+    subtitle: "Health & Social Wellness · Flutter + Native Kotlin/Swift SDKs + Supabase",
     industry: "health-wellness",
     industryLabel: "Health & Wellness",
     companyContext: "1lint · Kigali, Rwanda Client · Jun 2022 – May 2024",
@@ -500,19 +501,19 @@ export const PROJECTS: Project[] = [
     badge: "Mobile + Web Admin",
     released: true,
     summary:
-      "Sole full-stack build of Lifesten Health's Flutter mobile apps, role-based web admin dashboard, and Supabase backend — powering 30-second transdermal optical facial wellness scans, holistic fitness/nutrition/mental tracking, gamified rewards, and wellness communities.",
+      "Sole full-stack build of Lifesten Health's Flutter mobile apps, role-based web admin dashboard, and Supabase backend — handling native Kotlin (Android) and Swift (iOS) SDK integrations via Flutter platform channels alongside 30-second transdermal optical facial wellness scans, holistic tracking, and wellness communities.",
     productFeatures: [
       {
+        title: "Native Kotlin & Swift SDK Integration",
+        detail: "Engineered Android (Kotlin) and iOS (Swift) platform-channel SDK bridges in Flutter — managing initialization, permissions, lifecycle hooks, and async callbacks into Dart.",
+      },
+      {
         title: "30-Second Optical Face Scanning",
-        detail: "Camera2-optimized facial blood-flow analysis providing rapid general wellness snapshots for heart, stress & vitality insights.",
+        detail: "Camera2-optimized facial blood-flow analysis orchestrated through the Flutter-to-native SDK layer for rapid heart, stress & vitality insights.",
       },
       {
-        title: "Gamified Wellness & Rewards",
-        detail: "Daily challenges across fitness, nutrition, and mental health rewarding users with points and partner wellness vouchers.",
-      },
-      {
-        title: "Social Communities & Content Hub",
-        detail: "Real-time posts, guided workout videos, nutrition articles, and community comments synced via Supabase.",
+        title: "Gamified Wellness, Challenges & Communities",
+        detail: "Daily challenges across fitness, nutrition, and mental health with partner vouchers alongside real-time posts, workout videos, and articles.",
       },
       {
         title: "Sole Full-Stack Supabase & Web Admin",
@@ -520,18 +521,19 @@ export const PROJECTS: Project[] = [
       },
     ],
     highlights: [
+      "Handled native Kotlin (Android) and Swift (iOS) SDK integration inside the Lifesten Health Flutter app across platform channels.",
       "Solely owned database schema, auth, storage, real-time sync, mobile apps, and role-based web admin panel.",
       "Shipped globally to both Google Play and the Apple App Store.",
     ],
     architecture: {
       challenge:
-        "Delivering a complete health ecosystem — consumer mobile app, community feed, optical wellness scanning, and admin moderation — as a solo engineer.",
+        "Integrating native Android (Kotlin) and iOS (Swift) SDK lifecycles reliably into one Flutter codebase while solely delivering optical wellness scanning, community feeds, and an admin portal.",
       solution:
-        "Unified Flutter codebase targeting mobile and web admin on top of Supabase Postgres, Row-Level Security, Storage, and real-time subscriptions.",
+        "Built custom Kotlin and Swift platform-channel wrappers bridging native SDK permissions, sessions, and callbacks into Dart — backed by Supabase Postgres, RLS, Storage, and a unified Flutter Web admin.",
       outcome:
-        "Shipped live to both Google Play and the Apple App Store with full community and health assessment workflows.",
+        "Shipped production Lifesten Health apps live to both Google Play and the Apple App Store with reliable cross-OS native SDK execution.",
     },
-    tags: ["Flutter", "Dart", "Web", "Supabase", "RBAC", "REST"],
+    tags: ["Flutter", "Native SDKs", "Kotlin", "Swift", "Supabase", "Web", "RBAC", "Dart"],
     links: [
       { label: "App Store", url: "https://apps.apple.com/in/app/lifesten-health/id6447431354", kind: "appstore" },
       { label: "Google Play", url: "https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth", kind: "play" },
@@ -910,7 +912,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     id: "architecture",
     title: "Architecture & DevOps",
-    items: ["White-label", "CI/CD", "Rust FFI", "EdDSA OTA", "RBAC", "Git"],
+    items: ["Native SDKs", "White-label", "CI/CD", "Rust FFI", "EdDSA OTA", "RBAC", "Git"],
   },
   {
     id: "spoken",
