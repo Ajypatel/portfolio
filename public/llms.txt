@@ -15,7 +15,7 @@
 
 ## Summary
 
-Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.
+Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating native Kotlin & Swift SDKs, Rust FFI, and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.
 
 The resume cites 70+ white-label apps, 900K+ installs across Google Play and the App Store, and 99.4% face-match accuracy.
 
@@ -40,14 +40,14 @@ June 2022 – May 2024
 
 - Built and shipped production apps across health, sports booking, ride-hailing, and e-commerce: Lifesten Health, BookForSport, Paisha, Colleague, and Shyama.
 - Architected full-stack Flutter and Supabase platforms: database schemas, authentication, real-time synchronization, and role-based web admin panels.
-- Contributed across Flutter, Kotlin (Jetpack Compose), Java, and Swift, including WebSocket tracking and location-based navigation.
+- Contributed across Flutter, Kotlin (Jetpack Compose), Java, and Swift, including native Kotlin (Android) and Swift (iOS) SDK integration in Lifesten Health's Flutter app alongside WebSocket tracking and location-based navigation.
 
 ## Selected projects
 
 - Kamero — AI event photo sharing. Flutter, Android, iOS, facial recognition, CI/CD. 70+ photographer brands, 900K+ installs, 99.4% face-match accuracy. https://ajypatel.com/work/kamero https://kamero.ai https://apps.apple.com/in/app/kamero/id1124101530 https://play.google.com/store/apps/details?id=com.happyfall.kamero
 - Kamero Invites — Flutter (GetX) e-invite maker for Android, iOS, and iPad. 25 animated designs shared with https://invites.kamero.ai, rendered to video on the device. No server and no login. https://ajypatel.com/work/kamero-invites https://invites.kamero.ai https://play.google.com/store/apps/details?id=ai.kamero.invites
 - Kamero Admin — one Flutter codebase for Windows and macOS desktop and the mobile app Kamero Studio: Photographers. Events, bulk upload, background queue, QR and link sharing, studio profile. Rust image pipeline on desktop via flutter_rust_bridge. https://ajypatel.com/work/kamero-admin https://kamero.ai/desktop-app https://play.google.com/store/apps/details?id=ai.kamero.admin https://apps.apple.com/in/app/kamero-studio-photographers/id6822292582 https://github.com/kamero-ai/kamero-admin-windows/releases/latest/download/Kamero_Admin.exe https://github.com/kamero-ai/kamero-admin-macos/releases/latest/download/kamero_admin-macos.dmg
-- Lifesten Health — Flutter mobile apps, role-based web admin, and Supabase. Face scanning, wellness assessments, community features. https://ajypatel.com/work/lifesten https://apps.apple.com/in/app/lifesten-health/id6447431354 https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
+- Lifesten Health — Flutter mobile apps, native Kotlin (Android) and Swift (iOS) SDK integration via platform channels, role-based web admin, and Supabase. Face scanning, wellness assessments, community features. https://ajypatel.com/work/lifesten https://apps.apple.com/in/app/lifesten-health/id6447431354 https://play.google.com/store/apps/details?id=health.lifesten.lifestenhealth
 - BookForSport — consumer app, venue-owner app, Supabase, RBAC. https://ajypatel.com/work/bookforsport https://play.google.com/store/apps/details?id=com.bookforsport https://play.google.com/store/apps/details?id=com.bookforsport.partner https://apps.apple.com/in/app/bookforsport/id6479744382 https://apps.apple.com/in/app/bookforsport-partner/id6479747795
 - SevenStarFx — currency and copy-trading. Flutter, REST APIs, custom animations. Clevero Technology. https://ajypatel.com/work/sevenstarfx
 - Moti (formerly Paisha) — rides and deliveries. Flutter, Java, Swift. https://ajypatel.com/work/moti https://apps.apple.com/in/app/moti-rides-food-shop-and-pay/id1597049322 https://play.google.com/store/apps/details?id=com.paisha.app
@@ -60,7 +60,7 @@ June 2022 – May 2024
 - Languages: Dart, Kotlin, TypeScript, Swift, Rust, Java
 - State: Riverpod, BLoC, Provider, GetX
 - Backend: Supabase, Firebase, SQLite, REST APIs, WebSockets
-- Architecture: white-label architecture, CI/CD, Rust FFI, EdDSA / secure OTA updates, RBAC, Git
+- Architecture: native Kotlin & Swift SDK integration, white-label architecture, CI/CD, Rust FFI, EdDSA / secure OTA updates, RBAC, Git
 
 ## Education
 
