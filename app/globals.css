@@ -1570,7 +1570,7 @@ img.device-shot {
   font-size: 0.82rem;
 }
 
-.role-card ul,
+.role-card > ul,
 .scope {
   list-style: none;
   margin: 0.85rem 0 0;
@@ -1578,14 +1578,14 @@ img.device-shot {
   max-width: 46rem;
 }
 
-.role-card li,
+.role-card > ul > li,
 .scope li {
   position: relative;
   padding: 0.55rem 0 0.55rem 0.95rem;
   line-height: 1.45;
 }
 
-.role-card li + li,
+.role-card > ul > li + li,
 .scope li + li {
   border-top: 1px solid var(--line);
 }
@@ -1594,7 +1594,7 @@ img.device-shot {
   border-top-color: var(--line-dark);
 }
 
-.role-card li::before,
+.role-card > ul > li::before,
 .scope li::before {
   content: "";
   position: absolute;
@@ -2185,6 +2185,10 @@ img.device-shot {
 
 .case-hero .tags {
   margin-top: 1rem;
+}
+
+.case-hero .tags li:nth-child(n + 5) {
+  display: inline-flex;
 }
 
 .case-hero a {

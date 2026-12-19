@@ -5,7 +5,7 @@ export const site = {
   pitch:
     "Self-taught product engineer shipping scalable Android, iOS, Windows, macOS, and Supabase apps — adapting to whatever the product needs.",
   summary:
-    "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating Rust FFI and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
+    "Flutter and cross-platform application developer with 4+ years of experience delivering scalable mobile (Android, iOS) and desktop (Windows, macOS) applications. Proven track record shipping 70+ white-label apps from a single codebase, integrating native Kotlin & Swift SDKs, Rust FFI pipelines, and AI facial recognition APIs for Flutter apps with 900K+ installs across Google Play and the App Store.",
   url: "https://ajypatel.com",
   email: "apiparva@gmail.com",
   phone: "+91 6352890145",
@@ -123,7 +123,8 @@ export const industries: IndustryMeta[] = [
   },
   {
     name: "Health & Wellness",
-    tagline: "Optical face-scan assessments, gamified habit loops, social feeds & Supabase role-based admins.",
+    tagline:
+      "Native Kotlin & Swift SDK integration in Flutter, optical face-scan assessments, gamified habit loops & Supabase role-based admins.",
   },
   {
     name: "Sports & Venue Booking",
@@ -156,7 +157,7 @@ export const productPillars: ProductPillar[] = [
     kicker: "Self-Taught & Versatile",
     title: "Whatever the product requires",
     detail:
-      "Started with self-driven Android roots and scaled rapidly across Flutter mobile & desktop, Rust FFI, Swift, Kotlin Compose, Supabase RBAC, WebSockets, and automated CI/CD.",
+      "Started with self-driven Android roots and scaled rapidly across Flutter mobile & desktop, native Kotlin & Swift SDK integrations, Rust FFI, Jetpack Compose, Supabase RBAC, WebSockets, and automated CI/CD.",
   },
 ];
 
@@ -543,40 +544,41 @@ export const projects: Project[] = [
     industry: "Health & Wellness",
     metric: "Mobile + Web Admin",
     surfaces: ["Android", "iOS", "Web Admin"],
-    summary: "Health and social wellness, on mobile and a web admin.",
+    summary: "Health wellness app bridging Flutter with native Kotlin & Swift SDKs, Supabase, and web admin.",
     overview:
-      "Built for Kigali-based health-tech company Lifesten Health, the platform gamifies daily physical, nutritional, and mental wellness to help prevent non-communicable diseases. Solely developed end-to-end across Flutter mobile apps, a role-based Flutter web admin, and Supabase backend — integrating 30-second optical facial wellness scans, wearable sync, and community challenges.",
-    stack: ["Flutter", "Web admin", "Supabase", "Face scanning"],
+      "Built for Kigali-based health-tech company Lifesten Health, the platform gamifies daily physical, nutritional, and mental wellness to help prevent non-communicable diseases. Solely developed end-to-end across Flutter mobile apps, a role-based Flutter web admin, and Supabase backend — handling native Kotlin (Android) and Swift (iOS) SDK integrations via platform channels inside Flutter alongside 30-second optical facial wellness scans and community challenges.",
+    stack: ["Flutter", "Kotlin & Swift SDKs", "Supabase", "Web admin", "Face scanning"],
     context: "1lint · Rajkot · June 2022 – May 2024",
     features: [
       {
+        title: "Native Kotlin & Swift SDK Integration",
+        detail: "Engineered Android (Kotlin) and iOS (Swift) platform-channel SDK bridges in Flutter — handling SDK initialization, permissions, lifecycle hooks, and async callbacks back into Dart.",
+      },
+      {
         title: "30-Second Transdermal Optical Face Scan",
-        detail: "Camera2-optimized facial blood-flow video scan delivering rapid wellness and heart-related insights for awareness and tracking.",
+        detail: "Camera2-optimized facial blood-flow video scan wired through the Flutter-to-native layer delivering rapid wellness and heart-related insights for tracking.",
       },
       {
-        title: "Gamified Daily Challenges & Rewards",
-        detail: "Users earn points, partner vouchers, and discounts by completing fitness, nutrition, and mindfulness targets.",
-      },
-      {
-        title: "Social Communities & Content Hub",
-        detail: "Community feeds with posts, guided workouts, nutrition articles, video programmes, and leaderboard engagement.",
+        title: "Gamified Daily Challenges & Community Hub",
+        detail: "Users earn points and partner rewards for fitness, nutrition, and mindfulness goals alongside community feeds, workout videos, and articles.",
       },
       {
         title: "Role-Based Web Admin & Supabase Stack",
-        detail: "Solely architected Postgres schema, authentication, storage buckets, real-time sync, and content moderation dashboard.",
+        detail: "Solely architected Postgres schema, Row-Level Security, authentication, storage buckets, real-time sync, and content moderation dashboard.",
       },
     ],
     architecture: {
       challenge:
-        "Shipping a multi-role health platform — mobile apps, optical wellness scanning, social community feeds, and moderation admin — as the sole engineer.",
+        "Integrating platform-specific Android and iOS SDKs reliably into a single Flutter codebase while solely delivering optical wellness scanning, social feeds, and an admin dashboard.",
       solution:
-        "Unified Flutter codebase across mobile and web admin backed by Supabase Postgres, Row-Level Security, Storage, and real-time subscriptions.",
+        "Built custom Kotlin (Android) and Swift (iOS) platform-channel wrappers to bridge native SDK lifecycles, permissions, and callbacks directly into Flutter, paired with Supabase Postgres, RLS, Storage, and a Flutter Web admin.",
       outcome:
-        "Launched globally on both Google Play and the Apple App Store with full community and wellness assessment workflows.",
+        "Launched production Lifesten Health apps globally on both Google Play and the Apple App Store with reliable native SDK execution across Android and iOS.",
     },
     bullets: [
+      "Handled native Kotlin (Android) and Swift (iOS) SDK integration inside the Lifesten Health Flutter app — bridging platform-channel initialization, permissions, lifecycles, and callbacks reliably into Dart.",
       "Solely developed the Flutter mobile apps, role-based web admin dashboard, and Supabase backend: schema, authentication, storage, and real-time sync.",
-      "Delivered social community features (posts, articles, videos, comments) alongside automated face scanning, wellness assessments, and daily exercise tracking.",
+      "Delivered social community features (posts, articles, videos, comments) alongside automated 30-second optical face scanning, wellness assessments, and daily exercise tracking.",
     ],
     links: [
       {
@@ -860,8 +862,8 @@ export const roles: Role[] = [
     shippedSlugs: ["lifesten", "bookforsport", "moti", "colleague", "shyama"],
     bullets: [
       "Solely built or co-architected 5 end-to-end production apps spanning wellness (Lifesten Health), two-sided venue booking (BookForSport), mobility/delivery super-apps (Moti — 100K+ downloads, Colleague), and e-commerce (Shyama).",
-      "Owned complete full-stack product delivery on Supabase: relational Postgres schemas, authentication, RBAC policies, storage buckets, real-time streams, and Flutter Web admin portals.",
-      "Shipped across Flutter, native Kotlin (Jetpack Compose), Java, and Swift — implementing 30s optical face scans, WebSocket live dispatch, and AR pickup navigation.",
+      "Handled native Kotlin (Android) and Swift (iOS) SDK integration inside Lifesten Health's Flutter app alongside 30s optical face scans — wiring platform-channel lifecycles, permissions, and callbacks directly into Dart.",
+      "Owned full-stack Supabase delivery (Postgres schemas, auth, RBAC policies, storage, Flutter Web admin portals) and native/hybrid modules across Kotlin Compose, Java, Swift, WebSockets, and AR pickup navigation.",
     ],
   },
 ];
@@ -870,7 +872,7 @@ export const skillGroups = [
   {
     title: "Frameworks & platforms",
     summary:
-      "Single-codebase architecture shipping native-feeling Android, iOS, Windows, macOS, and web apps.",
+      "Single-codebase Flutter apps paired with native Kotlin & Swift SDK bridges across Android, iOS, desktop, and web.",
     items: [
       "Flutter (Android, iOS, Windows, macOS, Web)",
       "Jetpack Compose",
@@ -879,7 +881,7 @@ export const skillGroups = [
   },
   {
     title: "Languages",
-    summary: "Product UI, native OS bridges, Rust FFI modules, and TypeScript web surfaces.",
+    summary: "Product UI, native Kotlin & Swift SDK bridges, Rust FFI modules, and TypeScript web surfaces.",
     items: ["Dart", "Kotlin", "TypeScript", "Swift", "Rust", "Java"],
   },
   {
@@ -894,8 +896,9 @@ export const skillGroups = [
   },
   {
     title: "Architecture & DevOps",
-    summary: "70+ white-label flavors, signed desktop OTA updates, Rust FFI & store CI/CD.",
+    summary: "70+ white-label flavors, native Kotlin & Swift SDKs, Rust FFI, OTA updates & CI/CD.",
     items: [
+      "Native Kotlin & Swift SDKs",
       "White-label architecture",
       "CI/CD pipelines",
       "Rust FFI",
